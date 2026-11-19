@@ -7,7 +7,7 @@
 |---|---|
 | Latihan interaktif | `Practice.html` — |
 | Baca semua soal | `dist/bank-lengkap.md` |
-| Edit/tambah soal | `bank-soal/` |
+| Edit/tambah soal | `Questions/` |
 
 ## Format ujian CLF-C02
 | Item | Keterangan |
