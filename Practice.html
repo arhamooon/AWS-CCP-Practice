@@ -28,8 +28,6 @@
   --ok-bg: #e6f4e6;
   --bad: #d13212;
   --bad-bg: #fdeaea;
-  --warn: #f0b400;
-  --warn-bg: #fff8e1;
   
   --radius-lg: 20px;
   --radius-md: 12px;
@@ -52,8 +50,6 @@ html[data-theme="dark"] {
   --ok-bg: rgba(46, 204, 113, 0.1);
   --bad: #e74c3c;
   --bad-bg: rgba(231, 76, 60, 0.1);
-  --warn: #f1c40f;
-  --warn-bg: rgba(241, 196, 15, 0.1);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -140,71 +136,26 @@ body {
 
 .practice-actions { display: flex; justify-content: flex-end; margin-top: 24px; }
 .qnav { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; }
-.flagbtn { border-color: var(--warn); color: var(--warn); }
-.flagbtn.flag-on { background: var(--warn); color: #fff; }
 
-/* --- Peta Soal (Grid) --- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 8px; margin-top: 24px; }
-.dot { 
-  aspect-ratio: 1; 
-  border-radius: 10px; 
-  border: 1px solid var(--border); 
-  background: var(--surface); 
-  color: var(--text-muted); 
-  font-weight: 600; 
-  font-size: 13px; 
-  cursor: pointer; 
-  display: grid; 
-  place-items: center; 
-  transition: all 0.2s; 
-  position: relative; 
-}
-
-.dot:hover { border-color: var(--accent); color: var(--accent); }
-.dot.cur { outline: 2px solid var(--accent); color: var(--text-main); font-weight: 800; }
-
-/* Sudah dijawab (Oranye AWS) */
-.dot.done { 
-  background: var(--accent-light); 
-  color: var(--accent-hover); 
-  border-color: var(--accent); 
-}
-
-/* Ragu-ragu (Coklat & ikon bendera) */
-.dot.flag { 
-  background: #fdf6e3; /* Coklat sangat muda */
-  border-color: #8b5a2b; /* Coklat kayu */
-  color: #5c3a21; /* Coklat gelap untuk teks */
-}
-
-/* Penyesuaian Coklat untuk Dark Mode */
-html[data-theme="dark"] .dot.flag {
-  background: #3e2723; /* Coklat gelap */
-  border-color: #a1887f; /* Coklat terang */
-  color: #ffccbc; /* Teks krem */
-}
-
-/* Ikon bendera di pojok kanan atas */
-.dot.flag::after {
-  content: '⚑';
-  position: absolute;
-  top: -2px;
-  right: 2px;
-  font-size: 10px;
-  color: #8b5a2b;
-}
-html[data-theme="dark"] .dot.flag::after { color: #ffccbc; }
-
-/* Hasil Akhir (Exam) */
-.dot.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
-.dot.no { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
-.dot.skip { border-style: dashed; opacity: 0.6; }
-
-/* --- Tombol Ragu-ragu di bawah --- */
+/* Tombol Flag Ragu-ragu (Coklat) */
 .flagbtn { border-color: #8b5a2b; color: #8b5a2b; background: transparent; }
 .flagbtn.flag-on { background: #8b5a2b; color: #fff; border-color: #8b5a2b; }
 html[data-theme="dark"] .flagbtn { border-color: #a1887f; color: #ffccbc; }
 html[data-theme="dark"] .flagbtn.flag-on { background: #a1887f; color: #232f3e; border-color: #a1887f; }
+
+/* --- Peta Soal (Grid) --- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 8px; margin-top: 24px; }
+.dot { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-weight: 600; font-size: 13px; cursor: pointer; display: grid; place-items: center; transition: all 0.2s; position: relative; }
+.dot:hover { border-color: var(--accent); color: var(--accent); }
+.dot.cur { outline: 2px solid var(--accent); color: var(--text-main); font-weight: 800; }
+.dot.done { background: var(--accent-light); color: var(--accent-hover); border-color: var(--accent); }
+.dot.flag { background: #fdf6e3; border-color: #8b5a2b; color: #5c3a21; }
+html[data-theme="dark"] .dot.flag { background: #3e2723; border-color: #a1887f; color: #ffccbc; }
+.dot.flag::after { content: '⚑'; position: absolute; top: -2px; right: 2px; font-size: 10px; color: #8b5a2b; }
+html[data-theme="dark"] .dot.flag::after { color: #ffccbc; }
+.dot.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.dot.no { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.dot.skip { border-style: dashed; opacity: 0.6; }
 
 /* --- Result Page --- */
 .score { width: 160px; height: 160px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) var(--deg, 0deg), var(--border) 0); position: relative; margin: 0 auto 20px; }
@@ -218,7 +169,7 @@ html[data-theme="dark"] .flagbtn.flag-on { background: #a1887f; color: #232f3e; 
 .kpi { background: var(--surface-hover); border-radius: var(--radius-md); padding: 16px; text-align: center; }
 .kpi .v { font-size: 24px; font-weight: 800; }
 .kpi .l { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-top: 4px; }
-.kpi.ok .v { color: var(--ok); } .kpi.bad .v { color: var(--bad); } .kpi.warn .v { color: var(--warn); }
+.kpi.ok .v { color: var(--ok); } .kpi.bad .v { color: var(--bad); } .kpi.warn .v { color: var(--text-main); }
 .ritem { border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 12px; background: var(--surface); overflow: hidden; }
 .ritem summary { padding: 16px 20px; font-weight: 600; cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: center; }
 .ritem summary::-webkit-details-marker { display: none; }
@@ -338,12 +289,10 @@ html[data-theme="dark"] .flagbtn.flag-on { background: #a1887f; color: #232f3e; 
       <div class="opts" id="opts"></div>
       <div class="fb" id="fb"></div>
       
-      <!-- Tombol Cek Jawaban (khusus Practice Mode) -->
       <div class="practice-actions hide" id="practiceActions">
         <button class="btn primary" id="checkBtn">Cek Jawaban</button>
       </div>
 
-      <!-- Navigasi Bawah -->
       <div class="qnav" id="qnav" style="display:none">
         <button class="btn" id="prevBtn">← Sebelumnya</button>
         <button class="btn flagbtn" id="flagBtn">⚑ Ragu-ragu</button>
@@ -389,104 +338,132 @@ html[data-theme="dark"] .flagbtn.flag-on { background: #a1887f; color: #232f3e; 
       </div>
     </div>
   </section>
-
-  <div style="text-align:center;margin-top:40px;color:var(--text-muted);font-size:13px">
-    Latihan mandiri · bukan produk resmi AWS · disusun dengan bantuan AI
-  </div>
 </div>
 
 <script>
 // ============================================================
+// BANK SOAL (Di dalam file HTML)
+// ============================================================
+const BANK = [
+  // --- DOMAIN 1: CLOUD CONCEPTS ---
+  {id:"D1-01",domain:1,objective:"1.1",type:"single-choice",question:"Which AWS Cloud benefit allows a company to replace large upfront capital expenditures with smaller, variable payments?",options:[{key:"A",text:"Elasticity"},{key:"B",text:"Agility"},{key:"C",text:"Pay-as-you-go pricing"},{key:"D",text:"Global reach"}],answer:["C"],explanation:"Model pay-as-you-go mengubah CapEx menjadi OpEx. Elasticity = menambah/mengurangi resource otomatis; agility = cepat bereksperimen; global reach = deploy ke banyak region."},
+  {id:"D1-02",domain:1,objective:"1.1",type:"single-choice",question:"A startup needs to run workloads close to users in Europe and Asia. Which cloud concept does this describe?",options:[{key:"A",text:"High availability"},{key:"B",text:"Global reach"},{key:"C",text:"Scalability"},{key:"D",text:"Fault tolerance"}],answer:["B"],explanation:"Global reach = deploy ke banyak Region/AZ sehingga dekat dengan pengguna. HA fokus uptime, scalability kapasitas, fault tolerance tetap jalan saat komponen gagal."},
+  {id:"D1-03",domain:1,objective:"1.2",type:"multi-select",question:"Which TWO are characteristics of the AWS Cloud? (Choose two.)",options:[{key:"A",text:"Fixed capacity planning"},{key:"B",text:"Trade capital expense for variable expense"},{key:"C",text:"Benefit from massive economies of scale"},{key:"D",text:"Mandatory long-term contracts"},{key:"E",text:"Single-tenant hardware only"}],answer:["B","C"],explanation:"Enam benefit AWS Cloud: trade CapEx for variable expense, massive economies of scale, stop guessing capacity, increase speed & agility, stop spending on data centers, go global in minutes."},
+  {id:"D1-04",domain:1,objective:"1.3",type:"single-choice",question:"What does the concept of 'elasticity' refer to in AWS?",options:[{key:"A",text:"The ability to automatically scale resources up or down based on demand"},{key:"B",text:"The ability to recover from a disaster quickly"},{key:"C",text:"The ability to deploy applications globally"},{key:"D",text:"The ability to encrypt data at rest"}],answer:["A"],explanation:"Elasticity adalah kemampuan menambah atau mengurangi resource secara otomatis sesuai kebutuhan."},
+  {id:"D1-05",domain:1,objective:"1.2",type:"single-choice",question:"Which AWS Cloud concept describes the ability to acquire resources as you need them and release them when you no longer need them?",options:[{key:"A",text:"Agility"},{key:"B",text:"Elasticity"},{key:"C",text:"Reliability"},{key:"D",text:"Durability"}],answer:["B"],explanation:"Elasticity memungkinkan penambahan dan pengurangan resource sesuai permintaan tanpa komitmen jangka panjang."},
+  {id:"D1-06",domain:1,objective:"1.1",type:"single-choice",question:"What is the primary benefit of the AWS global infrastructure for a company expanding internationally?",options:[{key:"A",text:"Lower cost of data storage"},{key:"B",text:"Reduced latency for local users"},{key:"C",text:"Increased data sovereignty"},{key:"D",text:"Elimination of compliance requirements"}],answer:["B"],explanation:"Dengan menempatkan aplikasi di Region yang dekat dengan pengguna akhir, latensi jaringan berkurang secara signifikan."},
+  {id:"D1-07",domain:1,objective:"1.4",type:"single-choice",question:"Which of the following describes the AWS Well-Architected Framework pillar focused on avoiding unnecessary costs?",options:[{key:"A",text:"Operational Excellence"},{key:"B",text:"Security"},{key:"C",text:"Cost Optimization"},{key:"D",text:"Performance Efficiency"}],answer:["C"],explanation:"Pilar Cost Optimization berfokus pada menghindari biaya yang tidak perlu dan mengoptimalkan penggunaan resource."},
+  {id:"D1-08",domain:1,objective:"1.3",type:"single-choice",question:"A company wants to migrate its on-premises data center to AWS. Which AWS service should they use to help estimate the total cost of ownership (TCO)?",options:[{key:"A",text:"AWS Pricing Calculator"},{key:"B",text:"AWS Cost Explorer"},{key:"C",text:"AWS Budgets"},{key:"D",text:"AWS Trusted Advisor"}],answer:["A"],explanation:"AWS Pricing Calculator memungkinkan estimasi biaya bulanan untuk berbagai layanan AWS dan perbandingannya dengan biaya on-premises."},
+  
+  // --- DOMAIN 2: SECURITY & COMPLIANCE ---
+  {id:"D2-01",domain:2,objective:"2.1",type:"single-choice",question:"Which AWS service is used to centrally manage permissions and enforce least privilege across AWS accounts?",options:[{key:"A",text:"AWS IAM"},{key:"B",text:"Amazon GuardDuty"},{key:"C",text:"AWS Shield"},{key:"D",text:"Amazon Inspector"}],answer:["A"],explanation:"AWS IAM mengelola user, group, role, dan policy. GuardDuty = deteksi ancaman, Shield = proteksi DDoS, Inspector = vulnerability scanning."},
+  {id:"D2-02",domain:2,objective:"2.2",type:"single-choice",question:"A company must encrypt data at rest in Amazon S3 with keys it fully controls and can rotate on demand. Which service should it use?",options:[{key:"A",text:"SSE-S3"},{key:"B",text:"SSE-KMS with customer managed keys"},{key:"C",text:"SSE-C"},{key:"D",text:"Client-side encryption only"}],answer:["B"],explanation:"SSE-KMS dengan customer managed key memberi kontrol penuh atas key policy, rotasi, dan audit via CloudTrail."},
+  {id:"D2-03",domain:2,objective:"2.3",type:"single-choice",question:"Which AWS service is a managed threat detection service that continuously monitors for malicious activity and unauthorized behavior?",options:[{key:"A",text:"AWS WAF"},{key:"B",text:"Amazon GuardDuty"},{key:"C",text:"AWS Firewall Manager"},{key:"D",text:"Amazon Macie"}],answer:["B"],explanation:"Amazon GuardDuty adalah layanan deteksi ancaman terkelola yang memantau aktivitas jahat menggunakan machine learning."},
+  {id:"D2-04",domain:2,objective:"2.4",type:"single-choice",question:"Under the AWS Shared Responsibility Model, which of the following is the customer's responsibility?",options:[{key:"A",text:"Physical security of data centers"},{key:"B",text:"Patching the hypervisor"},{key:"C",text:"Configuring security groups and firewalls"},{key:"D",text:"Maintaining the underlying network infrastructure"}],answer:["C"],explanation:"AWS bertanggung jawab atas keamanan 'of' the cloud (hardware, fasilitas). Pelanggan bertanggung jawab atas keamanan 'in' the cloud (konfigurasi, data, akses)."},
+  {id:"D2-05",domain:2,objective:"2.1",type:"single-choice",question:"Which AWS service provides a centralized view of security alerts and compliance status across multiple AWS accounts?",options:[{key:"A",text:"AWS Security Hub"},{key:"B",text:"Amazon GuardDuty"},{key:"C",text:"Amazon Inspector"},{key:"D",text:"AWS CloudTrail"}],answer:["A"],explanation:"AWS Security Hub memberikan tampilan komprehensif tentang alarm keamanan dan status kepatuhan di seluruh akun AWS."},
+  {id:"D2-06",domain:2,objective:"2.2",type:"single-choice",question:"Which service provides intelligent threat detection by analyzing AWS CloudTrail logs, VPC Flow Logs, and DNS logs?",options:[{key:"A",text:"AWS Shield"},{key:"B",text:"AWS WAF"},{key:"C",text:"Amazon GuardDuty"},{key:"D",text:"Amazon Macie"}],answer:["C"],explanation:"Amazon GuardDuty menggunakan machine learning untuk menganalisis log dan mendeteksi ancaman seperti instans yang disusupi."},
+  {id:"D2-07",domain:2,objective:"2.3",type:"single-choice",question:"What type of attack does AWS Shield protect against?",options:[{key:"A",text:"Man-in-the-middle attacks"},{key:"B",text:"Distributed Denial of Service (DDoS)"},{key:"C",text:"SQL injection"},{key:"D",text:"Cross-site scripting (XSS)"}],answer:["B"],explanation:"AWS Shield memberikan perlindungan terhadap serangan DDoS. WAF melindungi dari SQL injection dan XSS."},
+  {id:"D2-08",domain:2,objective:"2.4",type:"single-choice",question:"Which AWS service helps you meet compliance requirements by providing on-demand access to AWS compliance reports?",options:[{key:"A",text:"AWS Artifact"},{key:"B",text:"AWS Config"},{key:"C",text:"AWS CloudTrail"},{key:"D",text:"AWS Trusted Advisor"}],answer:["A"],explanation:"AWS Artifact adalah portal layanan mandiri untuk mengakses laporan kepatuhan AWS dan perjanjian."},
+  {id:"D2-09",domain:2,objective:"2.2",type:"multi-select",question:"Which TWO AWS services can be used to protect a web application from common web exploits? (Choose two.)",options:[{key:"A",text:"AWS WAF"},{key:"B",text:"AWS Shield"},{key:"C",text:"Amazon Inspector"},{key:"D",text:"AWS Artifact"},{key:"E",text:"AWS CloudTrail"}],answer:["A","B"],explanation:"AWS WAF melindungi dari eksploitasi web umum (SQLi, XSS), sedangkan AWS Shield melindungi dari serangan DDoS."},
+  {id:"D2-10",domain:2,objective:"2.1",type:"single-choice",question:"A company wants to require multi-factor authentication (MFA) for all users. Which AWS service should they configure?",options:[{key:"A",text:"AWS IAM"},{key:"B",text:"AWS Organizations"},{key:"C",text:"Amazon Cognito"},{key:"D",text:"AWS Directory Service"}],answer:["A"],explanation:"AWS IAM memungkinkan Anda mengonfigurasi kebijakan kata sandi dan mewajibkan MFA untuk pengguna IAM."},
+
+  // --- DOMAIN 3: CLOUD TECHNOLOGY & SERVICES ---
+  {id:"D3-01",domain:3,objective:"3.1",type:"single-choice",question:"Which AWS service provides resizable compute capacity in the cloud and supports multiple instance families?",options:[{key:"A",text:"Amazon EC2"},{key:"B",text:"AWS Lambda"},{key:"C",text:"Amazon RDS"},{key:"D",text:"Amazon S3"}],answer:["A"],explanation:"Amazon EC2 = virtual server (IaaS). Lambda = serverless; RDS = managed database; S3 = object storage."},
+  {id:"D3-02",domain:3,objective:"3.2",type:"single-choice",question:"A team wants to run code without provisioning or managing servers and pay only for execution time. Which service fits BEST?",options:[{key:"A",text:"Amazon EC2 On-Demand"},{key:"B",text:"AWS Lambda"},{key:"C",text:"Amazon ECS on EC2"},{key:"D",text:"AWS Elastic Beanstalk"}],answer:["B"],explanation:"AWS Lambda = serverless compute, bayar per request + durasi eksekusi, tanpa mengelola server."},
+  {id:"D3-03",domain:3,objective:"3.3",type:"single-choice",question:"Which AWS service is a highly scalable object storage service?",options:[{key:"A",text:"Amazon EBS"},{key:"B",text:"Amazon S3"},{key:"C",text:"Amazon EFS"},{key:"D",text:"Amazon Glacier"}],answer:["B"],explanation:"Amazon S3 (Simple Storage Service) adalah object storage yang sangat skalabel. EBS = block storage untuk EC2, EFS = file storage."},
+  {id:"D3-04",domain:3,objective:"3.4",type:"single-choice",question:"A company wants a fully managed relational database service in the cloud. Which service should they choose?",options:[{key:"A",text:"Amazon DynamoDB"},{key:"B",text:"Amazon Redshift"},{key:"C",text:"Amazon RDS"},{key:"D",text:"Amazon ElastiCache"}],answer:["C"],explanation:"Amazon RDS adalah layanan database relasional terkelola (mendukung MySQL, PostgreSQL, Oracle, SQL Server, MariaDB, Aurora)."},
+  {id:"D3-05",domain:3,objective:"3.1",type:"single-choice",question:"Which service allows you to run containers without managing the underlying servers?",options:[{key:"A",text:"Amazon EC2"},{key:"B",text:"AWS Fargate"},{key:"C",text:"Amazon RDS"},{key:"D",text:"AWS Lambda"}],answer:["B"],explanation:"AWS Fargate adalah mesin komputasi serverless untuk container yang bekerja dengan Amazon ECS dan EKS."},
+  {id:"D3-06",domain:3,objective:"3.3",type:"single-choice",question:"Which AWS service provides a fully managed NoSQL database with single-digit millisecond latency?",options:[{key:"A",text:"Amazon RDS"},{key:"B",text:"Amazon DynamoDB"},{key:"C",text:"Amazon Redshift"},{key:"D",text:"Amazon Aurora"}],answer:["B"],explanation:"Amazon DynamoDB adalah database key-value dan document NoSQL terkelola penuh dengan latensi satu digit milidetik."},
+  {id:"D3-07",domain:3,objective:"3.2",type:"single-choice",question:"A company needs a content delivery network (CDN) to deliver content to users globally with low latency. Which service should they use?",options:[{key:"A",text:"Amazon CloudFront"},{key:"B",text:"AWS Global Accelerator"},{key:"C",text:"Amazon Route 53"},{key:"D",text:"AWS Direct Connect"}],answer:["A"],explanation:"Amazon CloudFront adalah layanan CDN yang mempercepat distribusi konten web statis dan dinamis ke pengguna di seluruh dunia."},
+  {id:"D3-08",domain:3,objective:"3.4",type:"single-choice",question:"Which AWS service is used to build a virtual private network (VPC) in the cloud?",options:[{key:"A",text:"AWS VPN"},{key:"B",text:"Amazon VPC"},{key:"C",text:"AWS Direct Connect"},{key:"D",text:"Amazon Route 53"}],answer:["B"],explanation:"Amazon VPC memungkinkan Anda menyediakan bagian cloud AWS yang terisolasi secara logis untuk menjalankan resource."},
+  {id:"D3-09",domain:3,objective:"3.2",type:"single-choice",question:"Which service allows you to automatically distribute incoming application traffic across multiple targets, such as EC2 instances?",options:[{key:"A",text:"Amazon Route 53"},{key:"B",text:"Elastic Load Balancing (ELB)"},{key:"C",text:"AWS Auto Scaling"},{key:"D",text:"Amazon CloudFront"}],answer:["B"],explanation:"Elastic Load Balancing secara otomatis mendistribusikan lalu lintas aplikasi masuk ke beberapa target."},
+  {id:"D3-10",domain:3,objective:"3.3",type:"single-choice",question:"Which service provides a fully managed file system for Linux-based workloads that can be used with AWS Cloud services and on-premises resources?",options:[{key:"A",text:"Amazon EBS"},{key:"B",text:"Amazon S3"},{key:"C",text:"Amazon EFS"},{key:"D",text:"Amazon FSx"}],answer:["C"],explanation:"Amazon EFS (Elastic File System) adalah sistem file yang dapat diskalakan dan elastis untuk digunakan dengan layanan AWS Cloud dan sumber daya on-premises."},
+
+  // --- DOMAIN 4: BILLING, PRICING & SUPPORT ---
+  {id:"D4-01",domain:4,objective:"4.1",type:"single-choice",question:"Which AWS tool helps estimate the cost of services before you deploy them?",options:[{key:"A",text:"AWS Cost Explorer"},{key:"B",text:"AWS Pricing Calculator"},{key:"C",text:"AWS Budgets"},{key:"D",text:"AWS Trusted Advisor"}],answer:["B"],explanation:"AWS Pricing Calculator = estimasi biaya sebelum deploy. Cost Explorer = analisis historis; Budgets = alert anggaran."},
+  {id:"D4-02",domain:4,objective:"4.2",type:"single-choice",question:"Which AWS Support plan provides a Technical Account Manager (TAM) and concierge support?",options:[{key:"A",text:"Basic"},{key:"B",text:"Developer"},{key:"C",text:"Business"},{key:"D",text:"Enterprise"}],answer:["D"],explanation:"Enterprise Support menyertakan TAM, concierge, dan response time tercepat. Business punya 24/7 phone/chat tapi tanpa TAM dedicated."},
+  {id:"D4-03",domain:4,objective:"4.3",type:"single-choice",question:"A company wants to set up billing alarms to monitor their AWS spending. Which service should they use?",options:[{key:"A",text:"AWS Cost Explorer"},{key:"B",text:"AWS Budgets"},{key:"C",text:"AWS Organizations"},{key:"D",text:"AWS Pricing Calculator"}],answer:["B"],explanation:"AWS Budgets memungkinkan kamu menetapkan batas pengeluaran kustom dan mengirim alarm ketika melebihi batas tersebut."},
+  {id:"D4-04",domain:4,objective:"4.1",type:"single-choice",question:"Which AWS pricing model is best for workloads with predictable usage over a 1- or 3-year term?",options:[{key:"A",text:"On-Demand"},{key:"B",text:"Spot Instances"},{key:"C",text:"Savings Plans / Reserved Instances"},{key:"D",text:"Dedicated Hosts"}],answer:["C"],explanation:"Savings Plans dan Reserved Instances menawarkan diskon signifikan sebagai imbalan atas komitmen penggunaan selama 1 atau 3 tahun."},
+  {id:"D4-05",domain:4,objective:"4.2",type:"single-choice",question:"Which AWS service provides a consolidated billing feature for multiple AWS accounts?",options:[{key:"A",text:"AWS Organizations"},{key:"B",text:"AWS Cost Explorer"},{key:"C",text:"AWS Budgets"},{key:"D",text:"AWS Control Tower"}],answer:["A"],explanation:"AWS Organizations memungkinkan Anda mengonsolidasikan beberapa akun AWS ke dalam satu organisasi dan menggabungkan tagihan."},
+  {id:"D4-06",domain:4,objective:"4.3",type:"single-choice",question:"Which AWS Support plan is included by default and provides access to customer service, documentation, and whitepapers?",options:[{key:"A",text:"Basic"},{key:"B",text:"Developer"},{key:"C",text:"Business"},{key:"D",text:"Enterprise"}],answer:["A"],explanation:"Rencana Basic disertakan secara default untuk semua pelanggan AWS tanpa biaya tambahan."},
+  {id:"D4-07",domain:4,objective:"4.1",type:"single-choice",question:"Which AWS feature helps you manage costs by setting custom budgets and receiving alerts when thresholds are exceeded?",options:[{key:"A",text:"AWS Cost Explorer"},{key:"B",text:"AWS Budgets"},{key:"C",text:"AWS Pricing Calculator"},{key:"D",text:"AWS Trusted Advisor"}],answer:["B"],explanation:"AWS Budgets memungkinkan pengaturan anggaran kustom dan alarm untuk penggunaan atau cakupan."},
+  
+  // --- TAMBAHKAN SOAL DI SINI ---
+  // (Salin format di atas untuk menambah soal. Ganti id, domain, objective, question, options, answer, explanation)
+  // Targetkan sampai 270 soal (misal: D1: 65, D2: 80, D3: 90, D4: 35)
+
+];
+
+// ============================================================
 // STATE & CONFIG
 // ============================================================
-let BANK = [];
 const DOMAINS = { 1:{name:"Cloud Concepts"}, 2:{name:"Security & Compliance"}, 3:{name:"Cloud Technology & Services"}, 4:{name:"Billing, Pricing & Support"} };
-const KEY = "aws-clf-c02-quiz-v4";
+const KEY = "aws-clf-c02-quiz-v5";
 let store = JSON.parse(localStorage.getItem(KEY) || '{"hist":[]}');
 const state = { qs:[], idx:0, ans:{}, flags:{}, mode:"practice", start:0, timer:null, left:0, done:false, checked:false };
 
 // ============================================================
-// FETCH QUESTIONS.JSON
+// INIT
 // ============================================================
-async function loadQuestions() {
-  try {
-    const response = await fetch('questions.json');
-    if (!response.ok) throw new Error("HTTP error " + response.status);
-    BANK = await response.json();
-    document.getElementById("bankCount").textContent = BANK.length;
-    initApp();
-  } catch (error) {
-    console.error("Gagal memuat questions.json:", error);
-    document.getElementById("bankCount").textContent = "Error";
-    alert("Gagal memuat bank soal. Pastikan file questions.json ada di folder yang sama dan kamu membukanya via server lokal (bukan file://).");
-  }
-}
+document.getElementById("bankCount").textContent = BANK.length;
 
 function shuffle(a) { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function saveStore() { localStorage.setItem(KEY, JSON.stringify(store)); }
 
-// ============================================================
-// APP INIT
-// ============================================================
-function initApp() {
-  // --- Tabs ---
-  document.querySelectorAll(".tab").forEach(t => {
-    t.onclick = () => {
-      document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
-      t.classList.add("active");
-      ["practice","stats","guide"].forEach(id => {
-        document.getElementById("tab-"+id).classList.toggle("hide", id !== t.dataset.tab);
-      });
-      if(t.dataset.tab === "stats") renderStats();
-    };
-  });
-
-  // --- Theme ---
-  const themeBtn = document.getElementById("themeBtn");
-  themeBtn.onclick = () => {
-    const cur = document.documentElement.getAttribute("data-theme");
-    document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
-    themeBtn.textContent = cur === "dark" ? "🌙" : "☀️";
+// Tabs
+document.querySelectorAll(".tab").forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    ["practice","stats","guide"].forEach(id => {
+      document.getElementById("tab-"+id).classList.toggle("hide", id !== t.dataset.tab);
+    });
+    if(t.dataset.tab === "stats") renderStats();
   };
+});
 
-  // --- Setup Logic ---
-  let setupDomain = "all";
-  let setupMode = "practice";
+// Theme
+const themeBtn = document.getElementById("themeBtn");
+themeBtn.onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+  themeBtn.textContent = cur === "dark" ? "🌙" : "☀️";
+};
 
-  document.querySelectorAll(".pill-btn").forEach(b => {
-    b.onclick = () => {
-      document.querySelectorAll(".pill-btn").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      setupDomain = b.dataset.domain;
-    };
-  });
+// Setup Logic
+let setupDomain = "all";
+let setupMode = "practice";
 
-  document.querySelectorAll(".mode-card").forEach(b => {
-    b.onclick = () => {
-      document.querySelectorAll(".mode-card").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      setupMode = b.dataset.mode;
-    };
-  });
-
-  document.getElementById("startBtn").onclick = () => {
-    let pool = BANK;
-    if(setupDomain !== "all") {
-      pool = BANK.filter(q => q.domain == setupDomain);
-    }
-    
-    if(pool.length === 0) return alert("Belum ada soal untuk domain ini.");
-    
-    let qs = shuffle(pool);
-    if(setupMode === "exam") qs = qs.slice(0, 65);
-    else qs = qs.slice(0, 20); 
-
-    startQuiz(qs, setupMode, setupDomain);
+document.querySelectorAll(".pill-btn").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".pill-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    setupDomain = b.dataset.domain;
   };
+});
 
-  document.getElementById("homeBtn").onclick = backHome;
-  document.getElementById("againBtn").onclick = () => { backHome(); document.getElementById("startBtn").click(); };
-}
+document.querySelectorAll(".mode-card").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".mode-card").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    setupMode = b.dataset.mode;
+  };
+});
+
+document.getElementById("startBtn").onclick = () => {
+  let pool = BANK;
+  if(setupDomain !== "all") {
+    pool = BANK.filter(q => q.domain == setupDomain);
+  }
+  
+  if(pool.length === 0) return alert("Belum ada soal untuk domain ini.");
+  
+  let qs = shuffle(pool);
+  if(setupMode === "exam") qs = qs.slice(0, 65);
+  else qs = qs.slice(0, 20); 
+
+  startQuiz(qs, setupMode, setupDomain);
+};
 
 // ============================================================
 // QUIZ LOGIC
@@ -757,6 +734,9 @@ function backHome() {
   document.querySelector(".tabs").classList.remove("hide");
 }
 
+document.getElementById("homeBtn").onclick = backHome;
+document.getElementById("againBtn").onclick = () => { backHome(); document.getElementById("startBtn").click(); };
+
 function renderStats() {
   const body = document.getElementById("statsBody");
   const hist = store.hist || [];
@@ -780,9 +760,6 @@ function renderStats() {
         <td style="padding:10px 5px;border-bottom:1px solid var(--border)">${h.pass ? "✅ PASS" : "❌ FAIL"}</td></tr>`).join("")}
     </table>`;
 }
-
-// Mulai muat soal saat DOM siap
-document.addEventListener('DOMContentLoaded', loadQuestions);
 </script>
 </body>
 </html>
