@@ -1,0 +1,138 @@
+[
+  {
+    "id": "D1-01",
+    "domain": 1,
+    "objective": "1.1",
+    "type": "single-choice",
+    "question": "Which AWS Cloud benefit allows a company to replace large upfront capital expenditures with smaller, variable payments?",
+    "options": [
+      { "key": "A", "text": "Elasticity" },
+      { "key": "B", "text": "Agility" },
+      { "key": "C", "text": "Pay-as-you-go pricing" },
+      { "key": "D", "text": "Global reach" }
+    ],
+    "answer": ["C"],
+    "explanation": "Model pay-as-you-go mengubah CapEx menjadi OpEx. Elasticity = menambah/mengurangi resource otomatis; agility = cepat bereksperimen; global reach = deploy ke banyak region."
+  },
+  {
+    "id": "D1-02",
+    "domain": 1,
+    "objective": "1.1",
+    "type": "single-choice",
+    "question": "A startup needs to run workloads close to users in Europe and Asia. Which cloud concept does this describe?",
+    "options": [
+      { "key": "A", "text": "High availability" },
+      { "key": "B", "text": "Global reach" },
+      { "key": "C", "text": "Scalability" },
+      { "key": "D", "text": "Fault tolerance" }
+    ],
+    "answer": ["B"],
+    "explanation": "Global reach = deploy ke banyak Region/AZ sehingga dekat dengan pengguna. HA fokus uptime, scalability kapasitas, fault tolerance tetap jalan saat komponen gagal."
+  },
+  {
+    "id": "D1-03",
+    "domain": 1,
+    "objective": "1.2",
+    "type": "multi-select",
+    "question": "Which TWO are characteristics of the AWS Cloud? (Choose two.)",
+    "options": [
+      { "key": "A", "text": "Fixed capacity planning" },
+      { "key": "B", "text": "Trade capital expense for variable expense" },
+      { "key": "C", "text": "Benefit from massive economies of scale" },
+      { "key": "D", "text": "Mandatory long-term contracts" },
+      { "key": "E", "text": "Single-tenant hardware only" }
+    ],
+    "answer": ["B", "C"],
+    "explanation": "Enam benefit AWS Cloud: trade CapEx for variable expense, massive economies of scale, stop guessing capacity, increase speed & agility, stop spending on data centers, go global in minutes."
+  },
+  {
+    "id": "D2-01",
+    "domain": 2,
+    "objective": "2.1",
+    "type": "single-choice",
+    "question": "Which AWS service is used to centrally manage permissions and enforce least privilege across AWS accounts?",
+    "options": [
+      { "key": "A", "text": "AWS IAM" },
+      { "key": "B", "text": "Amazon GuardDuty" },
+      { "key": "C", "text": "AWS Shield" },
+      { "key": "D", "text": "Amazon Inspector" }
+    ],
+    "answer": ["A"],
+    "explanation": "AWS IAM mengelola user, group, role, dan policy. GuardDuty = deteksi ancaman, Shield = proteksi DDoS, Inspector = vulnerability scanning."
+  },
+  {
+    "id": "D2-02",
+    "domain": 2,
+    "objective": "2.2",
+    "type": "single-choice",
+    "question": "A company must encrypt data at rest in Amazon S3 with keys it fully controls and can rotate on demand. Which service should it use?",
+    "options": [
+      { "key": "A", "text": "SSE-S3" },
+      { "key": "B", "text": "SSE-KMS with customer managed keys" },
+      { "key": "C", "text": "SSE-C" },
+      { "key": "D", "text": "Client-side encryption only" }
+    ],
+    "answer": ["B"],
+    "explanation": "SSE-KMS dengan customer managed key memberi kontrol penuh atas key policy, rotasi, dan audit via CloudTrail."
+  },
+  {
+    "id": "D3-01",
+    "domain": 3,
+    "objective": "3.1",
+    "type": "single-choice",
+    "question": "Which AWS service provides resizable compute capacity in the cloud and supports multiple instance families?",
+    "options": [
+      { "key": "A", "text": "Amazon EC2" },
+      { "key": "B", "text": "AWS Lambda" },
+      { "key": "C", "text": "Amazon RDS" },
+      { "key": "D", "text": "Amazon S3" }
+    ],
+    "answer": ["A"],
+    "explanation": "Amazon EC2 = virtual server (IaaS). Lambda = serverless; RDS = managed database; S3 = object storage."
+  },
+  {
+    "id": "D3-02",
+    "domain": 3,
+    "objective": "3.2",
+    "type": "single-choice",
+    "question": "A team wants to run code without provisioning or managing servers and pay only for execution time. Which service fits BEST?",
+    "options": [
+      { "key": "A", "text": "Amazon EC2 On-Demand" },
+      { "key": "B", "text": "AWS Lambda" },
+      { "key": "C", "text": "Amazon ECS on EC2" },
+      { "key": "D", "text": "AWS Elastic Beanstalk" }
+    ],
+    "answer": ["B"],
+    "explanation": "AWS Lambda = serverless compute, bayar per request + durasi eksekusi, tanpa mengelola server."
+  },
+  {
+    "id": "D4-01",
+    "domain": 4,
+    "objective": "4.1",
+    "type": "single-choice",
+    "question": "Which AWS tool helps estimate the cost of services before you deploy them?",
+    "options": [
+      { "key": "A", "text": "AWS Cost Explorer" },
+      { "key": "B", "text": "AWS Pricing Calculator" },
+      { "key": "C", "text": "AWS Budgets" },
+      { "key": "D", "text": "AWS Trusted Advisor" }
+    ],
+    "answer": ["B"],
+    "explanation": "AWS Pricing Calculator = estimasi biaya sebelum deploy. Cost Explorer = analisis historis; Budgets = alert anggaran."
+  },
+  {
+    "id": "D4-02",
+    "domain": 4,
+    "objective": "4.2",
+    "type": "single-choice",
+    "question": "Which AWS Support plan provides a Technical Account Manager (TAM) and concierge support?",
+    "options": [
+      { "key": "A", "text": "Basic" },
+      { "key": "B", "text": "Developer" },
+      { "key": "C", "text": "Business" },
+      { "key": "D", "text": "Enterprise" }
+    ],
+    "answer": ["D"],
+    "explanation": "Enterprise Support menyertakan TAM, concierge, dan response time tercepat. Business punya 24/7 phone/chat tapi tanpa TAM dedicated."
+  }
+]
