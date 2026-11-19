@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
 /* =========================================
-   AWS MODERN THEME (BENTO GRID STYLE)
+   AWS MODERN THEME
    ========================================= */
 :root {
   --bg: #f8f9fa;
@@ -68,84 +68,41 @@ body {
 .wrap { max-width: 900px; margin: 0 auto; padding: 30px 20px 80px; }
 
 /* --- Topbar --- */
-.topbar {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 40px;
-}
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
 .brand { display: flex; align-items: center; gap: 15px; font-weight: 700; font-size: 18px; }
-.logo {
-  width: 42px; height: 42px; border-radius: 12px;
-  background: var(--accent); color: #fff;
-  display: grid; place-items: center; font-size: 20px;
-  box-shadow: 0 4px 12px rgba(255, 153, 0, 0.3);
-}
+.logo { width: 42px; height: 42px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 20px; box-shadow: 0 4px 12px rgba(255, 153, 0, 0.3); }
 .brand small { display: block; font-weight: 500; color: var(--text-muted); font-size: 13px; margin-top: 2px;}
 
 /* --- Chips & Buttons --- */
-.chip {
-  background: var(--surface); border: 1px solid var(--border);
-  padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600;
-  color: var(--text-muted); box-shadow: var(--shadow);
-}
+.chip { background: var(--surface); border: 1px solid var(--border); padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--text-muted); box-shadow: var(--shadow); }
 .chip b { color: var(--text-main); }
-.btn {
-  background: var(--surface); border: 1px solid var(--border);
-  color: var(--text-main); padding: 10px 18px; border-radius: var(--radius-md);
-  font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
-  transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px;
-}
+.btn { background: var(--surface); border: 1px solid var(--border); color: var(--text-main); padding: 10px 18px; border-radius: var(--radius-md); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px; }
 .btn:hover { background: var(--surface-hover); border-color: #d1d5db; transform: translateY(-1px); }
-.btn.primary {
-  background: var(--accent); color: #fff; border: none;
-  box-shadow: 0 4px 12px rgba(255, 153, 0, 0.2);
-}
+.btn.primary { background: var(--accent); color: #fff; border: none; box-shadow: 0 4px 12px rgba(255, 153, 0, 0.2); }
 .btn.primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(255, 153, 0, 0.3); }
 .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; }
 .btn.ghost:hover { background: var(--surface-hover); }
 
-/* --- Setup Screen (Muse Style) --- */
-.setup-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 35px; box-shadow: var(--shadow);
-  margin-bottom: 30px;
-}
+/* --- Setup Screen --- */
+.setup-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 35px; box-shadow: var(--shadow); margin-bottom: 30px; }
 .setup-card h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
 .setup-card p.sub { color: var(--text-muted); margin-bottom: 30px; font-size: 15px; }
-
-.section-label {
-  font-size: 12px; font-weight: 700; color: var(--text-muted);
-  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
-}
-
-/* Pilihan Domain (Pill) */
+.section-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
 .domain-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
-.pill-btn {
-  background: transparent; border: 1px solid var(--border); color: var(--text-main);
-  padding: 10px 18px; border-radius: 99px; font-size: 14px; font-weight: 600;
-  cursor: pointer; transition: all 0.2s;
-}
+.pill-btn { background: transparent; border: 1px solid var(--border); color: var(--text-main); padding: 10px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
 .pill-btn:hover { background: var(--surface-hover); }
 .pill-btn.active { border-color: var(--accent); background: var(--accent-light); color: var(--accent-hover); }
-
-/* Pilihan Mode (Card) */
 .mode-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
-.mode-card {
-  background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-md);
-  padding: 20px; cursor: pointer; text-align: left; transition: all 0.2s; position: relative;
-}
+.mode-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-md); padding: 20px; cursor: pointer; text-align: left; transition: all 0.2s; position: relative; }
 .mode-card:hover { border-color: #cbd5e1; background: var(--surface-hover); }
 .mode-card.active { border-color: var(--accent); background: var(--accent-light); }
 .mode-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--text-main); }
 .mode-card p { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
 .mode-card.active h3 { color: var(--accent-hover); }
-
 .start-btn { width: 100%; padding: 16px; font-size: 16px; justify-content: center; }
 
 /* --- Info Panel --- */
-.info-panel {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow);
-}
+.info-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow); }
 .info-panel h3 { font-size: 16px; margin-bottom: 12px; }
 .info-panel p { font-size: 14px; color: var(--text-muted); margin-bottom: 10px; }
 .info-panel b { color: var(--text-main); }
@@ -169,7 +126,9 @@ body {
 .opt.sel { border-color: var(--accent); background: var(--accent-light); }
 .opt.sel .k { background: var(--accent); color: #fff; border-color: var(--accent); }
 .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+.opt.correct .k { background: var(--ok); color: #fff; border-color: var(--ok); }
 .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.wrong .k { background: var(--bad); color: #fff; border-color: var(--bad); }
 .opt:disabled { cursor: default; }
 .fb { margin-top: 24px; padding: 20px; border-radius: var(--radius-md); display: none; }
 .fb.show { display: block; }
@@ -179,7 +138,6 @@ body {
 .fb.ok .verdict { color: var(--ok); }
 .fb.bad .verdict { color: var(--bad); }
 
-/* Navigasi Latihan */
 .practice-actions { display: flex; justify-content: flex-end; margin-top: 24px; }
 .qnav { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; }
 .flagbtn { border-color: var(--warn); color: var(--warn); }
@@ -216,7 +174,7 @@ body {
 .ritem .body .o.a { border-color: var(--ok); background: var(--ok-bg); }
 .ritem .body .o.mine { border-color: var(--bad); background: var(--bad-bg); }
 
-/* --- Tabs (untuk Statistik/Panduan) --- */
+/* --- Tabs --- */
 .tabs { display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 1px solid var(--border); }
 .tab { background: transparent; border: none; padding: 10px 15px; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; }
 .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
@@ -332,7 +290,7 @@ body {
         <button class="btn primary" id="checkBtn">Cek Jawaban</button>
       </div>
 
-      <!-- Navigasi Bawah (Exam Mode atau setelah cek jawaban) -->
+      <!-- Navigasi Bawah -->
       <div class="qnav" id="qnav" style="display:none">
         <button class="btn" id="prevBtn">← Sebelumnya</button>
         <button class="btn flagbtn" id="flagBtn">⚑ Ragu-ragu</button>
@@ -386,94 +344,100 @@ body {
 
 <script>
 // ============================================================
-// DATA SOAL (Saya tambahkan beberapa biar jadi 15 soal)
+// STATE & CONFIG
 // ============================================================
-const BANK = [
-  {id:"D1-01",d:1,o:"1.1",t:"Definisi",q:"Which AWS Cloud benefit allows a company to replace large upfront capital expenditures with smaller, variable payments?",opts:[{k:"A",v:"Elasticity"},{k:"B",v:"Agility"},{k:"C",v:"Pay-as-you-go pricing"},{k:"D",v:"Global reach"}],a:["C"],e:"Model **pay-as-you-go** mengubah CapEx menjadi OpEx. Elasticity = menambah/mengurangi resource otomatis; agility = cepat bereksperimen; global reach = deploy ke banyak region."},
-  {id:"D1-02",d:1,o:"1.1",t:"Skenario",q:"A startup needs to run workloads close to users in Europe and Asia. Which cloud concept does this describe?",opts:[{k:"A",v:"High availability"},{k:"B",v:"Global reach"},{k:"C",v:"Scalability"},{k:"D",v:"Fault tolerance"}],a:["B"],e:"**Global reach** = deploy ke banyak Region/AZ sehingga dekat dengan pengguna. HA fokus uptime, scalability kapasitas, fault tolerance tetap jalan saat komponen gagal."},
-  {id:"D1-03",d:1,o:"1.2",t:"Multi-select",q:"Which TWO are characteristics of the AWS Cloud? (Choose two.)",m:2,opts:[{k:"A",v:"Fixed capacity planning"},{k:"B",v:"Trade capital expense for variable expense"},{k:"C",v:"Benefit from massive economies of scale"},{k:"D",v:"Mandatory long-term contracts"},{k:"E",v:"Single-tenant hardware only"}],a:["B","C"],e:"Enam benefit AWS Cloud: trade CapEx for variable expense, massive economies of scale, stop guessing capacity, increase speed & agility, stop spending on data centers, go global in minutes."},
-  {id:"D1-04",d:1,o:"1.3",t:"Definisi",q:"What does the concept of 'elasticity' refer to in AWS?",opts:[{k:"A",v:"The ability to automatically scale resources up or down based on demand"},{k:"B",v:"The ability to recover from a disaster quickly"},{k:"C",v:"The ability to deploy applications globally"},{k:"D",v:"The ability to encrypt data at rest"}],a:["A"],e:"Elasticity adalah kemampuan menambah atau mengurangi resource secara otomatis sesuai kebutuhan (misal saat traffic naik, server nambah)."},
-  {id:"D2-01",d:2,o:"2.1",t:"Definisi",q:"Which AWS service is used to centrally manage permissions and enforce least privilege across AWS accounts?",opts:[{k:"A",v:"AWS IAM"},{k:"B",v:"Amazon GuardDuty"},{k:"C",v:"AWS Shield"},{k:"D",v:"Amazon Inspector"}],a:["A"],e:"**AWS IAM** mengelola user, group, role, dan policy. GuardDuty = deteksi ancaman, Shield = proteksi DDoS, Inspector = vulnerability scanning."},
-  {id:"D2-02",d:2,o:"2.2",t:"Skenario",q:"A company must encrypt data at rest in Amazon S3 with keys it fully controls and can rotate on demand. Which service should it use?",opts:[{k:"A",v:"SSE-S3"},{k:"B",v:"SSE-KMS with customer managed keys"},{k:"C",v:"SSE-C"},{k:"D",v:"Client-side encryption only"}],a:["B"],e:"**SSE-KMS dengan customer managed key** memberi kontrol penuh atas key policy, rotasi, dan audit via CloudTrail."},
-  {id:"D2-03",d:2,o:"2.3",t:"Definisi",q:"Which AWS service is a managed threat detection service that continuously monitors for malicious activity and unauthorized behavior?",opts:[{k:"A",v:"AWS WAF"},{k:"B",v:"Amazon GuardDuty"},{k:"C",v:"AWS Firewall Manager"},{k:"D",v:"Amazon Macie"}],a:["B"],e:"**Amazon GuardDuty** adalah layanan deteksi ancaman terkelola yang memantau aktivitas jahat menggunakan machine learning."},
-  {id:"D2-04",d:2,o:"2.4",t:"Definisi",q:"Under the AWS Shared Responsibility Model, which of the following is the customer's responsibility?",opts:[{k:"A",v:"Physical security of data centers"},{k:"B",v:"Patching the hypervisor"},{k:"C",v:"Configuring security groups and firewalls"},{k:"D",v:"Maintaining the underlying network infrastructure"}],a:["C"],e:"AWS bertanggung jawab atas keamanan 'of' the cloud (hardware, fasilitas). Pelanggan bertanggung jawab atas keamanan 'in' the cloud (konfigurasi, data, akses)."},
-  {id:"D3-01",d:3,o:"3.1",t:"Definisi",q:"Which AWS service provides resizable compute capacity in the cloud and supports multiple instance families?",opts:[{k:"A",v:"Amazon EC2"},{k:"B",v:"AWS Lambda"},{k:"C",v:"Amazon RDS"},{k:"D",v:"Amazon S3"}],a:["A"],e:"**Amazon EC2** = virtual server (IaaS). Lambda = serverless; RDS = managed database; S3 = object storage."},
-  {id:"D3-02",d:3,o:"3.2",t:"Skenario",q:"A team wants to run code without provisioning or managing servers and pay only for execution time. Which service fits BEST?",opts:[{k:"A",v:"Amazon EC2 On-Demand"},{k:"B",v:"AWS Lambda"},{k:"C",v:"Amazon ECS on EC2"},{k:"D",v:"AWS Elastic Beanstalk"}],a:["B"],e:"**AWS Lambda** = serverless compute, bayar per request + durasi eksekusi, tanpa mengelola server."},
-  {id:"D3-03",d:3,o:"3.3",t:"Definisi",q:"Which AWS service is a highly scalable object storage service?",opts:[{k:"A",v:"Amazon EBS"},{k:"B",v:"Amazon S3"},{k:"C",v:"Amazon EFS"},{k:"D",v:"Amazon Glacier"}],a:["B"],e:"**Amazon S3 (Simple Storage Service)** adalah object storage yang sangat skalabel. EBS = block storage untuk EC2, EFS = file storage."},
-  {id:"D3-04",d:3,o:"3.4",t:"Skenario",q:"A company wants a fully managed relational database service in the cloud. Which service should they choose?",opts:[{k:"A",v:"Amazon DynamoDB"},{k:"B",v:"Amazon Redshift"},{k:"C",v:"Amazon RDS"},{k:"D",v:"Amazon ElastiCache"}],a:["C"],e:"**Amazon RDS** adalah layanan database relasional terkelola (mendukung MySQL, PostgreSQL, Oracle, SQL Server, MariaDB, Aurora)."},
-  {id:"D4-01",d:4,o:"4.1",t:"Definisi",q:"Which AWS tool helps estimate the cost of services before you deploy them?",opts:[{k:"A",v:"AWS Cost Explorer"},{k:"B",v:"AWS Pricing Calculator"},{k:"C",v:"AWS Budgets"},{k:"D",v:"AWS Trusted Advisor"}],a:["B"],e:"**AWS Pricing Calculator** = estimasi biaya sebelum deploy. Cost Explorer = analisis historis; Budgets = alert anggaran."},
-  {id:"D4-02",d:4,o:"4.2",t:"Definisi",q:"Which AWS Support plan provides a Technical Account Manager (TAM) and concierge support?",opts:[{k:"A",v:"Basic"},{k:"B",v:"Developer"},{k:"C",v:"Business"},{k:"D",v:"Enterprise"}],a:["D"],e:"**Enterprise Support** menyertakan TAM, concierge, dan response time tercepat. Business punya 24/7 phone/chat tapi tanpa TAM dedicated."},
-  {id:"D4-03",d:4,o:"4.3",t:"Skenario",q:"A company wants to set up billing alarms to monitor their AWS spending. Which service should they use?",opts:[{k:"A",v:"AWS Cost Explorer"},{k:"B",v:"AWS Budgets"},{k:"C",v:"AWS Organizations"},{k:"D",v:"AWS Pricing Calculator"}],a:["B"],e:"**AWS Budgets** memungkinkan kamu menetapkan batas pengeluaran kustom dan mengirim alarm ketika melebihi batas tersebut."}
-];
-
+let BANK = [];
 const DOMAINS = { 1:{name:"Cloud Concepts"}, 2:{name:"Security & Compliance"}, 3:{name:"Cloud Technology & Services"}, 4:{name:"Billing, Pricing & Support"} };
-const KEY = "aws-clf-c02-quiz-v3";
-
+const KEY = "aws-clf-c02-quiz-v4";
 let store = JSON.parse(localStorage.getItem(KEY) || '{"hist":[]}');
 const state = { qs:[], idx:0, ans:{}, flags:{}, mode:"practice", start:0, timer:null, left:0, done:false, checked:false };
 
-document.getElementById("bankCount").textContent = BANK.length;
-
-function saveStore() { localStorage.setItem(KEY, JSON.stringify(store)); }
-function shuffle(a) { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
-
-// --- Tabs ---
-document.querySelectorAll(".tab").forEach(t => {
-  t.onclick = () => {
-    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
-    t.classList.add("active");
-    ["practice","stats","guide"].forEach(id => {
-      document.getElementById("tab-"+id).classList.toggle("hide", id !== t.dataset.tab);
-    });
-    if(t.dataset.tab === "stats") renderStats();
-  };
-});
-
-// --- Theme ---
-const themeBtn = document.getElementById("themeBtn");
-themeBtn.onclick = () => {
-  const cur = document.documentElement.getAttribute("data-theme");
-  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
-  themeBtn.textContent = cur === "dark" ? "🌙" : "☀️";
-};
-
-// --- Setup Logic ---
-let setupDomain = "all";
-let setupMode = "practice";
-
-document.querySelectorAll(".pill-btn").forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll(".pill-btn").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    setupDomain = b.dataset.domain;
-  };
-});
-
-document.querySelectorAll(".mode-card").forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll(".mode-card").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    setupMode = b.dataset.mode;
-  };
-});
-
-document.getElementById("startBtn").onclick = () => {
-  let pool = BANK;
-  if(setupDomain !== "all") {
-    pool = BANK.filter(q => q.d == setupDomain);
+// ============================================================
+// FETCH QUESTIONS.JSON
+// ============================================================
+async function loadQuestions() {
+  try {
+    const response = await fetch('questions.json');
+    if (!response.ok) throw new Error("HTTP error " + response.status);
+    BANK = await response.json();
+    document.getElementById("bankCount").textContent = BANK.length;
+    initApp();
+  } catch (error) {
+    console.error("Gagal memuat questions.json:", error);
+    document.getElementById("bankCount").textContent = "Error";
+    alert("Gagal memuat bank soal. Pastikan file questions.json ada di folder yang sama dan kamu membukanya via server lokal (bukan file://).");
   }
-  
-  if(pool.length === 0) return alert("Belum ada soal untuk domain ini.");
-  
-  let qs = shuffle(pool);
-  // Kalau mode exam, ambil maksimal 65. Kalau practice, ambil semua yang ada (atau batasi 20).
-  if(setupMode === "exam") qs = qs.slice(0, 65);
-  else qs = qs.slice(0, 20); 
+}
 
-  startQuiz(qs, setupMode, setupDomain);
-};
+function shuffle(a) { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function saveStore() { localStorage.setItem(KEY, JSON.stringify(store)); }
 
-// --- Quiz Logic ---
+// ============================================================
+// APP INIT
+// ============================================================
+function initApp() {
+  // --- Tabs ---
+  document.querySelectorAll(".tab").forEach(t => {
+    t.onclick = () => {
+      document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+      ["practice","stats","guide"].forEach(id => {
+        document.getElementById("tab-"+id).classList.toggle("hide", id !== t.dataset.tab);
+      });
+      if(t.dataset.tab === "stats") renderStats();
+    };
+  });
+
+  // --- Theme ---
+  const themeBtn = document.getElementById("themeBtn");
+  themeBtn.onclick = () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+    themeBtn.textContent = cur === "dark" ? "🌙" : "☀️";
+  };
+
+  // --- Setup Logic ---
+  let setupDomain = "all";
+  let setupMode = "practice";
+
+  document.querySelectorAll(".pill-btn").forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll(".pill-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      setupDomain = b.dataset.domain;
+    };
+  });
+
+  document.querySelectorAll(".mode-card").forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll(".mode-card").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      setupMode = b.dataset.mode;
+    };
+  });
+
+  document.getElementById("startBtn").onclick = () => {
+    let pool = BANK;
+    if(setupDomain !== "all") {
+      pool = BANK.filter(q => q.domain == setupDomain);
+    }
+    
+    if(pool.length === 0) return alert("Belum ada soal untuk domain ini.");
+    
+    let qs = shuffle(pool);
+    if(setupMode === "exam") qs = qs.slice(0, 65);
+    else qs = qs.slice(0, 20); 
+
+    startQuiz(qs, setupMode, setupDomain);
+  };
+
+  document.getElementById("homeBtn").onclick = backHome;
+  document.getElementById("againBtn").onclick = () => { backHome(); document.getElementById("startBtn").click(); };
+}
+
+// ============================================================
+// QUIZ LOGIC
+// ============================================================
 function startQuiz(qs, mode, domain) {
   state.qs = qs; state.idx = 0; state.ans = {}; state.flags = {}; state.mode = mode; state.done = false; state.checked = false; state.start = Date.now();
   
@@ -512,26 +476,26 @@ function tickTimer() {
 
 function render() {
   const q = state.qs[state.idx];
-  const isMulti = (q.a||[]).length > 1 || q.m;
-  state.checked = false; // Reset cek jawaban tiap pindah soal
+  const isMulti = (q.answer||[]).length > 1;
+  state.checked = false;
   
-  document.getElementById("qDomain").textContent = `Domain ${q.d} · ${DOMAINS[q.d].name}`;
-  document.getElementById("qObjective").textContent = "Objektif " + q.o;
-  document.getElementById("qType").textContent = q.t || "Soal";
+  document.getElementById("qDomain").textContent = `Domain ${q.domain} · ${DOMAINS[q.domain].name}`;
+  document.getElementById("qObjective").textContent = "Objektif " + q.objective;
+  document.getElementById("qType").textContent = q.type === "multi-select" ? "Multi-Select" : "Pilihan Tunggal";
   document.getElementById("qPick").classList.toggle("hide", !isMulti);
-  if(isMulti) document.getElementById("qPick").textContent = `Pilih ${q.a.length}`;
+  if(isMulti) document.getElementById("qPick").textContent = `Pilih ${q.answer.length}`;
 
-  document.getElementById("stem").textContent = q.q;
+  document.getElementById("stem").textContent = q.question;
   const opts = document.getElementById("opts");
   opts.className = "opts" + (isMulti ? " multi" : "");
   opts.innerHTML = "";
   
   const chosen = state.ans[state.idx] || [];
-  q.opts.forEach(o => {
+  q.options.forEach(o => {
     const btn = document.createElement("button");
-    btn.className = "opt" + (chosen.includes(o.k) ? " sel" : "");
-    btn.innerHTML = `<span class="k">${o.k}</span><span>${o.v}</span>`;
-    btn.onclick = () => choose(o.k, isMulti);
+    btn.className = "opt" + (chosen.includes(o.key) ? " sel" : "");
+    btn.innerHTML = `<span class="k">${o.key}</span><span>${o.text}</span>`;
+    btn.onclick = () => choose(o.key, isMulti);
     opts.appendChild(btn);
   });
 
@@ -544,13 +508,12 @@ function render() {
   const f = document.getElementById("fb");
   f.className = "fb";
 
-  // Tampilan tombol beda untuk Practice vs Exam
   const pActions = document.getElementById("practiceActions");
   const qnav = document.getElementById("qnav");
   
   if(state.mode === "practice") {
     pActions.classList.remove("hide");
-    qnav.style.display = "flex"; // Tetap butuh prev/next
+    qnav.style.display = "flex";
     document.getElementById("checkBtn").classList.remove("hide");
   } else {
     pActions.classList.add("hide");
@@ -580,13 +543,12 @@ document.getElementById("checkBtn").onclick = () => {
   state.checked = true;
   
   const q = state.qs[state.idx];
-  const isMulti = (q.a||[]).length > 1 || q.m;
   const opts = document.querySelectorAll(".opt");
   
   opts.forEach(btn => {
     btn.disabled = true;
     const key = btn.querySelector(".k").textContent;
-    if(q.a.includes(key)) btn.classList.add("correct");
+    if(q.answer.includes(key)) btn.classList.add("correct");
     else if(chosen.includes(key)) btn.classList.add("wrong");
     btn.classList.remove("sel");
   });
@@ -597,7 +559,7 @@ document.getElementById("checkBtn").onclick = () => {
   const g = gradeOne(state.idx);
   f.className = "fb show " + (g === "ok" ? "ok" : "bad");
   f.innerHTML = `<div class="verdict">${g === "ok" ? "Benar!" : "Salah/Kurang Tepat"}</div>
-    <p><b>Kunci:</b> ${q.a.join(", ")}</p><p style="margin-top:8px">${q.e || ""}</p>`;
+    <p><b>Kunci:</b> ${q.answer.join(", ")}</p><p style="margin-top:8px">${q.explanation || ""}</p>`;
 };
 
 function buildGrid() {
@@ -624,7 +586,7 @@ function gradeOne(i) {
   const q = state.qs[i];
   const a = (state.ans[i]||[]).slice().sort();
   if(!a.length) return "skip";
-  return JSON.stringify(a) === JSON.stringify(q.a.slice().sort()) ? "ok" : "no";
+  return JSON.stringify(a) === JSON.stringify(q.answer.slice().sort()) ? "ok" : "no";
 }
 
 document.getElementById("prevBtn").onclick = () => { if(state.idx > 0) { state.idx--; render(); } };
@@ -717,18 +679,18 @@ function renderReview() {
     item.className = "ritem";
     if(i === state.idx) item.open = true;
     const tag = g === "ok" ? "✅" : g === "skip" ? "⏭️" : "❌";
-    item.innerHTML = `<summary>${tag} ${i + 1}. ${q.q}</summary>`;
+    item.innerHTML = `<summary>${tag} ${i + 1}. ${q.question}</summary>`;
     
     const body = document.createElement("div");
     body.className = "body";
-    q.opts.forEach(o => {
-      const isAns = q.a.includes(o.k);
-      const isMine = mine.includes(o.k);
+    q.options.forEach(o => {
+      const isAns = q.answer.includes(o.key);
+      const isMine = mine.includes(o.key);
       const cls = isAns ? "o a" : (isMine ? "o mine" : "o");
-      body.innerHTML += `<div class="${cls}">${o.k}. ${o.v}</div>`;
+      body.innerHTML += `<div class="${cls}">${o.key}. ${o.text}</div>`;
     });
-    body.innerHTML += `<p style="margin:12px 0 0"><b>Kunci:</b> ${q.a.join(", ")} · <b>Jawabanmu:</b> ${mine.join(", ") || "—"}</p>`;
-    body.innerHTML += `<p style="margin:8px 0 0;color:var(--text-muted)">${q.e || ""}</p>`;
+    body.innerHTML += `<p style="margin:12px 0 0"><b>Kunci:</b> ${q.answer.join(", ")} · <b>Jawabanmu:</b> ${mine.join(", ") || "—"}</p>`;
+    body.innerHTML += `<p style="margin:8px 0 0;color:var(--text-muted)">${q.explanation || ""}</p>`;
     item.appendChild(body);
     box.appendChild(item);
   });
@@ -741,9 +703,6 @@ function backHome() {
   document.getElementById("tab-practice").classList.remove("hide");
   document.querySelector(".tabs").classList.remove("hide");
 }
-
-document.getElementById("homeBtn").onclick = backHome;
-document.getElementById("againBtn").onclick = () => { backHome(); document.getElementById("startBtn").click(); };
 
 function renderStats() {
   const body = document.getElementById("statsBody");
@@ -768,6 +727,9 @@ function renderStats() {
         <td style="padding:10px 5px;border-bottom:1px solid var(--border)">${h.pass ? "✅ PASS" : "❌ FAIL"}</td></tr>`).join("")}
     </table>`;
 }
+
+// Mulai muat soal saat DOM siap
+document.addEventListener('DOMContentLoaded', loadQuestions);
 </script>
 </body>
 </html>
