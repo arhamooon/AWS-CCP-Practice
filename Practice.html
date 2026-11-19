@@ -28,6 +28,8 @@
   --ok-bg: #e6f4e6;
   --bad: #d13212;
   --bad-bg: #fdeaea;
+  --warn: #f0b400;
+  --warn-bg: #fff8e1;
   
   --radius-lg: 20px;
   --radius-md: 12px;
@@ -342,7 +344,7 @@ html[data-theme="dark"] .dot.flag::after { color: #ffccbc; }
 
 <script>
 // ============================================================
-// BANK SOAL (Di dalam file HTML)
+// BANK SOAL (Langsung di dalam HTML agar bisa dibuka via file://)
 // ============================================================
 const BANK = [
   // --- DOMAIN 1: CLOUD CONCEPTS ---
@@ -390,8 +392,6 @@ const BANK = [
   
   // --- TAMBAHKAN SOAL DI SINI ---
   // (Salin format di atas untuk menambah soal. Ganti id, domain, objective, question, options, answer, explanation)
-  // Targetkan sampai 270 soal (misal: D1: 65, D2: 80, D3: 90, D4: 35)
-
 ];
 
 // ============================================================
