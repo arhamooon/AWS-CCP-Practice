@@ -6,7 +6,7 @@ Bank soal pilihan ganda + pembahasan Bahasa Indonesia, mengikuti 4 domain resmi 
 
 | Mau… | Buka |
 |---|---|
-| **▶️ Main Quiz (langsung dari browser)** | [arhamooon.github.io/AWS-CCP-Practice](https://arhamooon.github.io/AWS-CCP-Practice/) |
+| **▶️ Main Quiz (langsung dari browser)** | [AWS-CCP-Practice](https://arhamooon.github.io/AWS-CCP-Practice/) |
 | Edit / tambah soal | Edit array `const BANK = [...]` di dalam `Practice.html` |
 
 ## Format ujian CLF-C02
