@@ -143,15 +143,68 @@ body {
 .flagbtn { border-color: var(--warn); color: var(--warn); }
 .flagbtn.flag-on { background: var(--warn); color: #fff; }
 
+/* --- Peta Soal (Grid) --- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 8px; margin-top: 24px; }
-.dot { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-weight: 600; font-size: 13px; cursor: pointer; display: grid; place-items: center; transition: all 0.2s; }
+.dot { 
+  aspect-ratio: 1; 
+  border-radius: 10px; 
+  border: 1px solid var(--border); 
+  background: var(--surface); 
+  color: var(--text-muted); 
+  font-weight: 600; 
+  font-size: 13px; 
+  cursor: pointer; 
+  display: grid; 
+  place-items: center; 
+  transition: all 0.2s; 
+  position: relative; 
+}
+
 .dot:hover { border-color: var(--accent); color: var(--accent); }
 .dot.cur { outline: 2px solid var(--accent); color: var(--text-main); font-weight: 800; }
-.dot.done { background: var(--accent-light); color: var(--accent-hover); border-color: var(--accent); }
-.dot.flag { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+
+/* Sudah dijawab (Oranye AWS) */
+.dot.done { 
+  background: var(--accent-light); 
+  color: var(--accent-hover); 
+  border-color: var(--accent); 
+}
+
+/* Ragu-ragu (Coklat & ikon bendera) */
+.dot.flag { 
+  background: #fdf6e3; /* Coklat sangat muda */
+  border-color: #8b5a2b; /* Coklat kayu */
+  color: #5c3a21; /* Coklat gelap untuk teks */
+}
+
+/* Penyesuaian Coklat untuk Dark Mode */
+html[data-theme="dark"] .dot.flag {
+  background: #3e2723; /* Coklat gelap */
+  border-color: #a1887f; /* Coklat terang */
+  color: #ffccbc; /* Teks krem */
+}
+
+/* Ikon bendera di pojok kanan atas */
+.dot.flag::after {
+  content: '⚑';
+  position: absolute;
+  top: -2px;
+  right: 2px;
+  font-size: 10px;
+  color: #8b5a2b;
+}
+html[data-theme="dark"] .dot.flag::after { color: #ffccbc; }
+
+/* Hasil Akhir (Exam) */
 .dot.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
 .dot.no { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
 .dot.skip { border-style: dashed; opacity: 0.6; }
+
+/* --- Tombol Ragu-ragu di bawah --- */
+.flagbtn { border-color: #8b5a2b; color: #8b5a2b; background: transparent; }
+.flagbtn.flag-on { background: #8b5a2b; color: #fff; border-color: #8b5a2b; }
+html[data-theme="dark"] .flagbtn { border-color: #a1887f; color: #ffccbc; }
+html[data-theme="dark"] .flagbtn.flag-on { background: #a1887f; color: #232f3e; border-color: #a1887f; }
 
 /* --- Result Page --- */
 .score { width: 160px; height: 160px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) var(--deg, 0deg), var(--border) 0); position: relative; margin: 0 auto 20px; }
