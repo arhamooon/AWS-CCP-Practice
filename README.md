@@ -1,15 +1,16 @@
 # AWS Cloud Practitioner (CLF-C02) — Bank Soal & Latihan
 
-300 soal pilihan ganda + pembahasan Bahasa Indonesia, mengikuti 4 domain resmi CLF-C02.
+Bank soal pilihan ganda + pembahasan Bahasa Indonesia, mengikuti 4 domain resmi CLF-C02.
 
 ## Mulai cepat
+
 | Mau… | Buka |
 |---|---|
-| Latihan interaktif | `Practice.html` — |
-| Baca semua soal | `dist/bank-lengkap.md` |
-| Edit/tambah soal | `Questions/` |
+| Latihan interaktif (Practice & Exam Mode) | `Practice.html` — klik dua kali, jalan offline |
+| Edit / tambah soal | Edit array `const BANK = [...]` di dalam `Practice.html` |
 
 ## Format ujian CLF-C02
+
 | Item | Keterangan |
 |---|---|
 | Jumlah soal | 65 |
@@ -18,17 +19,33 @@
 | Tipe | pilihan tunggal + sesekali multi-select |
 | Esai/PBQ | tidak ada |
 
-## Isi bank soal
-| Domain | Bobot | Target soal |
-|---|---|---|
-| 1 Cloud Concepts | 24% | 72 |
-| 2 Security & Compliance | 30% | 90 |
-| 3 Cloud Technology & Services | 34% | 102 |
-| 4 Billing, Pricing & Support | 12% | 36 |
-| **Total** | | **300** |
+## Fitur `Practice.html`
 
-## Build ulang
-```bash
-python tools/parse_bank.py
-python tools/build_html.py
-python tools/build_md.py
+- **Practice Mode**: Feedback instan setelah klik "Cek Jawaban", ada pembahasan langsung.
+- **Exam Mode**: Simulasi ujian asli, timer 90 menit, skor akhir 100–1000.
+- **Pemilihan Domain**: Filter soal berdasarkan Domain 1–4, atau Semua Domain.
+- **Ragu-ragu**: Tandai soal dengan bendera coklat untuk dikunjungi nanti.
+- **Peta Soal**: Grid nomor soal dengan warna berbeda (Sudah dijawab = Oranye, Ragu-ragu = Coklat, Kosong = Abu-abu).
+- **Tema**: Light / Dark mode.
+- **Data tersimpan di `localStorage`**: Riwayat sesi dan progres tersimpan otomatis di browser.
+
+## Cara Menambah Soal
+
+Buka `Practice.html` dengan teks editor (VS Code, Notepad++, dll), cari `const BANK = [`, dan tambahkan objek soal baru di dalam array. Format:
+
+```javascript
+{
+  id: "D1-20",
+  domain: 1,
+  objective: "1.1",
+  type: "single-choice",   // atau "multi-select"
+  question: "Teks pertanyaan...",
+  options: [
+    { key: "A", text: "Opsi A" },
+    { key: "B", text: "Opsi B" },
+    { key: "C", text: "Opsi C" },
+    { key: "D", text: "Opsi D" }
+  ],
+  answer: ["C"],           // array, bisa lebih dari 1 untuk multi-select
+  explanation: "Pembahasan..."
+}
