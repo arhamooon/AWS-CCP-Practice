@@ -1,41 +1,34 @@
-AWS Certified Cloud Practitioner (CLF-C02)
+# AWS Cloud Practitioner (CLF-C02) — Bank Soal & Latihan
 
-My personal learning repository for preparing for the AWS Certified Cloud Practitioner (CLF-C02) certification.
+300 soal pilihan ganda + pembahasan Bahasa Indonesia, mengikuti 4 domain resmi CLF-C02.
 
-This repository contains my study notes, AWS service summaries, hands-on labs, practice questions, and exam preparation materials.
+## Mulai cepat
+| Mau… | Buka |
+|---|---|
+| Latihan interaktif | `dist/quiz.html` — klik dua kali, jalan offline |
+| Baca semua soal | `dist/bank-lengkap.md` |
+| Edit/tambah soal | `bank-soal/` |
 
-Exam Information
+## Format ujian CLF-C02
+| Item | Keterangan |
+|---|---|
+| Jumlah soal | 65 |
+| Waktu | 90 menit |
+| Skor | 100–1000, lulus **700** |
+| Tipe | pilihan tunggal + sesekali multi-select |
+| Esai/PBQ | tidak ada |
 
-Item	Details
-Certification	AWS Certified Cloud Practitioner
-Exam Code	CLF-C02
-Exam Duration	100 minutes
-Exam Format	Multiple Choice / Multiple Response
-Exam Status	Scheduled
+## Isi bank soal
+| Domain | Bobot | Target soal |
+|---|---|---|
+| 1 Cloud Concepts | 24% | 72 |
+| 2 Security & Compliance | 30% | 90 |
+| 3 Cloud Technology & Services | 34% | 102 |
+| 4 Billing, Pricing & Support | 12% | 36 |
+| **Total** | | **300** |
 
-Study Domains
-
-* Cloud Concepts
-* Security and Compliance
-* Cloud Technology and Services
-* Billing, Pricing, and Support
-
-Repository Contents
-
-* 01-cloud-concepts/ — Cloud computing fundamentals and AWS infrastructure.
-* 02-security-and-compliance/ — IAM, shared responsibility model, and AWS security.
-* 03-cloud-technology-and-services/ — Compute, storage, networking, and database services.
-* 04-billing-pricing-and-support/ — AWS pricing, billing, and support plans.
-* practice-questions/ — Practice questions organized by exam domain.
-* hands-on-labs/ — Practical exercises using AWS services.
-* exam-notes/ — Exam preparation notes and review materials.
-
-Learning Resources
-
-* AWS Cloud Practitioner Exam Guide
-* AWS Skill Builder
-* AWS Documentation
-
-Disclaimer
-
-This repository is intended for personal learning and exam preparation. All notes and explanations are written for educational purposes.
+## Build ulang
+```bash
+python tools/parse_bank.py
+python tools/build_html.py
+python tools/build_md.py
