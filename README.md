@@ -5,7 +5,7 @@
 ## Mulai cepat
 | Mau… | Buka |
 |---|---|
-| Latihan interaktif | `practice.html` — |
+| Latihan interaktif | `Practice.html` — |
 | Baca semua soal | `dist/bank-lengkap.md` |
 | Edit/tambah soal | `bank-soal/` |
 
