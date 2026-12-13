@@ -10,8 +10,12 @@ directly in your browser, on a phone or a computer.
 ## Quick Start
 
 1. Open the link above.
-2. Select **Start Session** (*Mulai Sesi*).
-3. Choose an answer and read the explanation.
+2. Select **Start Exam** on **Practice Exam 1**.
+3. Answer the 65 questions within 90 minutes, then review the explanations.
+
+There are seven practice exams. Work through them in order — each one
+covers different questions — and retake any exam to improve your score.
+Your best score for each exam is shown on its card.
 
 That is all. Nothing needs to be downloaded or registered to begin.
 
@@ -42,18 +46,27 @@ To keep a local copy of the quiz:
 
 ## What's Included
 
-The question bank contains **162 multiple-choice questions** covering the
-four CLF-C02 exam domains:
+The question bank contains **455 multiple-choice questions** covering the
+four CLF-C02 exam domains, organized into **seven fixed practice exams**
+of 65 questions each. Every question appears in exactly one exam, and
+each exam follows the official blueprint proportions.
 
 | Domain | Questions |
 | --- | ---: |
-| 1. Cloud Concepts | 32 |
-| 2. Security and Compliance | 49 |
-| 3. Cloud Technology and Services | 54 |
-| 4. Billing, Pricing, and Support | 27 |
-| **Total** | **162** |
+| 1. Cloud Concepts | 112 |
+| 2. Security and Compliance | 133 |
+| 3. Cloud Technology and Services | 154 |
+| 4. Billing, Pricing, and Support | 56 |
+| **Total** | **455** |
 
-Two study modes are available:
+Each **Practice Exam (1–7)** simulates the real exam: **65 questions in
+90 minutes**, scored from 100 to 1,000, with a passing score of **700**.
+Your status, best score, and last attempt for each exam are saved on your
+device and shown on its card.
+
+The practice exams are an additional way to practice — everything else
+remains as before. A **Custom Practice** section below the exams offers
+the original two study modes:
 
 - **Practice Mode** — untimed, with immediate feedback and an explanation
   after each question. Recommended for learning.
@@ -64,6 +77,8 @@ Two study modes are available:
 
 ## Features
 
+- Seven fixed practice exams (65 questions each) covering all 455 questions.
+- Best score and progress for each exam are saved on your device.
 - Questions and answer options are shuffled in every session.
 - An explanation in Indonesian accompanies every question.
 - Incorrectly answered questions are collected automatically for review.
@@ -136,7 +151,8 @@ is set to GitHub Actions.
   assets and offline support after the first visit (http/https only; the
   `file://` experience is unaffected).
 - Data is stored in `localStorage`: session history, domain statistics,
-  the wrong-answer collection, imported questions, and theme. History from
+  per-exam progress (attempts, best and last score), the wrong-answer
+  collection, imported questions, and theme. History from
   earlier versions remains readable and can be cleared from the Statistics
   tab.
 
@@ -151,11 +167,14 @@ is set to GitHub Actions.
   sharing, or re-importing. Editing `Questions.json` alone does **not**
   change the application; import the file through the app, or copy its
   contents into `const BANK` in `index.html`.
-- The bank contains 162 questions: Domain 1 = 32, Domain 2 = 49,
-  Domain 3 = 54, Domain 4 = 27.
+- The bank contains 455 questions: Domain 1 = 112, Domain 2 = 133,
+  Domain 3 = 154, Domain 4 = 56. Each question carries an `exam` field
+  (1–7) assigning it to exactly one practice exam; each exam contains
+  16/19/22/8 questions across the four domains. Imported questions have
+  no `exam` field and are used in Custom Practice only.
 - Question IDs: `D{domain}-{number}` for the original repository bank,
-  `D{domain}-X{number}` for additional original questions (2026-12-13),
-  and `IMP-...` for questions imported in the browser.
+  `D{domain}-X{number}` and `D{domain}-N{number}` for additional original
+  questions, and `IMP-...` for questions imported in the browser.
 
 </details>
 
@@ -185,7 +204,8 @@ format:
     { key: "D", text: "Option D" }
   ],
   answer: ["C"],                // array; more than one entry for multi-select
-  explanation: "Explanation..."
+  explanation: "Explanation...",
+  exam: 1                       // practice exam assignment, 1-7 (bank questions only)
 }
 ```
 
@@ -218,6 +238,10 @@ banks is not.
 <details>
 <summary><b>Changelog</b></summary>
 
+- **2026-12-13 — Seven practice exams:** the bank grew from 162 to 455
+  original questions, organized into seven fixed 65-question practice
+  exams with per-exam progress tracking. The all-English interface is
+  included in this release.
 - **2026-12-13 — Beginner-friendly release:** installable PWA with offline
   support, install/download/share controls in the app, and a README written
   for non-technical readers.
