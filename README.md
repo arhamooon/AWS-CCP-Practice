@@ -82,16 +82,3 @@ Untuk menambah permanen ke repo, tambahkan objek soal ke array `const BANK = [` 
 Hanya tambahkan/import soal yang kamu tulis sendiri atau yang kamu punya izin untuk menggunakannya.
 Soal dari situs latihan pihak ketiga (misalnya Cyberani) adalah konten berhak cipta pemiliknya —
 jangan menyalinnya ke repo publik ini tanpa izin. Tautan ke sumber belajar boleh, menyalin bank soalnya tidak.
-
-## Changelog
-
-### 2026-12-13 — Integrasi & perbaikan
-
-- Bank soal dibersihkan: 145 entri → 103 soal unik repo (34 duplikat persis dan 8 nyaris-duplikat dihapus, termasuk soal Domain 1–3 yang tersalin dengan label Domain 4), lalu digabung 59 soal orisinal baru (6 dilewati karena nyaris sama dengan soal yang sudah ada). Total **162 soal**: Domain 1 = 32, Domain 2 = 49, Domain 3 = 54, Domain 4 = 27.
-- Exam Semua Domain sekarang sesuai blueprint CLF-C02 (16/19/22/8), tanpa soal dobel dalam satu sesi; pilihan jawaban ikut diacak.
-- Timer exam per domain proporsional; timer mulai tepat di 90:00 untuk 65 soal.
-- Practice: status "sudah dicek" per soal persisten dan jawaban terkunci.
-- Submit exam tidak lagi terblokir soal ragu-ragu — sekarang konfirmasi dengan rincian jumlah soal ragu-ragu/kosong.
-- Multi-select dibatasi tepat sejumlah jawaban yang diminta.
-- Baru: akurasi per domain (hasil + statistik), koleksi soal salah, hapus riwayat, tema tersimpan, import/export JSON.
-- `Questions.json` disinkronkan dengan bank final; README diperbaiki (`Practice.html` → `index.html`, link quiz ke GitHub Pages).
