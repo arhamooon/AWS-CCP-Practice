@@ -1,0 +1,37 @@
+{
+  "name": "Latihan AWS CLF-C02",
+  "short_name": "Latihan AWS",
+  "lang": "id",
+  "description": "Latihan soal AWS Certified Cloud Practitioner (CLF-C02) dengan pembahasan Bahasa Indonesia. Gratis, tanpa daftar, bisa offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f9fa",
+  "theme_color": "#ff9900",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

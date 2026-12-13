@@ -1,63 +1,155 @@
-# AWS Cloud Practitioner (CLF-C02) — Bank Soal & Latihan
+# Latihan Soal AWS untuk Pemula ☁️
 
-Bank soal pilihan ganda + pembahasan Bahasa Indonesia, mengikuti 4 domain resmi CLF-C02.
-Aplikasi satu file (`index.html`), berjalan offline langsung dari browser — tanpa backend, tanpa build step.
+Latihan soal **AWS Certified Cloud Practitioner (CLF-C02)** dengan pembahasan
+Bahasa Indonesia — **gratis, tanpa daftar, tanpa install**, langsung dari HP
+atau laptop.
 
-## Mulai cepat
+## ▶️ [KLIK DI SINI UNTUK MULAI LATIHAN](https://arhamooon.github.io/AWS-CCP-Practice/)
 
-| Mau… | Buka |
+## Cara pakai (30 detik)
+
+1. Klik link besar di atas.
+2. Klik tombol **Mulai Sesi**.
+3. Pilih jawaban, baca pembahasannya. Selesai!
+
+Tidak ada yang perlu diunduh atau didaftarkan untuk mulai.
+
+## 📲 Pasang di HP (seperti aplikasi)
+
+Supaya ada ikonnya di layar utama dan bisa dibuka **tanpa internet**:
+
+| HP kamu | Caranya |
 | --- | --- |
-| **▶️ Main Quiz (langsung dari browser)** | [Buka Quiz](https://arhamooon.github.io/AWS-CCP-Practice/) |
-| Jalankan lokal | Download/clone repo ini, lalu buka `index.html` di browser (cukup klik dua kali / `file://`) |
-| Jalankan lokal via server | `python3 -m http.server` di folder repo, lalu buka `http://localhost:8000` |
-| Edit / tambah soal permanen | Edit array `const BANK = [...]` di dalam `index.html`, lalu sinkronkan `Questions.json` (atau pakai tombol Export) |
-| Tambah soal tanpa edit kode | Tombol **⬆ Import Soal JSON** di aplikasi |
+| **Android** (Chrome) | Buka [link quiz](https://arhamooon.github.io/AWS-CCP-Practice/) → ketuk menu **⋮** kanan atas → **Tambahkan ke layar utama** |
+| **iPhone** (Safari) | Buka [link quiz](https://arhamooon.github.io/AWS-CCP-Practice/) → ketuk tombol **Share** → **Add to Home Screen** |
+| **Laptop** (Chrome/Edge) | Buka [link quiz](https://arhamooon.github.io/AWS-CCP-Practice/) → klik ikon **install** di ujung kanan kolom alamat |
 
-> Link GitHub Pages di atas aktif setelah Pages diaktifkan sekali di repo:
-> **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save.**
-> Setelah itu quiz bisa dimainkan langsung dari browser tanpa download.
+Di dalam quiz juga ada tombol **📲 Pasang di HP / Laptop** yang memandu langkahnya.
+Setelah terpasang dan pernah dibuka sekali, quiz bisa dipakai offline.
 
-## Format ujian CLF-C02
+## ⬇️ Download untuk dipakai offline
 
-| Item | Keterangan |
-| --- | --- |
-| Jumlah soal | 65 |
-| Waktu | 90 menit |
-| Skor | 100–1000, lulus **700** |
-| Tipe | pilihan tunggal + sesekali multi-select |
-| Esai/PBQ | tidak ada |
+Kalau mau file-nya disimpan sendiri:
 
-Exam Mode **Semua Domain** mengambil 65 soal sesuai blueprint CLF-C02:
-Domain 1 (Cloud Concepts) 16 soal · Domain 2 (Security & Compliance) 19 ·
-Domain 3 (Cloud Technology & Services) 22 · Domain 4 (Billing, Pricing & Support) 8.
-Exam per domain memakai timer proporsional: 90 menit × jumlah soal ÷ 65.
+1. [Download ZIP-nya di sini](https://github.com/arhamooon/AWS-CCP-Practice/archive/refs/heads/main.zip)
+2. Buka folder **Download**, lalu ekstrak/unzip file itu
+   (Windows: klik kanan → **Extract All** · Mac: klik dua kali file ZIP-nya).
+3. Buka folder hasil ekstrak, lalu **klik dua kali `index.html`**.
+   Quiz langsung terbuka di browser, tanpa internet.
 
-## Fitur `index.html`
+## Isi latihan
 
-- **Practice Mode**: feedback instan setelah klik "Cek Jawaban", ada pembahasan langsung. Jawaban yang sudah dicek terkunci dan feedback-nya tetap tampil saat pindah-pindah soal.
-- **Exam Mode**: simulasi ujian asli sesuai blueprint, timer (90 menit untuk 65 soal, proporsional untuk per domain), skor akhir 100–1000, submit dengan konfirmasi bila masih ada soal ragu-ragu/kosong.
-- **Pemilihan Domain**: filter soal berdasarkan Domain 1–4, Semua Domain, atau **↩ Soal Salah** (koleksi soal yang pernah salah/kosong; keluar dari koleksi setelah dijawab benar).
-- **Pengacakan**: urutan soal dan urutan pilihan jawaban diacak setiap sesi, kunci jawaban menyesuaikan.
-- **Multi-select**: pilihan dibatasi tepat sejumlah jawaban yang diminta, dengan petunjuk di layar.
-- **Ragu-ragu**: tandai soal dengan bendera coklat untuk dikunjungi nanti.
-- **Peta Soal**: grid nomor soal (bisa diakses keyboard) dengan warna berbeda (Sudah dijawab = Oranye, Ragu-ragu = Coklat, Kosong = Abu-abu).
-- **Akurasi per Domain**: tampil di layar hasil dan di tab Statistik, untuk melihat domain terlemah.
-- **Tema**: Light / Dark mode, pilihan tema tersimpan.
-- **Import / Export JSON**: tambah soal milikmu sendiri lewat file JSON (tersimpan di browser), atau export seluruh bank soal.
-- **Data tersimpan di `localStorage`**: riwayat sesi, statistik per domain, koleksi soal salah, soal hasil import, dan tema. Riwayat lama dari versi sebelumnya tetap terbaca. Riwayat bisa dihapus dari tab Statistik.
+Total **162 soal** pilihan ganda, terbagi 4 topik (domain) ujian CLF-C02:
 
-## Bank soal & `Questions.json`
+| Topik | Jumlah soal |
+| --- | ---: |
+| 1. Cloud Concepts (konsep dasar cloud) | 32 |
+| 2. Security & Compliance (keamanan) | 49 |
+| 3. Cloud Technology & Services (layanan AWS) | 54 |
+| 4. Billing, Pricing & Support (biaya & dukungan) | 27 |
 
-- `index.html` menanam bank soal langsung di dalamnya (`const BANK = [...]`) supaya tetap bisa dibuka via `file://` tanpa server.
-- `Questions.json` adalah salinan bank yang sama dalam format JSON murni — untuk diedit, dibagikan, atau diimpor kembali lewat tombol Import. Mengedit `Questions.json` saja **tidak** mengubah aplikasi; setelah mengedit, impor file-nya lewat aplikasi, atau salin isinya ke `const BANK` di `index.html`.
-- ID soal: `D{domain}-{nomor}` untuk soal bawaan repo, `D{domain}-X{nomor}` untuk soal tambahan orisinal yang digabungkan pada pembaruan 2026-12-13, dan `IMP-...` untuk soal hasil import di browser.
+Ada dua mode:
 
-## Cara Menambah Soal
+- **Practice Mode** — santai, tanpa timer. Setiap jawaban langsung
+  diberi tahu benar/salah plus pembahasannya. Cocok untuk belajar.
+- **Exam Mode** — simulasi ujian asli: **65 soal, 90 menit**, skor 100–1000,
+  **lulus kalau ≥ 700**. Campuran soalnya mengikuti ujian asli
+  (16 + 19 + 22 + 8 dari keempat topik).
 
-Cara termudah: siapkan file JSON berisi array soal (format di bawah), lalu klik **⬆ Import Soal JSON** di aplikasi.
-Soal yang duplikat atau formatnya tidak valid akan dilewati dengan penjelasan; sisanya tersimpan di browser dan langsung ikut teracak.
+## Fitur
 
-Untuk menambah permanen ke repo, tambahkan objek soal ke array `const BANK = [` di `index.html` dan ke `Questions.json`. Format:
+- 🔀 Soal dan pilihan jawaban **diacak** setiap sesi, jadi tidak hafal urutan.
+- 💡 **Pembahasan** Bahasa Indonesia untuk setiap soal.
+- ↩️ **Koleksi soal salah** — soal yang pernah salah dikumpulkan otomatis
+  untuk dilatih lagi sampai bisa.
+- 📊 **Statistik** — lihat topik mana yang masih lemah.
+- 🌙 Mode **gelap/terang**.
+- 📴 Bisa **offline** setelah dipasang di HP atau di-download.
+- 🔗 Tombol **bagikan** untuk mengirim link quiz ke teman.
+
+## Pertanyaan yang sering ditanyakan
+
+**Perlu bayar?**
+Tidak. Gratis sepenuhnya.
+
+**Perlu buat akun / daftar?**
+Tidak. Klik link, langsung latihan.
+
+**Bisa di HP?**
+Bisa. Buka link-nya di browser HP, atau pasang ke layar utama
+seperti panduan di atas.
+
+**Bisa tanpa internet?**
+Bisa, setelah dipasang di layar utama atau setelah download versi ZIP.
+
+**Hasil latihan saya tersimpan di mana?**
+Di browser HP/laptop kamu sendiri. Tidak dikirim ke mana-mana,
+dan tidak ada yang bisa melihatnya selain kamu.
+
+**Ini soal ujian aslinya?**
+Bukan. Ini soal latihan yang ditulis untuk belajar, mengikuti topik
+resmi ujian CLF-C02 — bukan bocoran soal ujian.
+
+---
+
+## Untuk yang mau mengembangkan / kontribusi
+
+Bagian di bawah ini untuk yang paham teknis. Pengguna biasa tidak perlu membacanya.
+
+<details>
+<summary><b>Menjalankan & deploy</b></summary>
+
+Aplikasi satu file (`index.html`) + PWA (`manifest.webmanifest`, `sw.js`, ikon),
+tanpa backend dan tanpa build step. Berjalan via `file://` (klik dua kali),
+via server lokal (`python3 -m http.server`, lalu `http://localhost:8000`),
+dan live di GitHub Pages: https://arhamooon.github.io/AWS-CCP-Practice/
+Deploy otomatis lewat GitHub Actions (`.github/workflows/pages.yml`)
+setiap push ke `main`; Source Pages = GitHub Actions.
+
+</details>
+
+<details>
+<summary><b>Fitur teknis & penyimpanan data</b></summary>
+
+- Practice Mode: feedback instan, jawaban terkunci setelah dicek,
+  status per soal persisten lintas navigasi/flag.
+- Exam Mode: blueprint CLF-C02 (16/19/22/8), timer 90 menit untuk 65 soal,
+  proporsional untuk exam per domain, submit dengan konfirmasi bila ada
+  soal ragu-ragu/kosong, skor 100–1000 (lulus ≥ 700).
+- Pilihan jawaban diacak dengan remapping kunci; multi-select dibatasi
+  tepat sejumlah jawaban yang diminta.
+- Peta soal keyboard-accessible; akurasi per domain di hasil & statistik.
+- PWA: installable, service worker cache-first untuk aset same-origin,
+  offline setelah kunjungan pertama (hanya http/https, tidak mengganggu `file://`).
+- Data di `localStorage`: riwayat sesi, statistik domain, koleksi soal salah,
+  soal import, tema. Riwayat versi lama tetap terbaca; bisa dihapus dari tab Statistik.
+
+</details>
+
+<details>
+<summary><b>Bank soal & Questions.json</b></summary>
+
+- `index.html` menanam bank soal langsung di dalamnya (`const BANK = [...]`)
+  supaya tetap bisa dibuka via `file://` tanpa server.
+- `Questions.json` adalah salinan bank yang sama dalam JSON murni — untuk
+  diedit, dibagikan, atau diimpor kembali. Mengedit `Questions.json` saja
+  **tidak** mengubah aplikasi; impor file-nya lewat aplikasi, atau salin
+  isinya ke `const BANK` di `index.html`.
+- Total 162 soal: Domain 1 = 32, Domain 2 = 49, Domain 3 = 54, Domain 4 = 27.
+- ID soal: `D{domain}-{nomor}` soal bawaan repo, `D{domain}-X{nomor}` soal
+  tambahan orisinal (2026-12-13), `IMP-...` soal hasil import di browser.
+
+</details>
+
+<details>
+<summary><b>Menambah soal (import JSON / permanen)</b></summary>
+
+Termudah: siapkan file JSON berisi array soal, klik **⬆ Import Soal JSON**
+di aplikasi. Soal duplikat/format tidak valid dilewati dengan penjelasan;
+sisanya tersimpan di browser dan langsung ikut teracak.
+
+Untuk permanen ke repo, tambahkan objek soal ke `const BANK = [` di
+`index.html` dan ke `Questions.json`. Format:
 
 ```javascript
 {
@@ -77,8 +169,40 @@ Untuk menambah permanen ke repo, tambahkan objek soal ke array `const BANK = [` 
 }
 ```
 
-### Catatan hak cipta
+</details>
 
-Hanya tambahkan/import soal yang kamu tulis sendiri atau yang kamu punya izin untuk menggunakannya.
-Soal dari situs latihan pihak ketiga (misalnya Cyberani) adalah konten berhak cipta pemiliknya —
-jangan menyalinnya ke repo publik ini tanpa izin. Tautan ke sumber belajar boleh, menyalin bank soalnya tidak.
+<details>
+<summary><b>Struktur file</b></summary>
+
+| File | Isi |
+| --- | --- |
+| `index.html` | Aplikasi quiz (satu file, termasuk bank soal) |
+| `Questions.json` | Salinan bank soal dalam JSON |
+| `manifest.webmanifest`, `sw.js`, `icon*.png`, `icon.svg`, `apple-touch-icon.png` | PWA: pasang di layar utama + offline |
+| `.github/workflows/pages.yml` | Deploy otomatis ke GitHub Pages |
+| `README.md` | Halaman ini |
+
+</details>
+
+<details>
+<summary><b>Catatan hak cipta</b></summary>
+
+Hanya tambahkan/import soal yang kamu tulis sendiri atau yang kamu punya
+izin untuk menggunakannya. Soal dari situs latihan pihak ketiga adalah
+konten berhak cipta pemiliknya — jangan menyalinnya ke repo publik ini
+tanpa izin. Tautan ke sumber belajar boleh, menyalin bank soalnya tidak.
+
+</details>
+
+<details>
+<summary><b>Changelog</b></summary>
+
+- **2026-12-13 — Mudah dipakai untuk semua orang:** PWA (pasang di layar
+  utama + offline), tombol pasang/download offline/bagikan di aplikasi,
+  README ditulis ulang untuk pembaca non-IT.
+- **2026-12-13 — Integrasi & perbaikan:** bank soal dibersihkan
+  (145 entri → 103 unik, +59 soal orisinal = 162), exam sesuai blueprint,
+  pilihan diacak, koleksi soal salah, akurasi per domain, import/export JSON,
+  deploy GitHub Pages via Actions.
+
+</details>
