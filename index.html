@@ -189,7 +189,7 @@ html[data-theme="dark"] .dot.flag::after { color: #ffccbc; }
 .ritem .body .o.mine { border-color: var(--bad); background: var(--bad-bg); }
 
 /* --- Tabs --- */
-.tabs { display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 1px solid var(--border); }
+.tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; border-bottom: 1px solid var(--border); }
 .tab { background: transparent; border: none; padding: 10px 15px; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; }
 .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
@@ -236,6 +236,14 @@ html[data-theme="dark"] .exam-status.prog { color: var(--warn); border-color: va
 .exam-btn { width: 100%; justify-content: center; padding: 12px 8px; text-align: center; }
 @media (max-width: 380px) { .exam-actions { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .exams-card { padding: 20px; } .exam-grid { grid-template-columns: 1fr; } }
+
+/* --- Cheat Sheet tab --- */
+.cheat-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+.cheat-actions .btn { text-decoration: none; }
+.cheat-frame { background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px; }
+.cheat-frame a { display: block; }
+.cheat-img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.cheat-note { margin-top: 12px; font-size: 13px; color: var(--text-muted); }
 </style>
 </head>
 <body>
@@ -254,6 +262,7 @@ html[data-theme="dark"] .exam-status.prog { color: var(--warn); border-color: va
   <nav class="tabs" id="tabbar">
     <button class="tab active" data-tab="practice">Practice</button>
     <button class="tab" data-tab="stats">Statistics</button>
+    <button class="tab" data-tab="cheatsheet">Cheat Sheet</button>
     <button class="tab" data-tab="guide">Guide</button>
   </nav>
 
@@ -261,7 +270,7 @@ html[data-theme="dark"] .exam-status.prog { color: var(--warn); border-color: va
   <section id="tab-practice">
     <div class="easy-card" aria-label="Getting started">
       <h2>New here?</h2>
-      <p>Getting started is simple: select <b>Start Exam</b> on Practice Exam 1 below for a timed simulation, or <b>Start Practice</b> to study the same questions in domain order with instant explanations, no timer, and progress that is saved automatically. <b>No registration, no installation, and no cost</b> — it works directly on your phone or computer.</p>
+      <p>Getting started is simple: select <b>Start Exam</b> on Practice Exam 1 below for a timed simulation, or <b>Start Practice</b> to study the same questions in domain order with instant explanations, no timer, and progress that is saved automatically. <b>No registration, no installation, and no cost</b> — it works directly on your phone or computer. Prefer to review first? Open the <b>Cheat Sheet</b> tab for a one-page map of AWS services and how similar services differ.</p>
       <div class="easy-actions">
         <button class="btn primary easy-btn" id="installBtn" type="button">Install App</button>
         <a class="btn easy-btn" id="downloadBtn" href="https://github.com/arhamooon/AWS-CCP-Practice/archive/refs/heads/main.zip">Download Offline Version (ZIP)</a>
@@ -329,6 +338,24 @@ html[data-theme="dark"] .exam-status.prog { color: var(--warn); border-color: va
     </div>
   </section>
 
+  <!-- ================= CHEAT SHEET TAB ================= -->
+  <section id="tab-cheatsheet" class="hide">
+    <div class="setup-card">
+      <h2>AWS Services Cheat Sheet</h2>
+      <p class="sub">A visual map of the AWS services covered by CLF-C02, grouped by category, with side-by-side comparisons of similar services (for example S3 vs. EBS vs. EFS, or CloudWatch vs. CloudTrail vs. Config) and a sample web architecture. Explanations on the poster are in Indonesian. Tap the image to open it full size and zoom in.</p>
+      <div class="cheat-actions">
+        <a class="btn primary" href="cheat-sheet.webp" download="AWS-CLF-C02-Cheat-Sheet.webp">⬇ Download Image (WebP)</a>
+        <a class="btn" href="cheat-sheet.pdf" download="AWS-CLF-C02-Cheat-Sheet.pdf">⬇ Download PDF (Print)</a>
+      </div>
+      <div class="cheat-frame">
+        <a href="cheat-sheet.webp" target="_blank" rel="noopener" aria-label="Open the AWS services cheat sheet full size">
+          <img class="cheat-img" src="cheat-sheet.webp" loading="lazy" alt="AWS services cheat sheet for CLF-C02: services grouped by category with short Indonesian explanations, comparisons of similar services, and a sample web architecture diagram">
+        </a>
+      </div>
+      <p class="cheat-note">The cheat sheet is cached with the app, so it remains available offline after your first visit. It is an original study aid, not official AWS material.</p>
+    </div>
+  </section>
+
   <!-- ================= GUIDE TAB ================= -->
   <section id="tab-guide" class="hide">
     <div class="setup-card">
@@ -341,6 +368,8 @@ html[data-theme="dark"] .exam-status.prog { color: var(--warn); border-color: va
         <p style="color:var(--text-muted)">The 455-question bank is divided into seven fixed practice exams of 65 questions each, so every question appears in exactly one exam and each exam follows the CLF-C02 blueprint (Domain 1 = 16, Domain 2 = 19, Domain 3 = 22, Domain 4 = 8). In <b>Start Exam</b> (timed simulation, no answer hints) question and answer order are shuffled on every attempt, as in the real exam. <b>Start Practice</b> uses the same 65 questions untimed, ordered by domain and task (Domain 1 to 4), with instant feedback as soon as you answer — for multiple-answer questions, feedback appears once you have selected the required number of answers. Practice progress is saved automatically in this browser: exit at any point and use <b>Continue Practice</b> on the card to resume exactly where you left off, or <b>Restart Practice</b> to begin again. The same instant feedback, ordering, and saving apply to Custom Practice. Your best score, last score, and attempt count for each exam are saved in this browser and shown on its card: <b>Not started</b>, <b>In progress</b> (attempted, best score below 700), or <b>Completed</b> (best score 700 or above). Exam status and best score reflect exam attempts only; practice results are tracked separately on the card.</p>
         <h3 style="margin:20px 0 8px">Alignment with the Official Exam Guide</h3>
         <p style="color:var(--text-muted)">The bank is aligned with the official AWS Certified Cloud Practitioner (CLF-C02) exam guide: Domain 1 Cloud Concepts (24%), Domain 2 Security and Compliance (30%), Domain 3 Cloud Technology and Services (34%), and Domain 4 Billing, Pricing, and Support (12%). Every question is tagged with one of the 19 official task statements (1.1–4.3), each task is covered by 18–35 questions across the bank, and every practice exam touches all 19 tasks. See the <a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html" target="_blank" rel="noopener">official CLF-C02 exam guide</a> and the <a href="https://skillbuilder.aws/category/exam-prep/cloud-practitioner-foundational-CLF-C02" target="_blank" rel="noopener">AWS Skill Builder exam-prep hub</a> (including the free Official Practice Question Set) for AWS's own preparation materials. All questions here are original study questions; they are not AWS or third-party exam content, and this site is not endorsed by AWS.</p>
+        <h3 style="margin:20px 0 8px">Cheat Sheet</h3>
+        <p style="color:var(--text-muted)">The <b>Cheat Sheet</b> tab contains a visual map of the AWS services covered by CLF-C02, grouped by category with short explanations in Indonesian, comparisons of similar services, and a sample web architecture. Use it to review before a practice exam, tap the image to zoom, or download it as an image or PDF for offline study.</p>
         <h3 style="margin:20px 0 8px">Missed-Question Review</h3>
         <p style="color:var(--text-muted)">Incorrect or unanswered questions are added automatically to the <b>Review Missed Questions</b> collection on the start screen. Practice them again in Practice Mode; a question leaves the collection once you answer it correctly.</p>
         <h3 style="margin:20px 0 8px">Importing Questions</h3>
@@ -1180,7 +1209,7 @@ document.querySelectorAll(".tab").forEach(t => {
   t.onclick = () => {
     document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
     t.classList.add("active");
-    ["practice","stats","guide"].forEach(id => {
+    ["practice","stats","cheatsheet","guide"].forEach(id => {
       document.getElementById("tab-"+id).classList.toggle("hide", id !== t.dataset.tab);
     });
     if(t.dataset.tab === "stats") renderStats();
@@ -1286,6 +1315,7 @@ function startQuiz(qs, mode, domain, pkg, opts) {
   document.getElementById("tab-practice").classList.add("hide");
   document.getElementById("tab-stats").classList.add("hide");
   document.getElementById("tab-guide").classList.add("hide");
+  document.getElementById("tab-cheatsheet").classList.add("hide");
   document.querySelector(".tabs").classList.add("hide");
   document.getElementById("result").classList.add("hide");
   document.getElementById("quiz").classList.remove("hide");

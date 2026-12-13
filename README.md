@@ -20,6 +20,11 @@ There are seven practice exams. Work through them in order — each one
 covers different questions — and retake any exam to improve your score.
 Your best score for each exam is shown on its card.
 
+Prefer to review first? Open the **Cheat Sheet** tab for a visual map of
+the AWS services covered by CLF-C02, grouped by category, with
+comparisons of similar services. It can also be downloaded as an image
+or PDF for offline study.
+
 That is all. Nothing needs to be downloaded or registered to begin.
 
 ## Install on Your Device
@@ -136,6 +141,9 @@ the original two study modes:
 - Practice progress is saved automatically in your browser — exit and
   continue exactly where you left off.
 - An explanation in Indonesian accompanies every question.
+- A **Cheat Sheet** tab with a visual AWS services map (grouped by
+  category, with comparisons of similar services), downloadable as an
+  image or PDF and available offline.
 - Incorrectly answered questions are collected automatically for review.
 - Statistics show accuracy by domain, highlighting areas that need work.
 - Light and dark themes.
@@ -179,7 +187,8 @@ the quiz.
 <summary><b>Running locally and deployment</b></summary>
 
 The application is a single HTML file (`index.html`) with PWA support
-(`manifest.webmanifest`, `sw.js`, and icons). There is no backend and no
+(`manifest.webmanifest`, `sw.js`, and icons), plus cheat sheet assets
+(`cheat-sheet.webp` and `cheat-sheet.pdf`). There is no backend and no
 build step. It runs by opening `index.html` directly (`file://`), through
 a local server (`python3 -m http.server`, then
 `http://localhost:8000`), and live on GitHub Pages at
