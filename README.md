@@ -11,8 +11,8 @@ directly in your browser, on a phone or a computer.
 
 1. Open the link above.
 2. Select **Start Exam** on **Practice Exam 1** for a timed simulation,
-   or **Start Practice** to study the same questions with instant
-   explanations and no timer.
+   or **Start Practice** to study the same questions in domain order with
+   instant explanations, no timer, and progress saved automatically.
 3. Answer the 65 questions (within 90 minutes in Exam mode), then review
    the explanations.
 
@@ -62,13 +62,51 @@ each exam follows the official blueprint proportions.
 | 4. Billing, Pricing, and Support | 56 |
 | **Total** | **455** |
 
+The bank is aligned with the
+[official AWS CLF-C02 exam guide](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html):
+every question is tagged with one of the 19 official task statements,
+each task is covered by 18–35 questions, and every practice exam touches
+all 19 tasks.
+
+| Official task statement | Questions |
+| --- | ---: |
+| 1.1 Define the benefits of the AWS Cloud | 28 |
+| 1.2 Identify design principles of the AWS Cloud | 28 |
+| 1.3 Understand migration benefits and strategies | 28 |
+| 1.4 Understand concepts of cloud economics | 28 |
+| 2.1 Understand the AWS shared responsibility model | 31 |
+| 2.2 Understand security, governance, and compliance concepts | 33 |
+| 2.3 Identify AWS access management capabilities | 35 |
+| 2.4 Identify components and resources for security | 34 |
+| 3.1 Define methods of deploying and operating in the AWS Cloud | 19 |
+| 3.2 Define the AWS global infrastructure | 18 |
+| 3.3 Identify AWS compute services | 21 |
+| 3.4 Identify AWS database services | 19 |
+| 3.5 Identify AWS network services | 18 |
+| 3.6 Identify AWS storage services | 19 |
+| 3.7 Identify AWS AI/ML and analytics services | 21 |
+| 3.8 Identify services from other in-scope categories | 19 |
+| 4.1 Compare AWS pricing models | 19 |
+| 4.2 Understand billing, budget, and cost management resources | 19 |
+| 4.3 Identify technical resources and AWS Support options | 18 |
+
+For AWS's own preparation materials, see the
+[AWS Skill Builder CLF-C02 exam-prep hub](https://skillbuilder.aws/category/exam-prep/cloud-practitioner-foundational-CLF-C02),
+which includes the free Official Practice Question Set. All questions in
+this repository are original study questions — they are not AWS or
+third-party exam content, and this project is not endorsed by AWS.
+
 Each **Practice Exam (1–7)** can be taken in two ways:
 
 - **Start Exam** — a simulation of the real exam: **65 questions in
   90 minutes**, scored from 100 to 1,000, with a passing score of
   **700** and no answer hints.
-- **Start Practice** — the same 65 questions with instant feedback and
-  an explanation after each answer, and no timer. Recommended for
+- **Start Practice** — the same 65 questions ordered by domain and task
+  (Domain 1 to 4), with instant feedback as soon as you answer (for
+  multiple-answer questions, once you have selected the required number
+  of answers) and no timer. Progress is saved automatically: exit at any
+  point and select **Continue Practice** on the card to resume where you
+  left off, or **Restart Practice** to begin again. Recommended for
   learning a package before attempting it as an exam.
 
 Your exam status, best score, and last attempt for each package are saved
@@ -79,8 +117,10 @@ The practice exams are an additional way to practice — everything else
 remains as before. A **Custom Practice** section below the exams offers
 the original two study modes:
 
-- **Practice Mode** — untimed, with immediate feedback and an explanation
-  after each question. Recommended for learning.
+- **Practice Mode** — untimed, with immediate feedback as soon as you
+  answer. Questions are ordered by domain, and progress is saved
+  automatically so you can exit and continue later. Recommended for
+  learning.
 - **Exam Mode** — a simulation of the real exam: **65 questions in
   90 minutes**, scored from 100 to 1,000, with a passing score of **700**.
   Questions are drawn in the same proportions as the official exam
@@ -91,7 +131,10 @@ the original two study modes:
 - Seven fixed practice exams (65 questions each) covering all 455 questions,
   each available as a timed exam or as untimed practice with explanations.
 - Best score and progress for each exam are saved on your device.
-- Questions and answer options are shuffled in every session.
+- Exam questions and answer options are shuffled in every session, as in
+  the real exam; practice questions are ordered by domain and task.
+- Practice progress is saved automatically in your browser — exit and
+  continue exactly where you left off.
 - An explanation in Indonesian accompanies every question.
 - Incorrectly answered questions are collected automatically for review.
 - Statistics show accuracy by domain, highlighting areas that need work.
@@ -121,7 +164,9 @@ else can see it.
 
 **Are these the real exam questions?**
 No. These are original practice questions written for study, aligned with
-the official CLF-C02 exam topics. They are not leaked exam content.
+the official CLF-C02 exam guide's domains and task statements. They are
+not leaked exam content and are not copied from AWS or any third-party
+practice site.
 
 ---
 
@@ -149,8 +194,11 @@ is set to GitHub Actions.
 <details>
 <summary><b>Technical features and data storage</b></summary>
 
-- Practice Mode: instant feedback, answers locked once checked, and
-  per-question state preserved across navigation and flagging.
+- Practice Mode: instant feedback on selection (multiple-answer questions
+  check once the required number of answers is selected; no Check Answer
+  button), answers locked once checked, questions ordered by domain and
+  task, and in-progress sessions saved to `localStorage`
+  (`store.savedPractice`, keyed by package or custom scope) for resume.
 - Exam Mode: CLF-C02 blueprint weighting (16/19/22/8), a 90-minute timer
   for 65 questions (scaled proportionally for single-domain exams),
   submission confirmation when questions are flagged or unanswered, and a
@@ -163,8 +211,9 @@ is set to GitHub Actions.
   assets and offline support after the first visit (http/https only; the
   `file://` experience is unaffected).
 - Data is stored in `localStorage`: session history, domain statistics,
-  per-exam progress (attempts, best and last score), the wrong-answer
-  collection, imported questions, and theme. History from
+  per-exam progress (attempts, best and last score), saved in-progress
+  practice sessions, the wrong-answer collection, imported questions, and
+  theme. History from
   earlier versions remains readable and can be cleared from the Statistics
   tab.
 
@@ -182,8 +231,9 @@ is set to GitHub Actions.
 - The bank contains 455 questions: Domain 1 = 112, Domain 2 = 133,
   Domain 3 = 154, Domain 4 = 56. Each question carries an `exam` field
   (1–7) assigning it to exactly one practice exam; each exam contains
-  16/19/22/8 questions across the four domains. Imported questions have
-  no `exam` field and are used in Custom Practice only.
+  16/19/22/8 questions across the four domains, and every exam touches
+  all 19 official task statements (`objective` field, 1.1–4.3). Imported
+  questions have no `exam` field and are used in Custom Practice only.
 - Question IDs: `D{domain}-{number}` for the original repository bank,
   `D{domain}-X{number}` and `D{domain}-N{number}` for additional original
   questions, and `IMP-...` for questions imported in the browser.
@@ -250,6 +300,13 @@ banks is not.
 <details>
 <summary><b>Changelog</b></summary>
 
+- **2026-12-14 — Official-guide alignment and practice flow:** every
+  question mapped to one of the 19 official CLF-C02 task statements with
+  balanced coverage (18–35 questions per task; every exam touches all 19
+  tasks); out-of-scope and duplicate questions replaced with original
+  in-scope ones. Practice now gives instant feedback on selection with no
+  Check Answer button, orders questions by domain and task, and saves
+  progress automatically for resume (exam mode remains shuffled).
 - **2026-12-14 — Practice mode per package:** each Practice Exam (1–7)
   can now also be taken with **Start Practice** — the same 65 questions,
   untimed, with instant feedback and explanations. Practice results are
