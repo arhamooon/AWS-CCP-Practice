@@ -10,8 +10,11 @@ directly in your browser, on a phone or a computer.
 ## Quick Start
 
 1. Open the link above.
-2. Select **Start Exam** on **Practice Exam 1**.
-3. Answer the 65 questions within 90 minutes, then review the explanations.
+2. Select **Start Exam** on **Practice Exam 1** for a timed simulation,
+   or **Start Practice** to study the same questions with instant
+   explanations and no timer.
+3. Answer the 65 questions (within 90 minutes in Exam mode), then review
+   the explanations.
 
 There are seven practice exams. Work through them in order — each one
 covers different questions — and retake any exam to improve your score.
@@ -59,10 +62,18 @@ each exam follows the official blueprint proportions.
 | 4. Billing, Pricing, and Support | 56 |
 | **Total** | **455** |
 
-Each **Practice Exam (1–7)** simulates the real exam: **65 questions in
-90 minutes**, scored from 100 to 1,000, with a passing score of **700**.
-Your status, best score, and last attempt for each exam are saved on your
-device and shown on its card.
+Each **Practice Exam (1–7)** can be taken in two ways:
+
+- **Start Exam** — a simulation of the real exam: **65 questions in
+  90 minutes**, scored from 100 to 1,000, with a passing score of
+  **700** and no answer hints.
+- **Start Practice** — the same 65 questions with instant feedback and
+  an explanation after each answer, and no timer. Recommended for
+  learning a package before attempting it as an exam.
+
+Your exam status, best score, and last attempt for each package are saved
+on your device and shown on its card; practice results are tracked
+separately and do not affect the exam status or best score.
 
 The practice exams are an additional way to practice — everything else
 remains as before. A **Custom Practice** section below the exams offers
@@ -77,7 +88,8 @@ the original two study modes:
 
 ## Features
 
-- Seven fixed practice exams (65 questions each) covering all 455 questions.
+- Seven fixed practice exams (65 questions each) covering all 455 questions,
+  each available as a timed exam or as untimed practice with explanations.
 - Best score and progress for each exam are saved on your device.
 - Questions and answer options are shuffled in every session.
 - An explanation in Indonesian accompanies every question.
@@ -238,6 +250,10 @@ banks is not.
 <details>
 <summary><b>Changelog</b></summary>
 
+- **2026-12-14 — Practice mode per package:** each Practice Exam (1–7)
+  can now also be taken with **Start Practice** — the same 65 questions,
+  untimed, with instant feedback and explanations. Practice results are
+  tracked separately from exam scores.
 - **2026-12-13 — Seven practice exams:** the bank grew from 162 to 455
   original questions, organized into seven fixed 65-question practice
   exams with per-exam progress tracking. The all-English interface is

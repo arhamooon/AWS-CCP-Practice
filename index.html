@@ -228,7 +228,9 @@ html[data-theme="dark"] .dot.flag::after { color: #ffccbc; }
 .exam-status.done { color: var(--ok); border-color: var(--ok); background: var(--ok-bg); }
 .exam-status.prog { color: #b26a00; border-color: #b26a00; background: var(--warn-bg); }
 html[data-theme="dark"] .exam-status.prog { color: var(--warn); border-color: var(--warn); }
-.exam-btn { width: 100%; justify-content: center; margin-top: 14px; padding: 12px; }
+.exam-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.exam-btn { width: 100%; justify-content: center; padding: 12px 8px; text-align: center; }
+@media (max-width: 380px) { .exam-actions { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .exams-card { padding: 20px; } .exam-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -255,7 +257,7 @@ html[data-theme="dark"] .exam-status.prog { color: var(--warn); border-color: va
   <section id="tab-practice">
     <div class="easy-card" aria-label="Getting started">
       <h2>New here?</h2>
-      <p>Getting started is simple: select <b>Start Exam</b> on Practice Exam 1 below and answer the questions. <b>No registration, no installation, and no cost</b> — it works directly on your phone or computer.</p>
+      <p>Getting started is simple: select <b>Start Exam</b> on Practice Exam 1 below for a timed simulation, or <b>Start Practice</b> to study the same questions with instant explanations and no timer. <b>No registration, no installation, and no cost</b> — it works directly on your phone or computer.</p>
       <div class="easy-actions">
         <button class="btn primary easy-btn" id="installBtn" type="button">Install App</button>
         <a class="btn easy-btn" id="downloadBtn" href="https://github.com/arhamooon/AWS-CCP-Practice/archive/refs/heads/main.zip">Download Offline Version (ZIP)</a>
@@ -265,7 +267,7 @@ html[data-theme="dark"] .exam-status.prog { color: var(--warn); border-color: va
     </div>
     <div class="exams-card">
       <h2>Practice Exams</h2>
-      <p class="sub">Seven fixed practice exams that together cover all 455 questions. Each exam has 65 questions, a 90-minute timer, and a passing score of 700 — just like the real CLF-C02 exam. Work through them in order, then retake any exam to improve your score.</p>
+      <p class="sub">Seven fixed practice exams that together cover all 455 questions. Each package has 65 questions and can be taken two ways: <b>Start Exam</b> is a timed simulation (90 minutes, passing score 700, just like the real CLF-C02 exam), while <b>Start Practice</b> uses the same questions with instant feedback and explanations and no timer. Work through them in order, then retake any package to improve your score.</p>
       <div class="exam-grid" id="examGrid"></div>
     </div>
     <div class="setup-card">
@@ -331,7 +333,7 @@ html[data-theme="dark"] .exam-status.prog { color: var(--warn); border-color: va
         <p style="margin-bottom:15px;color:var(--text-muted)">The simulated score is calculated as <b>100 + (9 × percentage correct)</b>, with a maximum of 1,000. The pass mark is <b>700 or above</b> (approximately 67% correct).</p>
         <p style="color:var(--text-muted)">The real AWS exam uses a scaled scoring system whose per-question weights are not disclosed.</p>
         <h3 style="margin:20px 0 8px">Practice Exams 1–7</h3>
-        <p style="color:var(--text-muted)">The 455-question bank is divided into seven fixed practice exams of 65 questions each, so every question appears in exactly one exam and each exam follows the CLF-C02 blueprint (Domain 1 = 16, Domain 2 = 19, Domain 3 = 22, Domain 4 = 8). Question and answer order are shuffled on every attempt. Your best score, last score, and attempt count for each exam are saved in this browser and shown on its card: <b>Not started</b>, <b>In progress</b> (attempted, best score below 700), or <b>Completed</b> (best score 700 or above).</p>
+        <p style="color:var(--text-muted)">The 455-question bank is divided into seven fixed practice exams of 65 questions each, so every question appears in exactly one exam and each exam follows the CLF-C02 blueprint (Domain 1 = 16, Domain 2 = 19, Domain 3 = 22, Domain 4 = 8). Question and answer order are shuffled on every attempt. Each package can be taken with <b>Start Exam</b> (timed simulation, no answer hints) or <b>Start Practice</b> (the same 65 questions, untimed, with instant feedback and an explanation after each answer). Your best score, last score, and attempt count for each exam are saved in this browser and shown on its card: <b>Not started</b>, <b>In progress</b> (attempted, best score below 700), or <b>Completed</b> (best score 700 or above). Exam status and best score reflect exam attempts only; practice results are tracked separately on the card.</p>
         <h3 style="margin:20px 0 8px">Missed-Question Review</h3>
         <p style="color:var(--text-muted)">Incorrect or unanswered questions are added automatically to the <b>Review Missed Questions</b> collection on the start screen. Practice them again in Practice Mode; a question leaves the collection once you answer it correctly.</p>
         <h3 style="margin:20px 0 8px">Importing Questions</h3>
@@ -898,6 +900,11 @@ function loadStore() {
   if(!Array.isArray(s.imported)) s.imported = [];
   if(!s.domainStats || typeof s.domainStats !== "object") s.domainStats = {};
   if(!s.packages || typeof s.packages !== "object" || Array.isArray(s.packages)) s.packages = {};
+  Object.keys(s.packages).forEach(k => {
+    const p = s.packages[k];
+    if(!p || typeof p !== "object" || Array.isArray(p)) { s.packages[k] = {}; return; }
+    if(p.practice != null && (typeof p.practice !== "object" || Array.isArray(p.practice))) delete p.practice;
+  });
   if(s.theme !== "dark" && s.theme !== "light") s.theme = "light";
   return s;
 }
@@ -1000,27 +1007,41 @@ function renderExamCards() {
     const st = packageStatus(n);
     const card = document.createElement("div");
     card.className = "exam-card";
-    let meta = "65 questions · 90 minutes<br>Passing score: 700";
+    let meta = "65 questions · 90 minutes (Exam)<br>Passing score: 700";
     if(p && p.attempts) {
       meta += "<br>Best score: <b>" + esc(p.best) + "</b> · Last score: <b>" + esc(p.last) + "</b>" +
-              "<br>Attempts: " + esc(p.attempts) + "<br>Last attempt: " + esc(new Date(p.lastTs).toLocaleDateString("en-US"));
+              "<br>Exam attempts: " + esc(p.attempts) + "<br>Last exam: " + esc(new Date(p.lastTs).toLocaleDateString("en-US"));
+    }
+    if(p && p.practice && p.practice.attempts) {
+      meta += "<br>Practice best: <b>" + esc(p.practice.best) + "</b> · Practice attempts: " + esc(p.practice.attempts);
     }
     card.innerHTML = '<span class="exam-status ' + st.cls + '">' + st.label + "</span>" +
       "<h3>Practice Exam " + n + '</h3><div class="exam-meta">' + meta + "</div>";
+    const actions = document.createElement("div");
+    actions.className = "exam-actions";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn primary exam-btn";
     btn.textContent = (p && p.attempts) ? "Retake Exam" : "Start Exam";
-    btn.setAttribute("aria-label", btn.textContent + " — Practice Exam " + n);
-    btn.onclick = () => startPackage(n);
-    card.appendChild(btn);
+    btn.setAttribute("aria-label", btn.textContent + " — Practice Exam " + n + " in exam mode");
+    btn.onclick = () => startPackage(n, "exam");
+    actions.appendChild(btn);
+    const pbtn = document.createElement("button");
+    pbtn.type = "button";
+    pbtn.className = "btn exam-btn";
+    pbtn.textContent = "Start Practice";
+    pbtn.setAttribute("aria-label", "Start Practice Exam " + n + " in practice mode");
+    pbtn.onclick = () => startPackage(n, "practice");
+    actions.appendChild(pbtn);
+    card.appendChild(actions);
     grid.appendChild(card);
   }
 }
-function startPackage(n) {
+function startPackage(n, mode) {
   const qs = packageQuestions(n);
   if(!qs.length) return alert("Practice Exam " + n + " is not available yet.");
-  startQuiz(shuffle(qs).map(prepareQuestion), "exam", "exam-" + n, n);
+  const m = mode === "practice" ? "practice" : "exam";
+  startQuiz(shuffle(qs).map(prepareQuestion), m, "exam-" + n, n);
 }
 refreshBankUI();
 
@@ -1340,13 +1361,25 @@ function submit(auto) {
   store.hist.unshift({ ts: Date.now(), mode: state.mode, scope: state.scope, total, ok, bad, skip, score, pass, time, domains });
   store.hist = store.hist.slice(0, 30);
   if(state.pkg) {
-    const prev = store.packages[state.pkg] || { attempts:0, best:0, last:0, lastTs:0 };
-    store.packages[state.pkg] = {
-      attempts: prev.attempts + 1,
-      best: Math.max(prev.best || 0, score),
-      last: score,
-      lastTs: Date.now()
-    };
+    const prev = store.packages[state.pkg] || {};
+    if(state.mode === "practice") {
+      const pp = prev.practice || { attempts:0, best:0, last:0, lastTs:0 };
+      store.packages[state.pkg] = Object.assign({}, prev, {
+        practice: {
+          attempts: (pp.attempts || 0) + 1,
+          best: Math.max(pp.best || 0, score),
+          last: score,
+          lastTs: Date.now()
+        }
+      });
+    } else {
+      store.packages[state.pkg] = Object.assign({}, prev, {
+        attempts: (prev.attempts || 0) + 1,
+        best: Math.max(prev.best || 0, score),
+        last: score,
+        lastTs: Date.now()
+      });
+    }
   }
   saveStore(); refreshBankUI();
 
@@ -1369,7 +1402,7 @@ function showResult(r) {
   document.getElementById("result").classList.remove("hide");
 
   document.getElementById("resTitle").textContent = r.pass ? "Passed 🎉" : "Not Yet Passed";
-  document.getElementById("resSub").textContent = (state.pkg ? "Practice Exam " + state.pkg + " · " : "") + `${r.ok} correct · ${r.bad} incorrect · ${r.skip} unanswered out of ${r.total} questions` + (r.auto ? " · time expired" : "");
+  document.getElementById("resSub").textContent = (state.pkg ? "Practice Exam " + state.pkg + (state.mode === "practice" ? " — Practice" : "") + " · " : "") + `${r.ok} correct · ${r.bad} incorrect · ${r.skip} unanswered out of ${r.total} questions` + (r.auto ? " · time expired" : "");
 
   const pill = document.getElementById("resPill");
   pill.textContent = r.pass ? "PASS (≥700)" : "FAIL (<700)";
@@ -1455,7 +1488,7 @@ function backHome() {
 
 document.getElementById("homeBtn").onclick = backHome;
 document.getElementById("againBtn").onclick = () => {
-  if(state.pkg) { startPackage(state.pkg); return; }
+  if(state.pkg) { startPackage(state.pkg, state.mode); return; }
   backHome(); document.getElementById("startBtn").click();
 };
 
@@ -1484,7 +1517,7 @@ function renderStats() {
           <th style="text-align:left;padding:10px 5px;border-bottom:1px solid var(--border)">Result</th></tr>
       ${hist.slice(0,10).map(h => `<tr>
         <td style="padding:10px 5px;border-bottom:1px solid var(--border)">${esc(new Date(h.ts).toLocaleString("en-US"))}</td>
-        <td style="padding:10px 5px;border-bottom:1px solid var(--border)">${esc(typeof h.scope === "string" && h.scope.indexOf("exam-") === 0 ? "Practice Exam " + h.scope.slice(5) : h.mode === "exam" ? "Exam" : "Practice")}</td>
+        <td style="padding:10px 5px;border-bottom:1px solid var(--border)">${esc(typeof h.scope === "string" && h.scope.indexOf("exam-") === 0 ? "Practice Exam " + h.scope.slice(5) + (h.mode === "practice" ? " (Practice)" : "") : h.mode === "exam" ? "Exam" : "Practice")}</td>
         <td style="padding:10px 5px;border-bottom:1px solid var(--border)"><b>${esc(h.score)}</b></td>
         <td style="padding:10px 5px;border-bottom:1px solid var(--border)">${h.pass ? "✅ PASS" : "❌ FAIL"}</td></tr>`).join("")}
     </table>
