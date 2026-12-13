@@ -1,208 +1,230 @@
-# Latihan Soal AWS untuk Pemula ☁️
+# AWS Cloud Practitioner (CLF-C02) Practice
 
-Latihan soal **AWS Certified Cloud Practitioner (CLF-C02)** dengan pembahasan
-Bahasa Indonesia — **gratis, tanpa daftar, tanpa install**, langsung dari HP
-atau laptop.
+A free practice quiz for the **AWS Certified Cloud Practitioner (CLF-C02)**
+exam. Questions are in English, as in the real exam, with explanations in
+Indonesian. No registration and no installation are required — it runs
+directly in your browser, on a phone or a computer.
 
-## ▶️ [KLIK DI SINI UNTUK MULAI LATIHAN](https://arhamooon.github.io/AWS-CCP-Practice/)
+## [Start Practice](https://arhamooon.github.io/AWS-CCP-Practice/)
 
-## Cara pakai (30 detik)
+## Quick Start
 
-1. Klik link besar di atas.
-2. Klik tombol **Mulai Sesi**.
-3. Pilih jawaban, baca pembahasannya. Selesai!
+1. Open the link above.
+2. Select **Start Session** (*Mulai Sesi*).
+3. Choose an answer and read the explanation.
 
-Tidak ada yang perlu diunduh atau didaftarkan untuk mulai.
+That is all. Nothing needs to be downloaded or registered to begin.
 
-## 📲 Pasang di HP (seperti aplikasi)
+## Install on Your Device
 
-Supaya ada ikonnya di layar utama dan bisa dibuka **tanpa internet**:
+Installing adds an icon to your home screen and allows the quiz to work
+offline after the first visit. It is optional — the quiz also works
+directly in the browser.
 
-| HP kamu | Caranya |
+| Device | Steps |
 | --- | --- |
-| **Android** (Chrome) | Buka [link quiz](https://arhamooon.github.io/AWS-CCP-Practice/) → ketuk menu **⋮** kanan atas → **Tambahkan ke layar utama** |
-| **iPhone** (Safari) | Buka [link quiz](https://arhamooon.github.io/AWS-CCP-Practice/) → ketuk tombol **Share** → **Add to Home Screen** |
-| **Laptop** (Chrome/Edge) | Buka [link quiz](https://arhamooon.github.io/AWS-CCP-Practice/) → klik ikon **install** di ujung kanan kolom alamat |
+| Android (Chrome) | Open the [quiz link](https://arhamooon.github.io/AWS-CCP-Practice/), tap the **⋮** menu, then select **Add to Home screen** or **Install app**. |
+| iPhone / iPad (Safari) | Open the [quiz link](https://arhamooon.github.io/AWS-CCP-Practice/), tap **Share**, then select **Add to Home Screen**. |
+| Desktop (Chrome / Edge) | Open the [quiz link](https://arhamooon.github.io/AWS-CCP-Practice/) and click the **install** icon at the right end of the address bar. |
 
-Di dalam quiz juga ada tombol **📲 Pasang di HP / Laptop** yang memandu langkahnya.
-Setelah terpasang dan pernah dibuka sekali, quiz bisa dipakai offline.
+The quiz also includes an **Install App** button that guides you through
+these steps.
 
-## ⬇️ Download untuk dipakai offline
+## Download for Offline Use
 
-Kalau mau file-nya disimpan sendiri:
+To keep a local copy of the quiz:
 
-1. [Download ZIP-nya di sini](https://github.com/arhamooon/AWS-CCP-Practice/archive/refs/heads/main.zip)
-2. Buka folder **Download**, lalu ekstrak/unzip file itu
-   (Windows: klik kanan → **Extract All** · Mac: klik dua kali file ZIP-nya).
-3. Buka folder hasil ekstrak, lalu **klik dua kali `index.html`**.
-   Quiz langsung terbuka di browser, tanpa internet.
+1. [Download the ZIP file](https://github.com/arhamooon/AWS-CCP-Practice/archive/refs/heads/main.zip).
+2. Extract it — on Windows, right-click the file and select
+   **Extract All**; on macOS, double-click the ZIP file.
+3. Open the extracted folder and double-click **`index.html`**.
+   The quiz opens in your browser and works without an internet connection.
 
-## Isi latihan
+## What's Included
 
-Total **162 soal** pilihan ganda, terbagi 4 topik (domain) ujian CLF-C02:
+The question bank contains **162 multiple-choice questions** covering the
+four CLF-C02 exam domains:
 
-| Topik | Jumlah soal |
+| Domain | Questions |
 | --- | ---: |
-| 1. Cloud Concepts (konsep dasar cloud) | 32 |
-| 2. Security & Compliance (keamanan) | 49 |
-| 3. Cloud Technology & Services (layanan AWS) | 54 |
-| 4. Billing, Pricing & Support (biaya & dukungan) | 27 |
+| 1. Cloud Concepts | 32 |
+| 2. Security and Compliance | 49 |
+| 3. Cloud Technology and Services | 54 |
+| 4. Billing, Pricing, and Support | 27 |
+| **Total** | **162** |
 
-Ada dua mode:
+Two study modes are available:
 
-- **Practice Mode** — santai, tanpa timer. Setiap jawaban langsung
-  diberi tahu benar/salah plus pembahasannya. Cocok untuk belajar.
-- **Exam Mode** — simulasi ujian asli: **65 soal, 90 menit**, skor 100–1000,
-  **lulus kalau ≥ 700**. Campuran soalnya mengikuti ujian asli
-  (16 + 19 + 22 + 8 dari keempat topik).
+- **Practice Mode** — untimed, with immediate feedback and an explanation
+  after each question. Recommended for learning.
+- **Exam Mode** — a simulation of the real exam: **65 questions in
+  90 minutes**, scored from 100 to 1,000, with a passing score of **700**.
+  Questions are drawn in the same proportions as the official exam
+  blueprint (16 + 19 + 22 + 8 across the four domains).
 
-## Fitur
+## Features
 
-- 🔀 Soal dan pilihan jawaban **diacak** setiap sesi, jadi tidak hafal urutan.
-- 💡 **Pembahasan** Bahasa Indonesia untuk setiap soal.
-- ↩️ **Koleksi soal salah** — soal yang pernah salah dikumpulkan otomatis
-  untuk dilatih lagi sampai bisa.
-- 📊 **Statistik** — lihat topik mana yang masih lemah.
-- 🌙 Mode **gelap/terang**.
-- 📴 Bisa **offline** setelah dipasang di HP atau di-download.
-- 🔗 Tombol **bagikan** untuk mengirim link quiz ke teman.
+- Questions and answer options are shuffled in every session.
+- An explanation in Indonesian accompanies every question.
+- Incorrectly answered questions are collected automatically for review.
+- Statistics show accuracy by domain, highlighting areas that need work.
+- Light and dark themes.
+- Works offline once installed or downloaded.
+- A share button copies the quiz link for sending to others.
 
-## Pertanyaan yang sering ditanyakan
+## Frequently Asked Questions
 
-**Perlu bayar?**
-Tidak. Gratis sepenuhnya.
+**Is it free?**
+Yes. The quiz is completely free.
 
-**Perlu buat akun / daftar?**
-Tidak. Klik link, langsung latihan.
+**Do I need an account?**
+No. Open the link and start practicing.
 
-**Bisa di HP?**
-Bisa. Buka link-nya di browser HP, atau pasang ke layar utama
-seperti panduan di atas.
+**Can I use it on my phone?**
+Yes. Open the link in your phone's browser, or install it to your home
+screen using the steps above.
 
-**Bisa tanpa internet?**
-Bisa, setelah dipasang di layar utama atau setelah download versi ZIP.
+**Does it work without an internet connection?**
+Yes, after it has been installed to your home screen or downloaded as a
+ZIP file.
 
-**Hasil latihan saya tersimpan di mana?**
-Di browser HP/laptop kamu sendiri. Tidak dikirim ke mana-mana,
-dan tidak ada yang bisa melihatnya selain kamu.
+**Where is my progress stored?**
+In your own browser, on your device. It is not sent anywhere, and no one
+else can see it.
 
-**Ini soal ujian aslinya?**
-Bukan. Ini soal latihan yang ditulis untuk belajar, mengikuti topik
-resmi ujian CLF-C02 — bukan bocoran soal ujian.
+**Are these the real exam questions?**
+No. These are original practice questions written for study, aligned with
+the official CLF-C02 exam topics. They are not leaked exam content.
 
 ---
 
-## Untuk yang mau mengembangkan / kontribusi
+## For Developers and Contributors
 
-Bagian di bawah ini untuk yang paham teknis. Pengguna biasa tidak perlu membacanya.
+The sections below are technical references. They are not required to use
+the quiz.
 
 <details>
-<summary><b>Menjalankan & deploy</b></summary>
+<summary><b>Running locally and deployment</b></summary>
 
-Aplikasi satu file (`index.html`) + PWA (`manifest.webmanifest`, `sw.js`, ikon),
-tanpa backend dan tanpa build step. Berjalan via `file://` (klik dua kali),
-via server lokal (`python3 -m http.server`, lalu `http://localhost:8000`),
-dan live di GitHub Pages: https://arhamooon.github.io/AWS-CCP-Practice/
-Deploy otomatis lewat GitHub Actions (`.github/workflows/pages.yml`)
-setiap push ke `main`; Source Pages = GitHub Actions.
+The application is a single HTML file (`index.html`) with PWA support
+(`manifest.webmanifest`, `sw.js`, and icons). There is no backend and no
+build step. It runs by opening `index.html` directly (`file://`), through
+a local server (`python3 -m http.server`, then
+`http://localhost:8000`), and live on GitHub Pages at
+https://arhamooon.github.io/AWS-CCP-Practice/
+
+Deployment is automated with GitHub Actions
+(`.github/workflows/pages.yml`) on every push to `main`. The Pages source
+is set to GitHub Actions.
 
 </details>
 
 <details>
-<summary><b>Fitur teknis & penyimpanan data</b></summary>
+<summary><b>Technical features and data storage</b></summary>
 
-- Practice Mode: feedback instan, jawaban terkunci setelah dicek,
-  status per soal persisten lintas navigasi/flag.
-- Exam Mode: blueprint CLF-C02 (16/19/22/8), timer 90 menit untuk 65 soal,
-  proporsional untuk exam per domain, submit dengan konfirmasi bila ada
-  soal ragu-ragu/kosong, skor 100–1000 (lulus ≥ 700).
-- Pilihan jawaban diacak dengan remapping kunci; multi-select dibatasi
-  tepat sejumlah jawaban yang diminta.
-- Peta soal keyboard-accessible; akurasi per domain di hasil & statistik.
-- PWA: installable, service worker cache-first untuk aset same-origin,
-  offline setelah kunjungan pertama (hanya http/https, tidak mengganggu `file://`).
-- Data di `localStorage`: riwayat sesi, statistik domain, koleksi soal salah,
-  soal import, tema. Riwayat versi lama tetap terbaca; bisa dihapus dari tab Statistik.
-
-</details>
-
-<details>
-<summary><b>Bank soal & Questions.json</b></summary>
-
-- `index.html` menanam bank soal langsung di dalamnya (`const BANK = [...]`)
-  supaya tetap bisa dibuka via `file://` tanpa server.
-- `Questions.json` adalah salinan bank yang sama dalam JSON murni — untuk
-  diedit, dibagikan, atau diimpor kembali. Mengedit `Questions.json` saja
-  **tidak** mengubah aplikasi; impor file-nya lewat aplikasi, atau salin
-  isinya ke `const BANK` di `index.html`.
-- Total 162 soal: Domain 1 = 32, Domain 2 = 49, Domain 3 = 54, Domain 4 = 27.
-- ID soal: `D{domain}-{nomor}` soal bawaan repo, `D{domain}-X{nomor}` soal
-  tambahan orisinal (2026-12-13), `IMP-...` soal hasil import di browser.
+- Practice Mode: instant feedback, answers locked once checked, and
+  per-question state preserved across navigation and flagging.
+- Exam Mode: CLF-C02 blueprint weighting (16/19/22/8), a 90-minute timer
+  for 65 questions (scaled proportionally for single-domain exams),
+  submission confirmation when questions are flagged or unanswered, and a
+  100–1,000 score scale (pass at 700).
+- Answer options are shuffled with key remapping; multi-select questions
+  are limited to the required number of answers.
+- The question map is keyboard accessible; per-domain accuracy is shown in
+  results and statistics.
+- PWA: installable, with a cache-first service worker for same-origin
+  assets and offline support after the first visit (http/https only; the
+  `file://` experience is unaffected).
+- Data is stored in `localStorage`: session history, domain statistics,
+  the wrong-answer collection, imported questions, and theme. History from
+  earlier versions remains readable and can be cleared from the Statistics
+  tab.
 
 </details>
 
 <details>
-<summary><b>Menambah soal (import JSON / permanen)</b></summary>
+<summary><b>Question bank and Questions.json</b></summary>
 
-Termudah: siapkan file JSON berisi array soal, klik **⬆ Import Soal JSON**
-di aplikasi. Soal duplikat/format tidak valid dilewati dengan penjelasan;
-sisanya tersimpan di browser dan langsung ikut teracak.
+- `index.html` embeds the question bank (`const BANK = [...]`) so the quiz
+  works from `file://` without a server.
+- `Questions.json` is the same bank in plain JSON, provided for editing,
+  sharing, or re-importing. Editing `Questions.json` alone does **not**
+  change the application; import the file through the app, or copy its
+  contents into `const BANK` in `index.html`.
+- The bank contains 162 questions: Domain 1 = 32, Domain 2 = 49,
+  Domain 3 = 54, Domain 4 = 27.
+- Question IDs: `D{domain}-{number}` for the original repository bank,
+  `D{domain}-X{number}` for additional original questions (2026-12-13),
+  and `IMP-...` for questions imported in the browser.
 
-Untuk permanen ke repo, tambahkan objek soal ke `const BANK = [` di
-`index.html` dan ke `Questions.json`. Format:
+</details>
+
+<details>
+<summary><b>Adding questions</b></summary>
+
+The simplest method is to prepare a JSON file containing an array of
+questions and select **Import Questions JSON** in the app. Duplicate or
+invalid entries are skipped with an explanation; the rest are stored in
+the browser and included in sessions immediately.
+
+To add questions permanently to the repository, add each question object
+to `const BANK` in `index.html` and to `Questions.json`, using this
+format:
 
 ```javascript
 {
   id: "D1-20",
   domain: 1,                    // 1-4
   objective: "1.1",
-  type: "single-choice",        // atau "multi-select"
-  question: "Teks pertanyaan...",
+  type: "single-choice",        // or "multi-select"
+  question: "Question text...",
   options: [
-    { key: "A", text: "Opsi A" },
-    { key: "B", text: "Opsi B" },
-    { key: "C", text: "Opsi C" },
-    { key: "D", text: "Opsi D" }
+    { key: "A", text: "Option A" },
+    { key: "B", text: "Option B" },
+    { key: "C", text: "Option C" },
+    { key: "D", text: "Option D" }
   ],
-  answer: ["C"],                // array, bisa lebih dari 1 untuk multi-select
-  explanation: "Pembahasan..."
+  answer: ["C"],                // array; more than one entry for multi-select
+  explanation: "Explanation..."
 }
 ```
 
 </details>
 
 <details>
-<summary><b>Struktur file</b></summary>
+<summary><b>File structure</b></summary>
 
-| File | Isi |
+| File | Purpose |
 | --- | --- |
-| `index.html` | Aplikasi quiz (satu file, termasuk bank soal) |
-| `Questions.json` | Salinan bank soal dalam JSON |
-| `manifest.webmanifest`, `sw.js`, `icon*.png`, `icon.svg`, `apple-touch-icon.png` | PWA: pasang di layar utama + offline |
-| `.github/workflows/pages.yml` | Deploy otomatis ke GitHub Pages |
-| `README.md` | Halaman ini |
+| `index.html` | The quiz application (single file, including the question bank) |
+| `Questions.json` | A copy of the question bank in JSON |
+| `manifest.webmanifest`, `sw.js`, `icon*.png`, `icon.svg`, `apple-touch-icon.png` | PWA support: home-screen installation and offline use |
+| `.github/workflows/pages.yml` | Automated deployment to GitHub Pages |
+| `README.md` | This document |
 
 </details>
 
 <details>
-<summary><b>Catatan hak cipta</b></summary>
+<summary><b>Copyright</b></summary>
 
-Hanya tambahkan/import soal yang kamu tulis sendiri atau yang kamu punya
-izin untuk menggunakannya. Soal dari situs latihan pihak ketiga adalah
-konten berhak cipta pemiliknya — jangan menyalinnya ke repo publik ini
-tanpa izin. Tautan ke sumber belajar boleh, menyalin bank soalnya tidak.
+Only add or import questions that you wrote yourself or have permission to
+use. Questions from third-party practice sites are the copyrighted content
+of their owners and must not be copied into this public repository without
+permission. Linking to study resources is welcome; copying their question
+banks is not.
 
 </details>
 
 <details>
 <summary><b>Changelog</b></summary>
 
-- **2026-12-13 — Mudah dipakai untuk semua orang:** PWA (pasang di layar
-  utama + offline), tombol pasang/download offline/bagikan di aplikasi,
-  README ditulis ulang untuk pembaca non-IT.
-- **2026-12-13 — Integrasi & perbaikan:** bank soal dibersihkan
-  (145 entri → 103 unik, +59 soal orisinal = 162), exam sesuai blueprint,
-  pilihan diacak, koleksi soal salah, akurasi per domain, import/export JSON,
-  deploy GitHub Pages via Actions.
+- **2026-12-13 — Beginner-friendly release:** installable PWA with offline
+  support, install/download/share controls in the app, and a README written
+  for non-technical readers.
+- **2026-12-13 — Integration and fixes:** question bank deduplicated
+  (145 entries → 103 unique, plus 59 original questions = 162),
+  blueprint-weighted exam mode, shuffled answer options, wrong-answer
+  collection, per-domain accuracy, JSON import/export, and GitHub Pages
+  deployment via Actions.
 
 </details>

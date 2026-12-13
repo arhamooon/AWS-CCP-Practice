@@ -1,8 +1,8 @@
 {
-  "name": "Latihan AWS CLF-C02",
-  "short_name": "Latihan AWS",
-  "lang": "id",
-  "description": "Latihan soal AWS Certified Cloud Practitioner (CLF-C02) dengan pembahasan Bahasa Indonesia. Gratis, tanpa daftar, bisa offline.",
+  "name": "AWS Cloud Practitioner (CLF-C02) Practice",
+  "short_name": "AWS Practice",
+  "lang": "en",
+  "description": "Free practice quiz for the AWS Certified Cloud Practitioner (CLF-C02) exam. Questions in English with explanations in Indonesian. No registration required; works offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

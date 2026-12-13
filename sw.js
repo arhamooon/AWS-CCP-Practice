@@ -1,5 +1,5 @@
-// Service worker: quiz tetap bisa dibuka offline setelah kunjungan pertama.
-const CACHE = "latihan-aws-clf-c02-v1";
+// Service worker: keeps the quiz available offline after the first visit.
+const CACHE = "aws-clf-c02-practice-v1";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -14,7 +14,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  if (url.origin !== self.location.origin) return; // font eksternal dll: biarkan jaringan
+  if (url.origin !== self.location.origin) return; // external fonts etc.: leave to the network
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then((hit) => {
       const network = fetch(e.request)
@@ -26,7 +26,7 @@ self.addEventListener("fetch", (e) => {
           return res;
         })
         .catch(() => hit);
-      return hit || network; // cache-first, sambil memperbarui di belakang
+      return hit || network; // cache-first, refreshing in the background
     })
   );
 });

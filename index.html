@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Latihan CLF-C02 — AWS Cloud Practitioner</title>
-<meta name="description" content="Latihan soal AWS Certified Cloud Practitioner (CLF-C02) dengan pembahasan Bahasa Indonesia. Gratis, tanpa daftar, bisa dari HP dan offline.">
+<title>AWS Cloud Practitioner (CLF-C02) Practice</title>
+<meta name="description" content="Free practice quiz for the AWS Certified Cloud Practitioner (CLF-C02) exam. Questions in English with explanations in Indonesian. No registration required; works on mobile and offline.">
 <meta name="theme-color" content="#ff9900">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Latihan AWS">
+<meta name="apple-mobile-web-app-title" content="AWS Practice">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
@@ -203,7 +203,7 @@ html[data-theme="dark"] .dot.flag::after { color: #ffccbc; }
   .kpis { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* --- Panel bantuan untuk pemula --- */
+/* --- Beginner help panel --- */
 .easy-card { background: var(--accent-light); border: 2px solid var(--accent); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; }
 .easy-card h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
 .easy-card p { color: var(--text-main); font-size: 15px; margin-bottom: 16px; }
@@ -236,13 +236,13 @@ html[data-theme="dark"] .dot.flag::after { color: #ffccbc; }
 
   <!-- ================= SETUP SCREEN ================= -->
   <section id="tab-practice">
-    <div class="easy-card" aria-label="Bantuan untuk pemula">
-      <h2>👋 Baru pertama kali?</h2>
-      <p>Gampang kok: klik <b>Mulai Sesi</b> di bawah, pilih jawaban, selesai. <b>Tidak perlu daftar, tidak perlu install, gratis</b> — bisa langsung dari HP.</p>
+    <div class="easy-card" aria-label="Getting started">
+      <h2>New here?</h2>
+      <p>Getting started is simple: select <b>Start Session</b> (<i>Mulai Sesi</i>) below and answer the questions. <b>No registration, no installation, and no cost</b> — it works directly on your phone or computer.</p>
       <div class="easy-actions">
-        <button class="btn primary easy-btn" id="installBtn" type="button">📲 Pasang di HP / Laptop</button>
-        <a class="btn easy-btn" id="downloadBtn" href="https://github.com/arhamooon/AWS-CCP-Practice/archive/refs/heads/main.zip">⬇️ Download versi offline (ZIP)</a>
-        <button class="btn easy-btn" id="shareBtn" type="button">🔗 Bagikan / Salin link quiz</button>
+        <button class="btn primary easy-btn" id="installBtn" type="button">Install App</button>
+        <a class="btn easy-btn" id="downloadBtn" href="https://github.com/arhamooon/AWS-CCP-Practice/archive/refs/heads/main.zip">Download Offline Version (ZIP)</a>
+        <button class="btn easy-btn" id="shareBtn" type="button">Share / Copy Link</button>
       </div>
       <div class="easy-help hide" id="easyHelp" role="status"></div>
     </div>
@@ -1131,7 +1131,7 @@ function renderStats() {
 </script>
 
 <script>
-// ===== Kemudahan pakai: pasang aplikasi, bagikan, offline =====
+// ===== Ease of use: install, share, offline =====
 (function(){
   var QUIZ_URL = "https://arhamooon.github.io/AWS-CCP-Practice/";
   var help = document.getElementById("easyHelp");
@@ -1139,7 +1139,7 @@ function renderStats() {
 
   var deferredPrompt = null;
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; });
-  window.addEventListener("appinstalled", function(){ deferredPrompt = null; showHelp("✅ <b>Terpasang!</b> Sekarang quiz ini ada di layar utama HP/laptop kamu, dan bisa dibuka walau tidak ada internet."); });
+  window.addEventListener("appinstalled", function(){ deferredPrompt = null; showHelp("<b>Installed.</b> The quiz is now on your home screen and can be opened without an internet connection."); });
 
   var installBtn = document.getElementById("installBtn");
   if (installBtn) installBtn.addEventListener("click", function(){
@@ -1148,19 +1148,19 @@ function renderStats() {
       deferredPrompt.userChoice.then(function(){ deferredPrompt = null; });
       return;
     }
-    showHelp("<b>Cara memasang di layar utama</b> (supaya seperti aplikasi, bisa offline):" +
-      "<ol><li><b>Android (Chrome):</b> ketuk menu <b>⋮</b> di kanan atas, lalu pilih <b>Tambahkan ke layar utama</b> / <b>Install aplikasi</b>.</li>" +
-      "<li><b>iPhone (Safari):</b> ketuk tombol <b>Share</b> (kotak dengan panah ke atas), lalu pilih <b>Add to Home Screen</b>.</li>" +
-      "<li><b>Laptop (Chrome/Edge):</b> klik ikon <b>install</b> di ujung kanan kolom alamat, atau menu ⋮ → <b>Install</b>.</li></ol>" +
-      "Tidak dipasang juga tidak apa-apa — quiz ini tetap bisa langsung dipakai dari browser.");
+    showHelp("<b>How to install on your home screen</b> (so it works like an app, including offline):" +
+      "<ol><li><b>Android (Chrome):</b> tap the <b>⋮</b> menu in the top-right corner, then select <b>Add to Home screen</b> or <b>Install app</b>.</li>" +
+      "<li><b>iPhone (Safari):</b> tap the <b>Share</b> button (a box with an upward arrow), then select <b>Add to Home Screen</b>.</li>" +
+      "<li><b>Desktop (Chrome/Edge):</b> click the <b>install</b> icon at the right end of the address bar, or open the ⋮ menu and select <b>Install</b>.</li></ol>" +
+      "Installation is optional — the quiz works directly in your browser as well.");
   });
 
   var dl = document.getElementById("downloadBtn");
   if (dl) dl.addEventListener("click", function(){
-    showHelp("<b>Versi offline sedang di-download.</b> Setelah selesai:" +
-      "<ol><li>Buka file ZIP hasil download (biasanya di folder <b>Download</b>), lalu <b>ekstrak / unzip</b> — di Windows klik kanan → <b>Extract All</b>, di Mac klik dua kali file ZIP-nya.</li>" +
-      "<li>Buka folder hasil ekstrak.</li>" +
-      "<li><b>Klik dua kali file <code>index.html</code></b> — quiz langsung terbuka di browser, tanpa internet.</li></ol>");
+    showHelp("<b>Your offline copy is downloading.</b> When it finishes:" +
+      "<ol><li>Extract the downloaded ZIP file (usually in your <b>Downloads</b> folder) — on Windows, right-click it and select <b>Extract All</b>; on macOS, double-click the ZIP file.</li>" +
+      "<li>Open the extracted folder.</li>" +
+      "<li><b>Double-click <code>index.html</code></b> — the quiz opens in your browser and works without an internet connection.</li></ol>");
   });
 
   function copyLink(){
@@ -1171,27 +1171,27 @@ function renderStats() {
       var ok = false;
       try { ok = document.execCommand("copy"); } catch(e) {}
       document.body.removeChild(ta);
-      showHelp(ok ? "✅ <b>Link tersalin!</b> Tempel (paste) di WhatsApp/chat untuk membagikan: <b>" + QUIZ_URL + "</b>"
-                  : "Salin link ini untuk membagikan: <b>" + QUIZ_URL + "</b>");
+      showHelp(ok ? "<b>Link copied.</b> Paste it into a message to share the quiz: <b>" + QUIZ_URL + "</b>"
+                  : "Copy this link to share the quiz: <b>" + QUIZ_URL + "</b>");
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(QUIZ_URL).then(function(){
-        showHelp("✅ <b>Link tersalin!</b> Tempel (paste) di WhatsApp/chat untuk membagikan: <b>" + QUIZ_URL + "</b>");
+        showHelp("<b>Link copied.</b> Paste it into a message to share the quiz: <b>" + QUIZ_URL + "</b>");
       }, fallback);
     } else fallback();
   }
   var shareBtn = document.getElementById("shareBtn");
   if (shareBtn) shareBtn.addEventListener("click", function(){
     if (navigator.share) {
-      navigator.share({ title: "Latihan AWS CLF-C02", text: "Latihan soal AWS Cloud Practitioner gratis, ada pembahasan Bahasa Indonesia:", url: QUIZ_URL })
-        .catch(function(){ /* pengguna membatalkan */ });
+      navigator.share({ title: "AWS Cloud Practitioner (CLF-C02) Practice", text: "Free AWS Cloud Practitioner practice quiz with explanations in Indonesian:", url: QUIZ_URL })
+        .catch(function(){ /* user cancelled */ });
     } else copyLink();
   });
 
-  // Offline: hanya di http/https (tidak jalan & tidak mengganggu saat file://)
+  // Offline support: http/https only (inactive and harmless under file://)
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener("load", function(){
-      navigator.serviceWorker.register("sw.js").catch(function(){ /* offline opsional */ });
+      navigator.serviceWorker.register("sw.js").catch(function(){ /* offline support is optional */ });
     });
   }
 })();
