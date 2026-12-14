@@ -157,8 +157,6 @@ copying their question banks is not.
 This quiz is free and stays free. If it helped your exam preparation,
 you can [buy me a coffee](https://trakteer.id/moonnite) ☕
 
-<!-- TODO: replace the link above (and SUPPORT_URL in index.html) with
-     your real Trakteer or Ko-fi page once the account is created. -->
 
 ## Disclaimer
 

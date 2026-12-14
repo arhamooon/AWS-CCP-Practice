@@ -906,7 +906,6 @@ const DOMAINS = { 1:{name:"Cloud Concepts"}, 2:{name:"Security & Compliance"}, 3
 // CLF-C02 blueprint weights for 65 questions: D1 24% / D2 30% / D3 34% / D4 12%
 const BLUEPRINT = { 1:16, 2:19, 3:22, 4:8 };
 const KEY = "aws-clf-c02-quiz-v5"; // localStorage key for saved progress and statistics
-// TODO: replace with your real Trakteer or Ko-fi page once the account is created.
 const SUPPORT_URL = "https://trakteer.id/moonnite";
 
 function loadStore() {
@@ -1322,7 +1321,7 @@ function supportCard() {
   card.appendChild(actions);
   const note = document.createElement("div");
   note.className = "support-note";
-  note.textContent = "via Trakteer / Ko-fi";
+  note.textContent = "via Trakteer";
   card.appendChild(note);
   return card;
 }
