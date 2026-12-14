@@ -1,5 +1,5 @@
 // Service worker: keeps the quiz available offline after the first visit.
-const CACHE = "aws-clf-c02-practice-v18";
+const CACHE = "aws-clf-c02-practice-v19";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./cheat-sheet.webp", "./cheat-sheet.pdf", "./cheat-sheet-essentials.webp", "./cheat-sheet-essentials.pdf"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

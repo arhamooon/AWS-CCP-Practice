@@ -161,6 +161,13 @@ This quiz is free and stays free. If it helped your exam preparation,
 you can [buy me a coffee](https://trakteer.id/moonnite) ☕
 
 
+## License
+
+Copyright © 2026 moonnite. All rights reserved. The quiz is free to
+use for personal study, but the questions, explanations, cheat sheets,
+and code may not be copied, redistributed, or used commercially without
+prior written permission. See [LICENSE](LICENSE) for details.
+
 ## Disclaimer
 
 This is an independent study project. All questions are original study
