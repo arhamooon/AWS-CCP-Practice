@@ -20,9 +20,10 @@ required — it runs directly in your browser, on a phone or a computer.
   questions.
 - Practice progress is saved in your browser, so you can exit and
   continue where you left off.
-- **Cheat Sheet** tab: a visual map of the AWS services covered by
-  CLF-C02, grouped by category with comparisons of similar services,
-  downloadable as an image or PDF.
+- **Cheat Sheet** tab: two posters — a visual map of the AWS services covered by
+  CLF-C02 with comparisons of similar services, plus an Exam Essentials panel
+  (shared responsibility, Well-Architected pillars, support plans, pricing
+  models, migration 6R + CAF, exam traps), downloadable as images or PDFs.
 - Statistics with accuracy by domain, light and dark themes, and
   offline support once installed or downloaded.
 
@@ -127,7 +128,8 @@ to `main`.
 | --- | --- |
 | `index.html` | The quiz application, including the embedded question bank |
 | `Questions.json` | The same question bank in plain JSON, for editing or re-importing |
-| `cheat-sheet.webp`, `cheat-sheet.pdf` | Cheat Sheet image and printable PDF |
+| `cheat-sheet.webp`, `cheat-sheet.pdf` | Services Cheat Sheet image and printable PDF |
+| `cheat-sheet-essentials.webp`, `cheat-sheet-essentials.pdf` | Exam Essentials cheat sheet image and printable PDF |
 | `manifest.webmanifest`, `sw.js`, `icon*.png`, `icon.svg`, `apple-touch-icon.png` | PWA support: home-screen installation and offline use |
 | `.github/workflows/pages.yml` | Automated deployment to GitHub Pages |
 | `README.md` | This document |

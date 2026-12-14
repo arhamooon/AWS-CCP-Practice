@@ -234,7 +234,7 @@ body.modal-open{overflow:hidden}
   <section id="tab-practice">
     <div class="easy-card" aria-label="Getting started">
       <h2>New here?</h2>
-      <p>Getting started is simple: select <b>Start Exam</b> on Practice Exam 1 below for a timed simulation, or <b>Start Practice</b> to study the same questions in domain order with instant explanations, no timer, and progress that is saved automatically. <b>No registration, no installation, and no cost</b> — it works directly on your phone or computer. Prefer to review first? Open the <b>Cheat Sheet</b> tab for a one-page map of AWS services and how similar services differ.</p>
+      <p>Pick <b>Start Exam</b> for a timed simulation, or <b>Start Practice</b> to study the same questions with instant explanations and saved progress. No sign-up, no install, free on phone or computer. Prefer to review first? Open the <b>Cheat Sheet</b> tab.</p>
       <div class="easy-actions">
         <button class="btn primary easy-btn" id="installBtn" type="button">Install App</button>
         <a class="btn easy-btn" id="downloadBtn" href="https://github.com/mooonnite/AWS-CCP-Practice/archive/refs/heads/main.zip">Download Offline Version (ZIP)</a>
@@ -306,17 +306,26 @@ body.modal-open{overflow:hidden}
   <section id="tab-cheatsheet" class="hide">
     <div class="setup-card">
       <h2>AWS Services Cheat Sheet</h2>
-      <p class="sub">A visual map of the AWS services covered by CLF-C02, grouped by category, with side-by-side comparisons of similar services (for example S3 vs. EBS vs. EFS, or CloudWatch vs. CloudTrail vs. Config) and a sample web architecture. Explanations on the poster are in Indonesian. Tap the image to open it full size and zoom in.</p>
+      <p class="sub">Two posters with explanations in Indonesian: a visual map of the AWS services covered by CLF-C02, and an Exam Essentials panel covering the shared responsibility model, Well-Architected pillars, support plans, pricing models, migration strategies, and common exam traps. Tap an image to open it full size and zoom in.</p>
       <div class="cheat-actions">
-        <a class="btn primary" href="cheat-sheet.webp" download="AWS-CLF-C02-Cheat-Sheet.webp">⬇ Download Image (WebP)</a>
-        <a class="btn" href="cheat-sheet.pdf" download="AWS-CLF-C02-Cheat-Sheet.pdf">⬇ Download PDF (Print)</a>
+        <a class="btn primary" href="cheat-sheet.webp" download="AWS-CLF-C02-Cheat-Sheet.webp">⬇ Services Image</a>
+        <a class="btn" href="cheat-sheet.pdf" download="AWS-CLF-C02-Cheat-Sheet.pdf">⬇ Services PDF</a>
+        <a class="btn primary" href="cheat-sheet-essentials.webp" download="AWS-CLF-C02-Exam-Essentials.webp">⬇ Essentials Image</a>
+        <a class="btn" href="cheat-sheet-essentials.pdf" download="AWS-CLF-C02-Exam-Essentials.pdf">⬇ Essentials PDF</a>
       </div>
       <div class="cheat-frame">
         <a href="cheat-sheet.webp" target="_blank" rel="noopener" aria-label="Open the AWS services cheat sheet full size">
           <img class="cheat-img" src="cheat-sheet.webp" loading="lazy" alt="AWS services cheat sheet for CLF-C02: services grouped by category with short Indonesian explanations, comparisons of similar services, and a sample web architecture diagram">
         </a>
       </div>
-      <p class="cheat-note">The cheat sheet is cached with the app, so it remains available offline after your first visit. It is an original study aid, not official AWS material.</p>
+      <h2 style="margin-top:28px">Exam Essentials</h2>
+      <p class="sub">Shared responsibility, Well-Architected pillars, support plans, pricing models, migration 6R + CAF, and exam traps.</p>
+      <div class="cheat-frame">
+        <a href="cheat-sheet-essentials.webp" target="_blank" rel="noopener" aria-label="Open the Exam Essentials cheat sheet full size">
+          <img class="cheat-img" src="cheat-sheet-essentials.webp" loading="lazy" alt="Exam Essentials cheat sheet for CLF-C02: shared responsibility model, Well-Architected pillars, support plans, pricing models, migration strategies, and exam traps, explained in Indonesian">
+        </a>
+      </div>
+      <p class="cheat-note">The cheat sheets are cached with the app, so it remains available offline after your first visit. It is an original study aid, not official AWS material.</p>
     </div>
   </section>
 
@@ -333,7 +342,7 @@ body.modal-open{overflow:hidden}
         <h3 style="margin:20px 0 8px">Alignment with the Official Exam Guide</h3>
         <p style="color:var(--text-muted)">The bank is aligned with the official AWS Certified Cloud Practitioner (CLF-C02) exam guide: Domain 1 Cloud Concepts (24%), Domain 2 Security and Compliance (30%), Domain 3 Cloud Technology and Services (34%), and Domain 4 Billing, Pricing, and Support (12%). Every question is tagged with one of the 19 official task statements (1.1–4.3), each task is covered by 15–35 questions across the bank, and every practice exam touches all 19 tasks. See the <a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html" target="_blank" rel="noopener">official CLF-C02 exam guide</a> and the <a href="https://skillbuilder.aws/category/exam-prep/cloud-practitioner-foundational-CLF-C02" target="_blank" rel="noopener">AWS Skill Builder exam-prep hub</a> (including the free Official Practice Question Set) for AWS's own preparation materials. All questions here are original study questions; they are not AWS or third-party exam content, and this site is not endorsed by AWS.</p>
         <h3 style="margin:20px 0 8px">Cheat Sheet</h3>
-        <p style="color:var(--text-muted)">The <b>Cheat Sheet</b> tab contains a visual map of the AWS services covered by CLF-C02, grouped by category with short explanations in Indonesian, comparisons of similar services, and a sample web architecture. Use it to review before a practice exam, tap the image to zoom, or download it as an image or PDF for offline study.</p>
+        <p style="color:var(--text-muted)">The <b>Cheat Sheet</b> tab contains two posters with short explanations in Indonesian: a visual map of the AWS services covered by CLF-C02 with comparisons of similar services and a sample web architecture, plus an Exam Essentials panel (shared responsibility, Well-Architected pillars, support plans, pricing models, migration 6R + CAF, and exam traps). Use it to review before a practice exam, tap the image to zoom, or download it as an image or PDF for offline study.</p>
         <h3 style="margin:20px 0 8px">Missed-Question Review</h3>
         <p style="color:var(--text-muted)">Incorrect or unanswered questions are added automatically to the <b>Review Missed Questions</b> collection on the start screen. Practice them again in Practice Mode; a question leaves the collection once you answer it correctly.</p>
         <h3 style="margin:20px 0 8px">Importing Questions</h3>
