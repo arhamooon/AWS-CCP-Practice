@@ -7,7 +7,7 @@ A free practice quiz for the **AWS Certified Cloud Practitioner
 explanations in Indonesian. No registration and no installation are
 required — it runs directly in your browser, on a phone or a computer.
 
-## [Start Practice](https://arhamooon.github.io/AWS-CCP-Practice/)
+## [Start Practice](https://mooonnite.github.io/AWS-CCP-Practice/)
 
 ## Features
 
@@ -28,7 +28,7 @@ required — it runs directly in your browser, on a phone or a computer.
 
 ## Getting Started
 
-1. Open the [quiz](https://arhamooon.github.io/AWS-CCP-Practice/).
+1. Open the [quiz](https://mooonnite.github.io/AWS-CCP-Practice/).
 2. Select **Start Exam** on **Practice Exam 1** for a timed simulation,
    or **Start Practice** to study the same questions in domain order
    with instant explanations and no timer.
@@ -51,7 +51,7 @@ offline after the first visit.
 
 ### Download for offline use
 
-1. [Download the ZIP file](https://github.com/arhamooon/AWS-CCP-Practice/archive/refs/heads/main.zip).
+1. [Download the ZIP file](https://github.com/mooonnite/AWS-CCP-Practice/archive/refs/heads/main.zip).
 2. Extract it — on Windows, right-click the file and select
    **Extract All**; on macOS, double-click the ZIP file.
 3. Open the extracted folder and double-click **`index.html`**.
