@@ -204,7 +204,7 @@ html[data-theme="dark"] .dot.flag::after { color: #ffccbc; }
   .kpis { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* --- Beginner help panel --- */
+/* --- Help panel --- */
 .easy-card { background: var(--accent-light); border: 2px solid var(--accent); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; }
 .easy-card h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
 .easy-card p { color: var(--text-main); font-size: 15px; margin-bottom: 16px; }
@@ -926,7 +926,7 @@ const BANK = [
 const DOMAINS = { 1:{name:"Cloud Concepts"}, 2:{name:"Security & Compliance"}, 3:{name:"Cloud Technology & Services"}, 4:{name:"Billing, Pricing & Support"} };
 // CLF-C02 blueprint weights for 65 questions: D1 24% / D2 30% / D3 34% / D4 12%
 const BLUEPRINT = { 1:16, 2:19, 3:22, 4:8 };
-const KEY = "aws-clf-c02-quiz-v5"; // legacy key kept so existing history is preserved
+const KEY = "aws-clf-c02-quiz-v5"; // localStorage key for saved progress and statistics
 
 function loadStore() {
   let s = {};
@@ -1095,15 +1095,15 @@ function validSavedPractice(key) {
   const byId = {};
   ALL_BANK.forEach(q => { byId[q.id] = q; });
   if(v.ids.some(id => !byId[id])) { delete store.savedPractice[key]; saveStore(); return null; }
-  // An untouched session (nothing answered yet) is not progress: it must not
-  // surface Continue/Restart, e.g. right after pressing Restart Practice.
+  // An untouched session (nothing answered yet) does not count as progress
+  // and does not surface Continue/Restart.
   if(savedAnswered(v) === 0) { delete store.savedPractice[key]; saveStore(); return null; }
   return v;
 }
 function savePracticeProgress() {
   if(state.mode !== "practice" || !state.saveKey || state.done) return;
-  // Only persist once at least one question has been answered/checked, so a
-  // freshly started or restarted session shows Start Practice, not Continue/Restart.
+  // Persist only once at least one question has been answered, so an
+  // untouched session shows Start Practice rather than Continue/Restart.
   if(!Object.keys(state.checked).some(k => state.checked[k])) {
     if(store.savedPractice[state.saveKey]) { delete store.savedPractice[state.saveKey]; saveStore(); }
     return;
@@ -1733,7 +1733,7 @@ function renderStats() {
 </script>
 
 <script>
-// ===== Ease of use: install, share, offline =====
+// Install, share, and offline support
 (function(){
   var QUIZ_URL = "https://arhamooon.github.io/AWS-CCP-Practice/";
   var help = document.getElementById("easyHelp");
