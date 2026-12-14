@@ -173,6 +173,20 @@ table{width:100%}
 .cheat-img{display:block;width:100%;height:auto}
 .cheat-note{margin-top:12px;font-size:13px;color:var(--text-muted)}
 .footer-note{text-align:center;font-family:var(--mono);font-size:11px;font-weight:900;letter-spacing:.22em;color:var(--text-muted);text-transform:uppercase;margin-top:8px}
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(46,42,36,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+html[data-theme="dark"] .modal-overlay{background:rgba(5,9,15,.72)}
+.modal-box{background:var(--surface);color:var(--text-main);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--shadow-color);max-width:420px;width:100%;padding:22px;text-align:center;max-height:calc(100vh - 36px);overflow:auto;animation:modal-in .12s steps(2)}
+@keyframes modal-in{from{transform:scale(.96)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.modal-box{animation:none}}
+.modal-icon{width:52px;height:52px;margin:0 auto 12px;background:var(--yellow);color:#2e2a24;border:3px solid var(--ink);box-shadow:var(--shadow-sm);display:grid;place-items:center;font-family:var(--mono);font-size:26px;font-weight:900}
+.modal-box h2{font-family:var(--mono);font-size:18px;font-weight:900;margin-bottom:8px}
+.modal-msg{font-size:13.5px;line-height:1.6;color:var(--text-muted);white-space:pre-line;margin-bottom:18px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.modal-actions .btn{flex:1;min-width:120px;padding:12px}
+.btn.danger{background:var(--bad);color:#fff}
+.btn.danger:hover{background:var(--bad);filter:brightness(.94)}
+html[data-theme="dark"] .btn.danger{color:#2a0e0e}
+body.modal-open{overflow:hidden}
 @media(max-width:640px){.mode-cards{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.setup-card,.exams-card,.card{padding:20px}.exam-grid{grid-template-columns:1fr}.domain-row .dn{flex-basis:100%}.domain-row .dv{text-align:left}}
 @media(max-width:400px){.exam-actions{grid-template-columns:1fr}.easy-actions{grid-template-columns:1fr}}
 </style>
@@ -387,6 +401,19 @@ table{width:100%}
     </div>
   </section>
   <div class="footer-note">Level up your cloud skills</div>
+</div>
+
+<!-- Custom confirmation / notice modal (centered, replaces native dialogs) -->
+<div class="modal-overlay hide" id="appModalOverlay">
+  <div class="modal-box" role="alertdialog" aria-modal="true" aria-labelledby="appModalTitle" aria-describedby="appModalMsg">
+    <div class="modal-icon" id="appModalIcon" aria-hidden="true">!</div>
+    <h2 id="appModalTitle"></h2>
+    <p class="modal-msg" id="appModalMsg"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="appModalCancel" type="button">Cancel</button>
+      <button class="btn danger" id="appModalOk" type="button">OK</button>
+    </div>
+  </div>
 </div>
 <script>
 // ============================================================
@@ -951,6 +978,67 @@ function validateQuestions(data, existing) {
 }
 
 // ============================================================
+// CUSTOM MODAL (centered; replaces native browser dialogs)
+// ============================================================
+let modalResolve = null;
+let modalReturnFocus = null;
+let modalNoticeOnly = false;
+function showModal(opts) {
+  return new Promise(resolve => {
+    if(modalResolve) closeModal(false);
+    modalResolve = resolve;
+    modalNoticeOnly = !!opts.noticeOnly;
+    document.getElementById("appModalIcon").textContent = opts.icon || "!";
+    document.getElementById("appModalTitle").textContent = opts.title || "";
+    document.getElementById("appModalMsg").textContent = opts.message || "";
+    const okBtn = document.getElementById("appModalOk");
+    const cancelBtn = document.getElementById("appModalCancel");
+    okBtn.textContent = opts.okText || "OK";
+    okBtn.className = "btn " + (opts.danger ? "danger" : "primary");
+    cancelBtn.textContent = opts.cancelText || "Cancel";
+    cancelBtn.classList.toggle("hide", modalNoticeOnly);
+    modalReturnFocus = document.activeElement;
+    document.getElementById("appModalOverlay").classList.remove("hide");
+    document.body.classList.add("modal-open");
+    (modalNoticeOnly ? okBtn : cancelBtn).focus();
+  });
+}
+function closeModal(result) {
+  if(!modalResolve) return;
+  const resolve = modalResolve;
+  modalResolve = null;
+  document.getElementById("appModalOverlay").classList.add("hide");
+  document.body.classList.remove("modal-open");
+  if(modalReturnFocus && document.contains(modalReturnFocus) && modalReturnFocus.focus) modalReturnFocus.focus();
+  modalReturnFocus = null;
+  resolve(result);
+}
+function confirmModal(title, message, okText, danger) {
+  return showModal({ title, message, okText: okText || "Confirm", danger: danger !== false });
+}
+function noticeModal(title, message) {
+  return showModal({ title, message, okText: "OK", noticeOnly: true, icon: "i" });
+}
+document.getElementById("appModalCancel").onclick = () => closeModal(false);
+document.getElementById("appModalOk").onclick = () => closeModal(true);
+document.getElementById("appModalOverlay").addEventListener("click", e => {
+  if(e.target === e.currentTarget) closeModal(modalNoticeOnly);
+});
+document.addEventListener("keydown", e => {
+  if(!modalResolve) return;
+  if(e.key === "Escape") { e.preventDefault(); closeModal(modalNoticeOnly); }
+  else if(e.key === "Tab") {
+    const btns = ["appModalCancel", "appModalOk"]
+      .map(id => document.getElementById(id))
+      .filter(b => !b.classList.contains("hide"));
+    if(!btns.length) return;
+    const i = btns.indexOf(document.activeElement);
+    e.preventDefault();
+    btns[(i + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+  }
+});
+
+// ============================================================
 // INIT
 // ============================================================
 function refreshBankUI() {
@@ -1053,9 +1141,9 @@ function clearSavedPractice(key) {
 }
 // Restart only resets saved practice progress for that scope; it never opens
 // a session. Cancelling the confirmation keeps the progress untouched.
-function resetSavedPractice(key, label) {
+async function resetSavedPractice(key, label) {
   if(!validSavedPractice(key)) return;
-  if(!confirm("Reset practice progress for " + label + "?\n\nYour saved answers for this practice will be deleted. Exam scores are not affected.")) return;
+  if(!await confirmModal("Reset practice progress?", "Your saved practice progress for " + label + " will be deleted. Exam scores are not affected.", "Reset")) return;
   clearSavedPractice(key);
   refreshBankUI();
 }
@@ -1145,7 +1233,7 @@ function renderExamCards() {
 }
 function startPackage(n, mode, restart) {
   const qs = packageQuestions(n);
-  if(!qs.length) return alert("Practice Exam " + n + " is not available yet.");
+  if(!qs.length) return noticeModal("Not available yet", "Practice Exam " + n + " is not available yet.");
   const m = mode === "practice" ? "practice" : "exam";
   if(m === "practice") {
     const key = practiceSaveKey(null, n);
@@ -1205,15 +1293,15 @@ document.querySelectorAll(".mode-card").forEach(b => {
 document.getElementById("startBtn").onclick = () => {
   let qs;
   if(setupDomain === "wrong") {
-    if(setupMode === "exam") return alert("Missed-question review is available in Practice Mode only. Please switch to Practice Mode.");
+    if(setupMode === "exam") return noticeModal("Practice Mode only", "Missed-question review is available in Practice Mode only. Please switch to Practice Mode.");
     const pool = ALL_BANK.filter(q => store.wrong[q.id]);
-    if(!pool.length) return alert("No missed questions saved yet. Complete a session first; incorrect or unanswered questions will be added to this collection.");
+    if(!pool.length) return noticeModal("No missed questions yet", "No missed questions saved yet. Complete a session first; incorrect or unanswered questions will be added to this collection.");
     qs = selectPractice(pool, 20);
   } else if(setupMode === "exam" && setupDomain === "all") {
     qs = sampleBlueprint(ALL_BANK, 65);
   } else {
     const pool = setupDomain === "all" ? ALL_BANK : ALL_BANK.filter(q => q.domain == setupDomain);
-    if(!pool.length) return alert("No questions are available for this domain yet.");
+    if(!pool.length) return noticeModal("No questions available", "No questions are available for this domain yet.");
     qs = setupMode === "exam" ? shuffle(pool).slice(0, 65) : selectPractice(pool, 20);
   }
   const saveKey = setupMode === "practice" ? practiceSaveKey(setupDomain, null) : null;
@@ -1232,7 +1320,7 @@ importFile.onchange = () => {
   reader.onload = () => {
     let data;
     try { data = JSON.parse(reader.result); }
-    catch(e) { return alert("This file is not valid JSON: " + e.message); }
+    catch(e) { return noticeModal("Invalid file", "This file is not valid JSON: " + e.message); }
     const res = validateQuestions(data, ALL_BANK);
     if(res.ok.length) {
       store.imported = store.imported.concat(res.ok);
@@ -1241,7 +1329,7 @@ importFile.onchange = () => {
     }
     let msg = res.ok.length + (res.ok.length === 1 ? " question" : " questions") + " imported successfully and saved in this browser.";
     if(res.errors.length) msg += "\n\n" + res.errors.length + (res.errors.length === 1 ? " question" : " questions") + " skipped:\n- " + res.errors.slice(0,10).join("\n- ") + (res.errors.length > 10 ? "\n- …" : "");
-    alert(msg);
+    noticeModal(res.ok.length ? "Import complete" : "Import finished", msg);
   };
   reader.readAsText(file);
 };
@@ -1454,22 +1542,23 @@ document.getElementById("flagBtn").onclick = () => {
   savePracticeProgress();
   render();
 };
-document.getElementById("quitBtn").onclick = () => {
+document.getElementById("quitBtn").onclick = async () => {
   if(state.mode === "practice") {
     savePracticeProgress();
-    if(confirm("Exit practice? Your progress is saved — continue any time from the Practice Exam card or Custom Practice.")) backHome();
-  } else if(confirm("Exit without saving the results of this session?")) backHome();
+    if(await confirmModal("Leave practice?", "Your progress is saved — continue any time from the Practice Exam card or Custom Practice.", "Exit", false)) backHome();
+  } else if(await confirmModal("Leave this exam?", "Your answers in this attempt will not be saved.", "Exit")) backHome();
 };
 
-function askSubmit() {
+async function askSubmit() {
   const flagged = Object.keys(state.flags).filter(k => state.flags[k]).length;
   const empty = state.qs.filter((q,i) => !(state.ans[i]||[]).length).length;
-  let msg = state.mode === "exam" ? "Finish the exam session?" : "Finish the practice session?";
+  let msg = "Submit your answers and see your results?";
   const notes = [];
   if(flagged) notes.push(flagged + (flagged === 1 ? " flagged question" : " flagged questions"));
   if(empty) notes.push(empty + (empty === 1 ? " unanswered question" : " unanswered questions"));
-  if(notes.length) msg = "There " + (flagged + empty === 1 ? "is still " : "are still ") + notes.join(" and ") + ".\nFinish anyway?";
-  if(!confirm(msg)) return;
+  if(notes.length) msg = "There " + (flagged + empty === 1 ? "is still " : "are still ") + notes.join(" and ") + ". Finish anyway?";
+  const title = state.mode === "exam" ? "Finish the exam?" : "Finish practice?";
+  if(!await confirmModal(title, msg, "Submit", false)) return;
   submit(false);
 }
 
@@ -1667,12 +1756,12 @@ function renderStats() {
       <button class="btn" id="clearHistBtn">🗑 Clear History</button>
       <button class="btn" id="clearWrongBtn">↩ Clear Missed-Question Collection</button>
     </div>`;
-  document.getElementById("clearHistBtn").onclick = () => {
-    if(!confirm("Clear all session history, domain statistics, practice-exam progress, and saved practice sessions? Your missed-question collection and imported questions will be kept.")) return;
+  document.getElementById("clearHistBtn").onclick = async () => {
+    if(!await confirmModal("Clear history?", "All session history, domain statistics, practice-exam progress, and saved practice sessions will be deleted. Your missed-question collection and imported questions will be kept.", "Clear")) return;
     store.hist = []; store.domainStats = {}; store.packages = {}; store.savedPractice = {}; saveStore(); refreshBankUI(); renderStats();
   };
-  document.getElementById("clearWrongBtn").onclick = () => {
-    if(!confirm("Clear the missed-question collection?")) return;
+  document.getElementById("clearWrongBtn").onclick = async () => {
+    if(!await confirmModal("Clear missed questions?", "Your missed-question collection will be deleted.", "Clear")) return;
     store.wrong = {}; saveStore(); refreshBankUI(); renderStats();
   };
 }
