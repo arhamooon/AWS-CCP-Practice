@@ -70,7 +70,7 @@ each exam follows the official blueprint proportions.
 The bank is aligned with the
 [official AWS CLF-C02 exam guide](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html):
 every question is tagged with one of the 19 official task statements,
-each task is covered by 18–35 questions, and every practice exam touches
+each task is covered by 15–35 questions, and every practice exam touches
 all 19 tasks.
 
 | Official task statement | Questions |
@@ -79,21 +79,21 @@ all 19 tasks.
 | 1.2 Identify design principles of the AWS Cloud | 28 |
 | 1.3 Understand migration benefits and strategies | 28 |
 | 1.4 Understand concepts of cloud economics | 28 |
-| 2.1 Understand the AWS shared responsibility model | 31 |
-| 2.2 Understand security, governance, and compliance concepts | 33 |
-| 2.3 Identify AWS access management capabilities | 35 |
-| 2.4 Identify components and resources for security | 34 |
-| 3.1 Define methods of deploying and operating in the AWS Cloud | 19 |
-| 3.2 Define the AWS global infrastructure | 18 |
-| 3.3 Identify AWS compute services | 21 |
+| 2.1 Understand the AWS shared responsibility model | 32 |
+| 2.2 Understand security, governance, and compliance concepts | 35 |
+| 2.3 Identify AWS access management capabilities | 33 |
+| 2.4 Identify components and resources for security | 33 |
+| 3.1 Define methods of deploying and operating in the AWS Cloud | 20 |
+| 3.2 Define the AWS global infrastructure | 15 |
+| 3.3 Identify AWS compute services | 22 |
 | 3.4 Identify AWS database services | 19 |
-| 3.5 Identify AWS network services | 18 |
+| 3.5 Identify AWS network services | 20 |
 | 3.6 Identify AWS storage services | 19 |
 | 3.7 Identify AWS AI/ML and analytics services | 21 |
-| 3.8 Identify services from other in-scope categories | 19 |
+| 3.8 Identify services from other in-scope categories | 18 |
 | 4.1 Compare AWS pricing models | 19 |
-| 4.2 Understand billing, budget, and cost management resources | 19 |
-| 4.3 Identify technical resources and AWS Support options | 18 |
+| 4.2 Understand billing, budget, and cost management resources | 17 |
+| 4.3 Identify technical resources and AWS Support options | 20 |
 
 For AWS's own preparation materials, see the
 [AWS Skill Builder CLF-C02 exam-prep hub](https://skillbuilder.aws/category/exam-prep/cloud-practitioner-foundational-CLF-C02),
@@ -309,6 +309,11 @@ banks is not.
 <details>
 <summary><b>Changelog</b></summary>
 
+- **2026-12-14 — Full question audit:** all 455 questions re-read against
+  the current official CLF-C02 exam guide; wrong/ambiguous items,
+  outdated Support-plan and Free Tier content, out-of-scope services, and
+  same-exam duplicates fixed with original rewrites (15–35 questions per
+  task; every exam still touches all 19 tasks).
 - **2026-12-14 — Official-guide alignment and practice flow:** every
   question mapped to one of the 19 official CLF-C02 task statements with
   balanced coverage (18–35 questions per task; every exam touches all 19

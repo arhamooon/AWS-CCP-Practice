@@ -129,7 +129,7 @@
     "domain": 1,
     "objective": "1.1",
     "type": "single-choice",
-    "question": "Which AWS Cloud concept describes the ability to acquire resources as you need them and release them when you no longer need them?",
+    "question": "Which cloud concept describes the ability of a system to increase its capacity to handle growth in users or workload?",
     "options": [
       {
         "key": "A",
@@ -137,7 +137,7 @@
       },
       {
         "key": "B",
-        "text": "Elasticity"
+        "text": "Scalability"
       },
       {
         "key": "C",
@@ -151,7 +151,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Elasticity memungkinkan penambahan dan pengurangan resource sesuai permintaan tanpa komitmen jangka panjang.",
+    "explanation": "Skalabilitas adalah kemampuan sistem menambah kapasitas untuk menangani pertumbuhan. Elastisitas lebih menekankan penyesuaian kapasitas naik-turun mengikuti permintaan saat ini.",
     "exam": 6
   },
   {
@@ -171,7 +171,7 @@
       },
       {
         "key": "C",
-        "text": "Increased data sovereignty"
+        "text": "Guaranteed compliance with every country's data laws"
       },
       {
         "key": "D",
@@ -223,25 +223,25 @@
     "options": [
       {
         "key": "A",
-        "text": "AWS Pricing Calculator"
+        "text": "AWS Migration Evaluator"
       },
       {
         "key": "B",
-        "text": "AWS Cost Explorer"
+        "text": "AWS Pricing Calculator"
       },
       {
         "key": "C",
-        "text": "AWS Budgets"
+        "text": "AWS Cost Explorer"
       },
       {
         "key": "D",
-        "text": "AWS Trusted Advisor"
+        "text": "AWS Budgets"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "AWS Pricing Calculator memungkinkan estimasi biaya bulanan untuk berbagai layanan AWS dan perbandingannya dengan biaya on-premises.",
+    "explanation": "Migration Evaluator menganalisis inventaris dan utilisasi on-premises untuk membuat business case dan membandingkan TCO on-premises dengan proyeksi biaya AWS. Pricing Calculator hanya mengestimasi biaya arsitektur AWS yang dirancang; Cost Explorer dan Budgets dipakai setelah workload berjalan di AWS.",
     "exam": 5
   },
   {
@@ -459,7 +459,7 @@
     "domain": 1,
     "objective": "1.4",
     "type": "single-choice",
-    "question": "Which AWS Cloud benefit allows a company to lower its total cost of ownership (TCO) by not having to maintain physical data centers?",
+    "question": "Which change most directly reduces a company's total cost of ownership (TCO) by removing the cost of owning and maintaining physical facilities?",
     "options": [
       {
         "key": "A",
@@ -669,29 +669,29 @@
     "domain": 1,
     "objective": "1.1",
     "type": "single-choice",
-    "question": "What is an AWS Region?",
+    "question": "A company deploys its application in multiple Availability Zones within a Region so a single facility failure does not take it offline. Which benefit does this provide?",
     "options": [
       {
         "key": "A",
-        "text": "A single data center"
+        "text": "Lower software license costs"
       },
       {
         "key": "B",
-        "text": "A geographic area with multiple isolated Availability Zones"
+        "text": "High availability"
       },
       {
         "key": "C",
-        "text": "A virtual private network"
+        "text": "Faster code compilation"
       },
       {
         "key": "D",
-        "text": "A content delivery edge location"
+        "text": "Elimination of backups"
       }
     ],
     "answer": [
       "B"
     ],
-    "explanation": "Region adalah wilayah geografis yang terdiri dari beberapa Availability Zone (AZ) yang terpisah secara fisik.",
+    "explanation": "Menyebar workload ke beberapa Availability Zone menjaga aplikasi tetap tersedia meski satu fasilitas terganggu; inilah high availability.",
     "exam": 1
   },
   {
@@ -759,11 +759,11 @@
     "domain": 1,
     "objective": "1.2",
     "type": "single-choice",
-    "question": "Which Well-Architected pillar focuses on avoiding unnecessary costs?",
+    "question": "Which Well-Architected pillar focuses on running and monitoring systems to deliver business value and continually improving supporting processes?",
     "options": [
       {
         "key": "A",
-        "text": "Cost Optimization"
+        "text": "Operational Excellence"
       },
       {
         "key": "B",
@@ -781,7 +781,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Pilar Cost Optimization fokus menghindari biaya yang tidak perlu dan memahami pengeluaran.",
+    "explanation": "Pilar Operational Excellence berfokus menjalankan dan memantau sistem serta terus memperbaiki proses pendukungnya. Reliability soal pemulihan dari kegagalan, Sustainability soal dampak lingkungan, dan Security soal perlindungan data dan sistem.",
     "exam": 2
   },
   {
@@ -849,29 +849,29 @@
     "domain": 1,
     "objective": "1.1",
     "type": "single-choice",
-    "question": "What is the primary purpose of edge locations?",
+    "question": "A team can provision a complete test environment in minutes and delete it when finished. Which cloud benefit does this demonstrate?",
     "options": [
       {
         "key": "A",
-        "text": "To run EC2 instances"
+        "text": "Durability"
       },
       {
         "key": "B",
-        "text": "To cache content closer to end users for lower latency"
+        "text": "Agility"
       },
       {
         "key": "C",
-        "text": "To store IAM credentials"
+        "text": "Fault tolerance"
       },
       {
         "key": "D",
-        "text": "To replace Availability Zones"
+        "text": "Data sovereignty"
       }
     ],
     "answer": [
       "B"
     ],
-    "explanation": "Edge location digunakan CloudFront untuk menyajikan konten dari lokasi terdekat dengan pengguna sehingga latensi rendah.",
+    "explanation": "Kemampuan menyediakan dan melepas sumber daya dengan cepat untuk bereksperimen adalah agility.",
     "exam": 2
   },
   {
@@ -879,29 +879,29 @@
     "domain": 1,
     "objective": "1.1",
     "type": "single-choice",
-    "question": "Which concept describes automatically adding or removing compute capacity based on demand?",
+    "question": "A company launches its service in a new country by deploying into an AWS Region there, without building a data center. Which benefit is this?",
     "options": [
       {
         "key": "A",
-        "text": "Auto Scaling"
+        "text": "Global reach"
       },
       {
         "key": "B",
-        "text": "Load balancing only"
+        "text": "Loose coupling"
       },
       {
         "key": "C",
-        "text": "Manual provisioning"
+        "text": "Right-sizing"
       },
       {
         "key": "D",
-        "text": "Reserved capacity"
+        "text": "Fault tolerance"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "Amazon EC2 Auto Scaling menambah/mengurangi kapasitas secara otomatis berdasarkan permintaan.",
+    "explanation": "Infrastruktur global AWS memungkinkan perusahaan menjangkau pengguna di wilayah baru dengan cepat tanpa membangun fasilitas fisik; inilah global reach.",
     "exam": 3
   },
   {
@@ -939,29 +939,29 @@
     "domain": 1,
     "objective": "1.1",
     "type": "single-choice",
-    "question": "Which statement about cloud elasticity is correct?",
+    "question": "An application is spread across multiple Availability Zones so that if one zone is impaired, users experience only minimal downtime. Which benefit is this design aiming for?",
     "options": [
       {
         "key": "A",
-        "text": "Resources can only be scaled manually once a year"
+        "text": "Agility"
       },
       {
         "key": "B",
-        "text": "Resources can scale out and scale in automatically based on demand"
+        "text": "High availability"
       },
       {
         "key": "C",
-        "text": "Elasticity only applies to storage"
+        "text": "Economies of scale"
       },
       {
         "key": "D",
-        "text": "Elasticity removes the need for monitoring"
+        "text": "Pay-as-you-go pricing"
       }
     ],
     "answer": [
       "B"
     ],
-    "explanation": "Elastisitas berarti sumber daya bisa scale out/in mengikuti permintaan, idealnya secara otomatis.",
+    "explanation": "Menyebar workload ke beberapa Availability Zone menjaga sistem tetap dapat diakses dengan downtime minimal; inilah high availability.",
     "exam": 7
   },
   {
@@ -969,7 +969,7 @@
     "domain": 2,
     "objective": "2.3",
     "type": "single-choice",
-    "question": "Which AWS service is used to centrally manage permissions and enforce least privilege across AWS accounts?",
+    "question": "Which AWS service is used to manage users, groups, roles, and policies and enforce least privilege within an AWS account?",
     "options": [
       {
         "key": "A",
@@ -999,7 +999,7 @@
     "domain": 2,
     "objective": "2.2",
     "type": "single-choice",
-    "question": "A company must encrypt data at rest in Amazon S3 with keys it fully controls and can rotate on demand. Which service should it use?",
+    "question": "A company must encrypt data at rest in Amazon S3 with keys whose policies it controls, that it can disable, rotate, and audit through AWS CloudTrail, without supplying key material with each request. Which option should it use?",
     "options": [
       {
         "key": "A",
@@ -1021,7 +1021,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "SSE-KMS dengan customer managed key memberi kontrol penuh atas key policy, rotasi, dan audit via CloudTrail.",
+    "explanation": "SSE-KMS dengan customer managed key memberi kontrol atas key policy, penonaktifan, rotasi, dan audit via CloudTrail, tanpa pelanggan mengirim key material pada setiap request seperti SSE-C.",
     "exam": 2
   },
   {
@@ -1209,7 +1209,7 @@
     "domain": 2,
     "objective": "2.4",
     "type": "multi-select",
-    "question": "Which TWO AWS services can be used to protect a web application from common web exploits? (Choose two.)",
+    "question": "Which TWO AWS services can be used together to protect a web application from common web exploits and DDoS attacks? (Choose two.)",
     "options": [
       {
         "key": "A",
@@ -1244,7 +1244,7 @@
     "domain": 2,
     "objective": "2.3",
     "type": "single-choice",
-    "question": "A company wants to require multi-factor authentication (MFA) for all users. Which AWS service should they configure?",
+    "question": "A company wants to require multi-factor authentication (MFA) for all of its IAM users. Which AWS service should they configure?",
     "options": [
       {
         "key": "A",
@@ -1266,7 +1266,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "AWS IAM memungkinkan Anda mengonfigurasi kebijakan kata sandi dan mewajibkan MFA untuk pengguna IAM.",
+    "explanation": "AWS IAM memungkinkan konfigurasi kebijakan kata sandi dan kewajiban MFA untuk pengguna IAM.",
     "exam": 3
   },
   {
@@ -1394,29 +1394,29 @@
     "domain": 2,
     "objective": "2.3",
     "type": "single-choice",
-    "question": "A company needs to store database credentials securely and rotate them automatically. Which service should they use?",
+    "question": "Which AWS service provides a managed Microsoft Active Directory in the AWS Cloud?",
     "options": [
       {
         "key": "A",
-        "text": "AWS Systems Manager Parameter Store"
+        "text": "AWS Directory Service"
       },
       {
         "key": "B",
-        "text": "AWS Secrets Manager"
+        "text": "AWS WAF"
       },
       {
         "key": "C",
-        "text": "AWS KMS"
+        "text": "Amazon GuardDuty"
       },
       {
         "key": "D",
-        "text": "Amazon S3 with encryption"
+        "text": "AWS Shield"
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
-    "explanation": "AWS Secrets Manager dirancang khusus untuk menyimpan, merotasi, dan mengelola rahasia seperti kredensial database secara otomatis.",
+    "explanation": "AWS Directory Service menyediakan Microsoft Active Directory terkelola di AWS. WAF menyaring eksploitasi web, GuardDuty mendeteksi ancaman, Shield melindungi dari DDoS.",
     "exam": 4
   },
   {
@@ -1484,7 +1484,7 @@
     "domain": 2,
     "objective": "2.4",
     "type": "single-choice",
-    "question": "Which AWS service can be used to discover and protect sensitive data, such as personally identifiable information (PII), stored in Amazon S3?",
+    "question": "Which AWS service can be used to discover and classify sensitive data, such as personally identifiable information (PII), stored in Amazon S3?",
     "options": [
       {
         "key": "A",
@@ -1544,11 +1544,11 @@
     "domain": 2,
     "objective": "2.4",
     "type": "single-choice",
-    "question": "Which AWS service helps protect against DDoS attacks?",
+    "question": "Which AWS service centrally manages AWS WAF rules and other firewall protections across multiple AWS accounts?",
     "options": [
       {
         "key": "A",
-        "text": "AWS WAF"
+        "text": "AWS Firewall Manager"
       },
       {
         "key": "B",
@@ -1564,9 +1564,9 @@
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
-    "explanation": "AWS Shield adalah layanan perlindungan DDoS terkelola yang melindungi aplikasi yang berjalan di AWS.",
+    "explanation": "AWS Firewall Manager mengelola aturan AWS WAF dan perlindungan firewall lain secara terpusat di banyak akun. Shield untuk DDoS, Inspector untuk kerentanan, Artifact untuk laporan kepatuhan.",
     "exam": 5
   },
   {
@@ -1634,7 +1634,7 @@
     "domain": 2,
     "objective": "2.2",
     "type": "single-choice",
-    "question": "Which AWS service can be used to centrally manage and automate security controls across multiple AWS accounts?",
+    "question": "Which AWS service sets up and governs a secure multi-account landing zone with preconfigured guardrails?",
     "options": [
       {
         "key": "A",
@@ -1784,7 +1784,7 @@
     "domain": 2,
     "objective": "2.4",
     "type": "single-choice",
-    "question": "Which AWS service helps you identify and remediate vulnerabilities in your EC2 instances?",
+    "question": "Which AWS service helps you identify software vulnerabilities and unintended network exposure in your EC2 instances?",
     "options": [
       {
         "key": "A",
@@ -1836,7 +1836,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "AWS Firewall Manager memungkinkan kamu mengelola aturan AWS WAF dan aturan firewall lainnya secara terpusat di semua akun dalam organisasi.",
+    "explanation": "AWS Firewall Manager memungkinkan pengelolaan aturan AWS WAF dan aturan firewall lainnya secara terpusat di semua akun dalam organisasi.",
     "exam": 4
   },
   {
@@ -1874,11 +1874,11 @@
     "domain": 2,
     "objective": "2.1",
     "type": "single-choice",
-    "question": "A team runs containers on Amazon EKS with self-managed EC2 worker nodes. Which responsibility belongs to the customer?",
+    "question": "A team runs applications on Amazon EC2 instances. Which responsibility belongs to the customer?",
     "options": [
       {
         "key": "A",
-        "text": "Patching the Kubernetes control plane"
+        "text": "Patching the hypervisor"
       },
       {
         "key": "B",
@@ -1886,7 +1886,7 @@
       },
       {
         "key": "C",
-        "text": "Patching the operating system of the EC2 worker nodes"
+        "text": "Patching the guest operating system"
       },
       {
         "key": "D",
@@ -1896,7 +1896,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "AWS mengelola control plane EKS dan infrastruktur fisik, sedangkan pelanggan yang memakai worker node EC2 mandiri bertanggung jawab atas patching sistem operasi node tersebut.",
+    "explanation": "Pada EC2, pelanggan menambal guest OS; AWS mengelola hypervisor dan infrastruktur fisik.",
     "exam": 4
   },
   {
@@ -1934,29 +1934,29 @@
     "domain": 2,
     "objective": "2.3",
     "type": "single-choice",
-    "question": "Which IAM entity is best for giving temporary permissions to applications or services?",
+    "question": "What is the recommended practice for IAM access keys?",
     "options": [
       {
         "key": "A",
-        "text": "IAM user"
+        "text": "Share one key across the team"
       },
       {
         "key": "B",
-        "text": "IAM group"
+        "text": "Rotate access keys regularly and delete unused keys"
       },
       {
         "key": "C",
-        "text": "IAM role"
+        "text": "Embed keys in application code"
       },
       {
         "key": "D",
-        "text": "Root user"
+        "text": "Use the root user's access keys instead"
       }
     ],
     "answer": [
-      "C"
+      "B"
     ],
-    "explanation": "IAM role dirancang untuk kredensial sementara bagi aplikasi, layanan, atau pengguna federasi.",
+    "explanation": "Access key adalah kredensial jangka panjang; rotasi berkala dan hapus yang tidak terpakai untuk mengurangi risiko kebocoran. Jangan dibagikan atau ditanam di kode.",
     "exam": 6
   },
   {
@@ -2195,7 +2195,7 @@
       },
       {
         "key": "D",
-        "text": "AWS Snowball"
+        "text": "Amazon Cognito"
       }
     ],
     "answer": [
@@ -2242,7 +2242,7 @@
   {
     "id": "D2-X12",
     "domain": 2,
-    "objective": "2.2",
+    "objective": "2.4",
     "type": "single-choice",
     "question": "What is a security group in Amazon VPC?",
     "options": [
@@ -2272,7 +2272,7 @@
   {
     "id": "D2-X13",
     "domain": 2,
-    "objective": "2.2",
+    "objective": "2.4",
     "type": "single-choice",
     "question": "How do network ACLs differ from security groups?",
     "options": [
@@ -2544,7 +2544,7 @@
     "domain": 3,
     "objective": "3.4",
     "type": "single-choice",
-    "question": "A company wants a fully managed relational database service in the cloud. Which service should they choose?",
+    "question": "A company wants a fully managed relational database service for transactional workloads using engines such as MySQL, PostgreSQL, MariaDB, Oracle, or SQL Server. Which service should they choose?",
     "options": [
       {
         "key": "A",
@@ -2566,7 +2566,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Amazon RDS adalah layanan database relasional terkelola (mendukung MySQL, PostgreSQL, Oracle, SQL Server, MariaDB, Aurora).",
+    "explanation": "Amazon RDS adalah layanan database relasional terkelola untuk beban kerja transaksional, dengan pilihan engine seperti MySQL, PostgreSQL, MariaDB, Oracle, dan SQL Server. Amazon Redshift adalah data warehouse untuk analitik.",
     "exam": 7
   },
   {
@@ -2574,7 +2574,7 @@
     "domain": 3,
     "objective": "3.3",
     "type": "single-choice",
-    "question": "Which service allows you to run containers without managing the underlying servers?",
+    "question": "Which serverless compute engine runs Amazon ECS or Amazon EKS containers without managing the underlying EC2 instances?",
     "options": [
       {
         "key": "A",
@@ -2664,7 +2664,7 @@
     "domain": 3,
     "objective": "3.5",
     "type": "single-choice",
-    "question": "Which AWS service is used to build a virtual private network (VPC) in the cloud?",
+    "question": "Which AWS service lets you provision a logically isolated virtual network in the AWS Cloud?",
     "options": [
       {
         "key": "A",
@@ -2694,7 +2694,7 @@
     "domain": 3,
     "objective": "3.3",
     "type": "single-choice",
-    "question": "Which service allows you to automatically distribute incoming application traffic across multiple targets, such as EC2 instances?",
+    "question": "Which service distributes incoming application traffic across multiple healthy targets, such as EC2 instances, within a Region?",
     "options": [
       {
         "key": "A",
@@ -2776,7 +2776,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Amazon SQS adalah antrean pesan terkelola yang memungkinkan komponen aplikasi berkomunikasi secara asinkron dan terdecoupling.",
+    "explanation": "Amazon SQS adalah antrean pesan terkelola yang memungkinkan komponen aplikasi berkomunikasi secara asinkron dan terpisah (decoupled).",
     "exam": 7
   },
   {
@@ -2800,7 +2800,7 @@
       },
       {
         "key": "D",
-        "text": "Elastic Load Balancing"
+        "text": "Amazon VPC"
       }
     ],
     "answer": [
@@ -2926,7 +2926,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Amazon Athena memungkinkan kamu menjalankan query SQL pada data di S3 tanpa perlu mengelola infrastruktur database.",
+    "explanation": "Amazon Athena memungkinkan Anda menjalankan query SQL pada data di S3 tanpa perlu mengelola infrastruktur database.",
     "exam": 7
   },
   {
@@ -2986,7 +2986,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Amazon SNS (Simple Notification Service) adalah layanan pub/sub yang dapat mengirim notifikasi ke email, SMS, Lambda, SQS, dan HTTP endpoint.",
+    "explanation": "Amazon SNS (Simple Notification Service) adalah layanan pub/sub yang dapat mengirim notifikasi ke email, SMS, Lambda, SQS, dan HTTP endpoint. SES hanya untuk email, tidak untuk SMS.",
     "exam": 3
   },
   {
@@ -2994,7 +2994,7 @@
     "domain": 3,
     "objective": "3.6",
     "type": "single-choice",
-    "question": "A company needs to archive data for 10 years at the lowest possible cost, with retrieval times of several hours. Which S3 storage class should they use?",
+    "question": "A company needs to archive data for 10 years at the lowest possible cost, with retrieval within about 12 hours acceptable. Which S3 storage class should they use?",
     "options": [
       {
         "key": "A",
@@ -3016,7 +3016,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "S3 Glacier Deep Archive adalah kelas penyimpanan termurah untuk arsip jangka panjang, dengan waktu pengambilan data dalam hitungan jam.",
+    "explanation": "S3 Glacier Deep Archive adalah kelas penyimpanan termurah untuk arsip jangka panjang, dengan pengambilan standar hingga sekitar 12 jam.",
     "exam": 5
   },
   {
@@ -3152,7 +3152,7 @@
       },
       {
         "key": "B",
-        "text": "Amazon SageMaker"
+        "text": "Amazon SageMaker AI"
       },
       {
         "key": "C",
@@ -3160,13 +3160,13 @@
       },
       {
         "key": "D",
-        "text": "AWS DeepRacer"
+        "text": "Amazon Lex"
       }
     ],
     "answer": [
       "B"
     ],
-    "explanation": "Amazon SageMaker adalah platform ML terkelola yang mencakup seluruh siklus hidup machine learning, dari persiapan data hingga deployment.",
+    "explanation": "Amazon SageMaker AI adalah platform ML terkelola yang mencakup seluruh siklus hidup machine learning, dari persiapan data hingga deployment.",
     "exam": 3
   },
   {
@@ -3316,7 +3316,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Amazon VPC (Virtual Private Cloud) memungkinkan kamu menyediakan bagian cloud AWS yang terisolasi secara logis untuk menjalankan resource.",
+    "explanation": "Amazon VPC (Virtual Private Cloud) memungkinkan Anda menyediakan bagian cloud AWS yang terisolasi secara logis untuk menjalankan resource.",
     "exam": 1
   },
   {
@@ -3430,7 +3430,7 @@
       },
       {
         "key": "D",
-        "text": "Amazon FSx"
+        "text": "Amazon FSx for Windows File Server"
       }
     ],
     "answer": [
@@ -3444,7 +3444,7 @@
     "domain": 3,
     "objective": "3.5",
     "type": "single-choice",
-    "question": "Which AWS service provides a global content delivery network (CDN)?",
+    "question": "A global website wants to cache static content at edge locations close to viewers to reduce latency. Which service should it use?",
     "options": [
       {
         "key": "A",
@@ -3466,7 +3466,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Amazon CloudFront adalah CDN global AWS yang meng-cache konten di edge location dekat pengguna.",
+    "explanation": "Amazon CloudFront meng-cache konten di edge location dekat pengguna untuk menurunkan latensi.",
     "exam": 3
   },
   {
@@ -3576,7 +3576,7 @@
       },
       {
         "key": "C",
-        "text": "Amazon Glacier"
+        "text": "Amazon S3 Glacier"
       },
       {
         "key": "D",
@@ -3659,29 +3659,29 @@
     "domain": 3,
     "objective": "3.5",
     "type": "single-choice",
-    "question": "What is Amazon VPC used for?",
+    "question": "A company needs private subnets for databases and public subnets for load balancers in its own isolated AWS network. Which service provides this?",
     "options": [
       {
         "key": "A",
-        "text": "Content delivery"
+        "text": "Amazon VPC"
       },
       {
         "key": "B",
-        "text": "Provisioning a logically isolated virtual network in AWS"
+        "text": "Amazon CloudFront"
       },
       {
         "key": "C",
-        "text": "Object storage"
+        "text": "AWS Shield"
       },
       {
         "key": "D",
-        "text": "Sending email"
+        "text": "Amazon SQS"
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
-    "explanation": "Amazon VPC memungkinkan membuat jaringan virtual terisolasi dengan subnet, route table, dan gateway sendiri.",
+    "explanation": "Amazon VPC menyediakan jaringan virtual terisolasi dengan subnet publik dan privat.",
     "exam": 7
   },
   {
@@ -3689,15 +3689,15 @@
     "domain": 3,
     "objective": "3.5",
     "type": "single-choice",
-    "question": "Which service is a highly available DNS web service?",
+    "question": "A company wants DNS routing that sends users to a healthy endpoint and fails over when health checks fail. Which service provides this?",
     "options": [
       {
         "key": "A",
-        "text": "Amazon CloudFront"
+        "text": "Amazon Route 53"
       },
       {
         "key": "B",
-        "text": "Amazon Route 53"
+        "text": "Amazon CloudFront"
       },
       {
         "key": "C",
@@ -3705,13 +3705,13 @@
       },
       {
         "key": "D",
-        "text": "Amazon API Gateway"
+        "text": "Amazon VPC"
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
-    "explanation": "Amazon Route 53 adalah layanan DNS yang highly available dan scalable, juga mendukung health check dan routing policy.",
+    "explanation": "Amazon Route 53 menyediakan DNS dengan health check dan routing failover ke endpoint yang sehat.",
     "exam": 2
   },
   {
@@ -3719,7 +3719,7 @@
     "domain": 3,
     "objective": "3.8",
     "type": "single-choice",
-    "question": "Which service is a fully managed message queuing service for decoupling applications?",
+    "question": "An order system must not lose requests when workers are temporarily unavailable. Which service buffers messages until workers can process them?",
     "options": [
       {
         "key": "A",
@@ -3731,7 +3731,7 @@
       },
       {
         "key": "C",
-        "text": "Amazon Kinesis"
+        "text": "Amazon EventBridge"
       },
       {
         "key": "D",
@@ -3741,7 +3741,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Amazon SQS adalah antrian pesan terkelola untuk decoupling komponen aplikasi.",
+    "explanation": "Amazon SQS adalah antrean pesan yang menampung permintaan hingga worker siap memprosesnya.",
     "exam": 4
   },
   {
@@ -3749,7 +3749,7 @@
     "domain": 3,
     "objective": "3.8",
     "type": "single-choice",
-    "question": "Which service sends notifications to subscribers via topics (pub/sub)?",
+    "question": "A system must send one event notification to many subscribers at the same time. Which service fits BEST?",
     "options": [
       {
         "key": "A",
@@ -3761,17 +3761,17 @@
       },
       {
         "key": "C",
-        "text": "Amazon SES"
+        "text": "Amazon EBS"
       },
       {
         "key": "D",
-        "text": "AWS Step Functions"
+        "text": "AWS Artifact"
       }
     ],
     "answer": [
       "B"
     ],
-    "explanation": "Amazon SNS adalah layanan pub/sub untuk mengirim notifikasi ke banyak subscriber.",
+    "explanation": "Amazon SNS adalah layanan publish/subscribe untuk mengirim notifikasi ke banyak pelanggan.",
     "exam": 3
   },
   {
@@ -3799,14 +3799,14 @@
       },
       {
         "key": "E",
-        "text": "Amazon RDS on EC2"
+        "text": "A self-managed database installed on Amazon EC2"
       }
     ],
     "answer": [
       "A",
       "C"
     ],
-    "explanation": "Lambda dan DynamoDB adalah serverless (tanpa mengelola server). EC2 dan EBS memerlukan pengelolaan infrastruktur.",
+    "explanation": "Lambda dan DynamoDB adalah serverless (tanpa mengelola server). EC2 dan EBS memerlukan pengelolaan infrastruktur. EC2, EBS, dan database yang dikelola sendiri di EC2 memerlukan pengelolaan infrastruktur oleh pelanggan.",
     "exam": 4
   },
   {
@@ -3814,29 +3814,29 @@
     "domain": 3,
     "objective": "3.1",
     "type": "single-choice",
-    "question": "Which service monitors AWS resources and applications, collecting metrics and logs?",
+    "question": "Which approach lets a team provision the same AWS environment repeatedly from a template?",
     "options": [
       {
         "key": "A",
-        "text": "AWS CloudTrail"
+        "text": "Manual console clicks each time"
       },
       {
         "key": "B",
-        "text": "Amazon CloudWatch"
+        "text": "Infrastructure as code"
       },
       {
         "key": "C",
-        "text": "AWS Config"
+        "text": "Emailing screenshots"
       },
       {
         "key": "D",
-        "text": "Amazon Inspector"
+        "text": "A spreadsheet of settings"
       }
     ],
     "answer": [
       "B"
     ],
-    "explanation": "Amazon CloudWatch memantau metrik, log, dan alarm untuk resource dan aplikasi AWS.",
+    "explanation": "Infrastructure as code, misalnya template CloudFormation, membuat penyediaan lingkungan berulang dan konsisten.",
     "exam": 3
   },
   {
@@ -3860,13 +3860,13 @@
       },
       {
         "key": "D",
-        "text": "Amazon Lightsail only for databases"
+        "text": "Amazon Lightsail"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "AWS Elastic Beanstalk memudahkan deploy aplikasi web; AWS menangani provisioning, load balancing, dan scaling.",
+    "explanation": "AWS Elastic Beanstalk memudahkan deploy aplikasi web; AWS menangani provisioning, load balancing, dan scaling. Lightsail adalah server virtual sederhana, bukan layanan deployment aplikasi terkelola seperti Elastic Beanstalk.",
     "exam": 1
   },
   {
@@ -3896,7 +3896,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "AWS CloudFormation memprovisioning resource menggunakan template infrastructure as code.",
+    "explanation": "AWS CloudFormation menyediakan (provisioning) resource menggunakan template infrastructure as code.",
     "exam": 2
   },
   {
@@ -4032,7 +4032,7 @@
       },
       {
         "key": "B",
-        "text": "AWS Snowball"
+        "text": "Amazon CloudFront"
       },
       {
         "key": "C",
@@ -4040,13 +4040,13 @@
       },
       {
         "key": "D",
-        "text": "AWS DataSync only for DNS"
+        "text": "AWS Application Migration Service"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "AWS DMS memigrasikan database ke AWS dengan downtime minimal, termasuk migrasi heterogen.",
+    "explanation": "AWS DMS memigrasikan database ke AWS dengan downtime minimal, termasuk migrasi heterogen. Application Migration Service mereplikasi server, bukan database seperti DMS.",
     "exam": 3
   },
   {
@@ -4054,7 +4054,7 @@
     "domain": 3,
     "objective": "3.6",
     "type": "single-choice",
-    "question": "Which physical device is used to transfer large amounts of data offline into AWS?",
+    "question": "An on-premises application needs local file access while its data is stored durably in Amazon S3. Which service provides this hybrid storage access?",
     "options": [
       {
         "key": "A",
@@ -4062,7 +4062,7 @@
       },
       {
         "key": "B",
-        "text": "AWS Snowball"
+        "text": "AWS Storage Gateway"
       },
       {
         "key": "C",
@@ -4070,13 +4070,13 @@
       },
       {
         "key": "D",
-        "text": "AWS Storage Gateway only"
+        "text": "Amazon Route 53"
       }
     ],
     "answer": [
       "B"
     ],
-    "explanation": "AWS Snowball adalah perangkat fisik untuk mentransfer data besar secara offline ke AWS.",
+    "explanation": "AWS Storage Gateway menghubungkan lingkungan on-premises ke penyimpanan cloud AWS, misalnya akses file lokal dengan data tersimpan di Amazon S3.",
     "exam": 3
   },
   {
@@ -4114,7 +4114,7 @@
     "domain": 4,
     "objective": "4.3",
     "type": "single-choice",
-    "question": "Which AWS Support plan provides a Technical Account Manager (TAM) and concierge support?",
+    "question": "Which is the minimum AWS Support plan that provides a designated Technical Account Manager (TAM) and a billing concierge?",
     "options": [
       {
         "key": "A",
@@ -4122,21 +4122,21 @@
       },
       {
         "key": "B",
-        "text": "Developer"
+        "text": "AWS Business Support+"
       },
       {
         "key": "C",
-        "text": "Business"
+        "text": "Enterprise Support"
       },
       {
         "key": "D",
-        "text": "Enterprise"
+        "text": "AWS Unified Operations"
       }
     ],
     "answer": [
-      "D"
+      "C"
     ],
-    "explanation": "Enterprise Support menyertakan TAM, concierge, dan response time tercepat. Business punya 24/7 phone/chat tapi tanpa TAM dedicated.",
+    "explanation": "Enterprise adalah paket terendah dengan TAM khusus dan concierge penagihan; Business Support+ tidak memiliki TAM.",
     "exam": 5
   },
   {
@@ -4144,7 +4144,7 @@
     "domain": 4,
     "objective": "4.2",
     "type": "single-choice",
-    "question": "A company wants to set up billing alarms to monitor their AWS spending. Which service should they use?",
+    "question": "A company wants alerts when its actual or forecasted spending crosses thresholds it sets. Which service should it use?",
     "options": [
       {
         "key": "A",
@@ -4166,7 +4166,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "AWS Budgets memungkinkan kamu menetapkan batas pengeluaran kustom dan mengirim alarm ketika melebihi batas tersebut.",
+    "explanation": "AWS Budgets memungkinkan penetapan batas pengeluaran kustom dan peringatan ketika biaya aktual atau perkiraan melewati ambang tersebut.",
     "exam": 5
   },
   {
@@ -4242,15 +4242,15 @@
       },
       {
         "key": "B",
-        "text": "Developer"
+        "text": "AWS Business Support+"
       },
       {
         "key": "C",
-        "text": "Business"
+        "text": "Enterprise Support"
       },
       {
         "key": "D",
-        "text": "Enterprise"
+        "text": "AWS Unified Operations"
       }
     ],
     "answer": [
@@ -4264,7 +4264,7 @@
     "domain": 4,
     "objective": "4.2",
     "type": "single-choice",
-    "question": "Which AWS feature helps you manage costs by setting custom budgets and receiving alerts when thresholds are exceeded?",
+    "question": "A team must guarantee EC2 capacity in one Availability Zone for a critical launch next month, without a 1- or 3-year commitment. Which option reserves that capacity?",
     "options": [
       {
         "key": "A",
@@ -4272,7 +4272,7 @@
       },
       {
         "key": "B",
-        "text": "AWS Budgets"
+        "text": "On-Demand Capacity Reservations"
       },
       {
         "key": "C",
@@ -4286,7 +4286,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "AWS Budgets memungkinkan pengaturan anggaran kustom dan alarm untuk penggunaan atau cakupan.",
+    "explanation": "On-Demand Capacity Reservations memesan kapasitas EC2 di Availability Zone tertentu tanpa komitmen 1 atau 3 tahun.",
     "exam": 3
   },
   {
@@ -4294,7 +4294,7 @@
     "domain": 4,
     "objective": "4.1",
     "type": "single-choice",
-    "question": "Which pricing model offers the largest discount in exchange for a 1- or 3-year commitment?",
+    "question": "Which pricing model offers a large discount in exchange for a 1- or 3-year commitment to a specific instance configuration?",
     "options": [
       {
         "key": "A",
@@ -4316,7 +4316,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Reserved Instances (dan Savings Plans) memberikan diskon signifikan (hingga 72%) sebagai imbalan atas komitmen penggunaan 1 atau 3 tahun.",
+    "explanation": "Reserved Instances memberi diskon hingga sekitar 72% untuk komitmen 1 atau 3 tahun. Spot bisa lebih murah, tetapi dapat dihentikan oleh AWS.",
     "exam": 7
   },
   {
@@ -4384,7 +4384,7 @@
     "domain": 4,
     "objective": "4.1",
     "type": "single-choice",
-    "question": "What does the AWS Free Tier include?",
+    "question": "What does the AWS Free Tier offer a new customer who signs up today?",
     "options": [
       {
         "key": "A",
@@ -4392,7 +4392,7 @@
       },
       {
         "key": "B",
-        "text": "Free usage limits for specific services for the first 12 months and always-free offers"
+        "text": "$100 in credits at sign-up, up to $100 more for completing activities, a Free plan for up to 6 months, plus always-free allowances for some services"
       },
       {
         "key": "C",
@@ -4406,7 +4406,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "AWS Free Tier menawarkan batas penggunaan gratis untuk layanan tertentu (12 bulan pertama) dan penawaran selalu gratis untuk beberapa layanan.",
+    "explanation": "Free Tier baru berbasis kredit: $100 saat mendaftar, hingga $100 tambahan dari aktivitas, Free plan hingga 6 bulan, plus always-free untuk layanan tertentu. Akun sebelum 15 Juli 2025 tetap memakai Free Tier lama dengan uji coba 12 bulan.",
     "exam": 3
   },
   {
@@ -4466,7 +4466,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "AWS Trusted Advisor memeriksa lingkungan AWS dan memberikan rekomendasi untuk menghemat biaya, meningkatkan keamanan, dan meningkatkan kinerja.",
+    "explanation": "Trusted Advisor memberi rekomendasi biaya, performa, keamanan, ketahanan, batas layanan, dan keunggulan operasional; pemeriksaan lengkap memerlukan Business Support+ ke atas.",
     "exam": 1
   },
   {
@@ -4496,7 +4496,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Reserved Instances 3 tahun memberikan diskon terbesar untuk beban kerja dengan penggunaan yang dapat diprediksi dan berkelanjutan.",
+    "explanation": "Reserved Instances 3 tahun memberi diskon besar untuk beban kerja yang stabil dan terprediksi, tanpa risiko interupsi seperti Spot.",
     "exam": 3
   },
   {
@@ -4526,7 +4526,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "AWS Cost Explorer memungkinkan kamu melihat dan menganalisis pola pengeluaran AWS dari waktu ke waktu, serta mendapatkan rekomendasi.",
+    "explanation": "AWS Cost Explorer memungkinkan Anda melihat dan menganalisis pola pengeluaran AWS dari waktu ke waktu, serta mendapatkan rekomendasi.",
     "exam": 6
   },
   {
@@ -4542,21 +4542,21 @@
       },
       {
         "key": "B",
-        "text": "Developer"
+        "text": "AWS Business Support+"
       },
       {
         "key": "C",
-        "text": "Business"
+        "text": "Enterprise Support"
       },
       {
         "key": "D",
-        "text": "Enterprise"
+        "text": "AWS Unified Operations"
       }
     ],
     "answer": [
-      "C"
+      "B"
     ],
-    "explanation": "Business dan Enterprise Support mendapatkan akses ke full set Trusted Advisor checks. Basic dan Developer hanya mendapatkan 7 core checks.",
+    "explanation": "Business Support+ ke atas membuka semua pemeriksaan Trusted Advisor. Basic hanya mendapat pemeriksaan Service Limits dan sebagian pemeriksaan Security/Fault Tolerance terpilih.",
     "exam": 6
   },
   {
@@ -4616,7 +4616,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "AWS Health Dashboard memberikan tampilan kesehatan layanan AWS yang dipersonalisasi untuk akun kamu, termasuk event terjadwal.",
+    "explanation": "AWS Health Dashboard memberikan tampilan kesehatan layanan AWS yang dipersonalisasi untuk akun Anda, termasuk event terjadwal.",
     "exam": 6
   },
   {
@@ -4624,7 +4624,7 @@
     "domain": 4,
     "objective": "4.3",
     "type": "single-choice",
-    "question": "Which AWS resource provides official AWS documentation, whitepapers, and best practice guides?",
+    "question": "Which resource provides the official technical documentation and API references for AWS services?",
     "options": [
       {
         "key": "A",
@@ -4646,7 +4646,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "AWS Documentation (docs.aws.amazon.com) menyediakan dokumentasi teknis resmi, panduan, dan referensi API untuk semua layanan AWS.",
+    "explanation": "AWS Documentation menyediakan dokumentasi teknis dan referensi API resmi. Whitepaper dan panduan praktik terbaik tersedia di situs resmi AWS; Knowledge Center berisi artikel jawaban atas pertanyaan umum.",
     "exam": 4
   },
   {
@@ -4684,7 +4684,7 @@
     "domain": 4,
     "objective": "4.1",
     "type": "single-choice",
-    "question": "Which pricing model lets you pay for compute capacity by the hour/second with no long-term commitment?",
+    "question": "Which pricing model lets you pay the standard rate for compute capacity by the hour/second, with no long-term commitment and no risk of interruption by AWS?",
     "options": [
       {
         "key": "A",
@@ -4706,7 +4706,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "On-Demand: bayar per jam/detik tanpa komitmen jangka panjang, cocok untuk beban tidak menentu.",
+    "explanation": "On-Demand: bayar per jam/detik tanpa komitmen jangka panjang dan tanpa risiko interupsi seperti Spot.",
     "exam": 1
   },
   {
@@ -4714,7 +4714,7 @@
     "domain": 4,
     "objective": "4.1",
     "type": "single-choice",
-    "question": "Which option offers significant discounts for committing to use EC2 for 1 or 3 years?",
+    "question": "Which options give discounts for a 1- or 3-year commitment — either to a specific EC2 configuration or to a consistent hourly spend?",
     "options": [
       {
         "key": "A",
@@ -4736,7 +4736,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Savings Plans dan Reserved Instances memberi diskon besar untuk komitmen pemakaian 1 atau 3 tahun.",
+    "explanation": "Savings Plans adalah komitmen belanja per jam; Reserved Instances adalah komitmen konfigurasi instance tertentu. Keduanya memberi diskon untuk komitmen 1 atau 3 tahun.",
     "exam": 5
   },
   {
@@ -4766,7 +4766,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Spot Instances memakai kapasitas cadangan dengan diskon besar, tetapi dapat diinterupsi AWS.",
+    "explanation": "Spot Instances memakai kapasitas EC2 yang tidak terpakai dengan diskon besar, tetapi dapat dihentikan oleh AWS dengan peringatan sekitar dua menit AWS.",
     "exam": 7
   },
   {
@@ -4821,7 +4821,7 @@
       },
       {
         "key": "C",
-        "text": "Amazon CloudWatch only"
+        "text": "AWS Artifact"
       },
       {
         "key": "D",
@@ -4839,7 +4839,7 @@
     "domain": 4,
     "objective": "4.2",
     "type": "single-choice",
-    "question": "Which tool visualizes and analyzes historical AWS costs and usage?",
+    "question": "Which tool shows rightsizing and Savings Plans recommendations based on your past usage?",
     "options": [
       {
         "key": "A",
@@ -4861,7 +4861,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "AWS Cost Explorer memvisualisasi dan menganalisis riwayat biaya serta pemakaian.",
+    "explanation": "AWS Cost Explorer menganalisis riwayat pemakaian dan memberi rekomendasi rightsizing serta Savings Plans.",
     "exam": 3
   },
   {
@@ -4869,11 +4869,11 @@
     "domain": 4,
     "objective": "4.3",
     "type": "single-choice",
-    "question": "Which service provides recommendations to optimize cost, performance, security, and fault tolerance?",
+    "question": "Which API lets a company programmatically receive AWS Health events affecting its account?",
     "options": [
       {
         "key": "A",
-        "text": "AWS Trusted Advisor"
+        "text": "AWS Health API"
       },
       {
         "key": "B",
@@ -4891,7 +4891,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "AWS Trusted Advisor memberi rekomendasi optimasi biaya, performa, keamanan, fault tolerance, dan service limits.",
+    "explanation": "AWS Health API memungkinkan penerimaan kejadian AWS Health yang memengaruhi akun secara programatik.",
     "exam": 3
   },
   {
@@ -5166,7 +5166,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Memilih Region di negara tersebut membantu memenuhi kebutuhan lokasi data sekaligus mendekatkan workload ke pengguna. Cloud tidak menghapus kewajiban kepatuhan pelanggan.",
+    "explanation": "Memilih Region di negara tersebut membantu memenuhi kebutuhan lokasi data sekaligus mendekatkan workload ke pengguna. Cloud tidak menghapus kewajiban kepatuhan pelanggan. Pelanggan tetap bertanggung jawab mengonfigurasi replikasi dan backup agar data tidak keluar dari wilayah yang disyaratkan.",
     "exam": 5
   },
   {
@@ -5324,29 +5324,29 @@
     "domain": 1,
     "objective": "1.4",
     "type": "single-choice",
-    "question": "Developers run their environments only during working hours and shut them down at night and on weekends. Why does this save money in AWS?",
+    "question": "A team automates provisioning so identical environments are created from templates instead of manual setup. What is the main economic benefit of this automation?",
     "options": [
       {
         "key": "A",
-        "text": "AWS refunds all compute charges monthly"
+        "text": "It removes the need for any staff"
       },
       {
         "key": "B",
-        "text": "Idle resources are always free in every service"
+        "text": "It reduces manual effort and costly configuration errors while speeding up delivery"
       },
       {
         "key": "C",
-        "text": "Development workloads are exempt from billing"
+        "text": "It converts all costs to fixed costs"
       },
       {
         "key": "D",
-        "text": "With pay-as-you-go, they pay only while resources are used"
+        "text": "It guarantees zero cloud spend"
       }
     ],
     "answer": [
-      "D"
+      "B"
     ],
-    "explanation": "Model pay-as-you-go membuat biaya mengikuti pemakaian, jadi mematikan lingkungan di luar jam kerja mengurangi tagihan. Tidak ada pembebasan biaya khusus untuk workload pengembangan.",
+    "explanation": "Otomasi mengurangi usaha manual dan kesalahan konfigurasi yang mahal serta mempercepat pengiriman. Otomasi tidak menghilangkan kebutuhan staf sepenuhnya.",
     "exam": 7
   },
   {
@@ -6464,29 +6464,29 @@
     "domain": 1,
     "objective": "1.3",
     "type": "single-choice",
-    "question": "A research lab must move several petabytes of data to AWS, but its network connection would take months. Which approach is most suitable?",
+    "question": "Which benefit of adopting the AWS Cloud Adoption Framework (CAF) relates to improved environmental, social, and governance (ESG) performance and reduced business risk?",
     "options": [
       {
         "key": "A",
-        "text": "Use an AWS Snowball Edge device for offline transfer"
+        "text": "It guarantees zero downtime for all workloads"
       },
       {
         "key": "B",
-        "text": "Email the data in batches"
+        "text": "It helps the organization plan adoption in a structured way that can reduce business risk and improve ESG performance"
       },
       {
         "key": "C",
-        "text": "Use Amazon CloudFront to upload the data"
+        "text": "It eliminates the need for security controls"
       },
       {
         "key": "D",
-        "text": "Wait for a larger instance type"
+        "text": "It removes all migration costs"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
-    "explanation": "AWS Snowball Edge memindahkan data dalam jumlah sangat besar secara offline ketika jaringan terlalu lambat. CloudFront adalah jaringan pengiriman konten, bukan alat transfer massal.",
+    "explanation": "AWS CAF membantu organisasi merencanakan adopsi cloud secara terstruktur, termasuk mengurangi risiko bisnis dan meningkatkan kinerja ESG. CAF tidak menjamin nol downtime, menghapus kontrol keamanan, atau menghilangkan biaya migrasi.",
     "exam": 4
   },
   {
@@ -6494,29 +6494,29 @@
     "domain": 1,
     "objective": "1.3",
     "type": "single-choice",
-    "question": "A company wants to automate and accelerate online data transfer between its on-premises storage and AWS storage services. Which service fits best?",
+    "question": "A company is migrating an Oracle database to Amazon Aurora. Before moving the data, it must convert the database schema and stored procedures to the target engine. Which tool performs this conversion?",
     "options": [
       {
         "key": "A",
-        "text": "AWS Snowcone"
+        "text": "AWS Application Discovery Service"
       },
       {
         "key": "B",
-        "text": "Amazon Route 53"
+        "text": "AWS Schema Conversion Tool (AWS SCT)"
       },
       {
         "key": "C",
-        "text": "AWS DataSync"
+        "text": "AWS Migration Hub"
       },
       {
         "key": "D",
-        "text": "AWS Migration Hub"
+        "text": "Amazon CloudFront"
       }
     ],
     "answer": [
-      "C"
+      "B"
     ],
-    "explanation": "AWS DataSync mengotomatiskan dan mempercepat transfer data online antara penyimpanan on-premises dan AWS. Snowcone adalah perangkat transfer offline yang kecil.",
+    "explanation": "AWS SCT mengonversi skema dan kode database dari mesin sumber ke mesin target untuk migrasi heterogen; data dan replikasi berkelanjutan kemudian ditangani AWS DMS.",
     "exam": 3
   },
   {
@@ -6532,7 +6532,7 @@
       },
       {
         "key": "B",
-        "text": "AWS Snowball Edge"
+        "text": "AWS Migration Hub"
       },
       {
         "key": "C",
@@ -6554,29 +6554,29 @@
     "domain": 1,
     "objective": "1.3",
     "type": "single-choice",
-    "question": "A field team in a remote location with limited space and power needs a small, rugged device to collect and transfer data to AWS. Which device fits best?",
+    "question": "After adopting AWS CAF, a company standardizes how teams build and operate cloud workloads, reducing manual effort and speeding up delivery. Which CAF benefit is this?",
     "options": [
       {
         "key": "A",
-        "text": "AWS Snowball Edge"
+        "text": "Increased operational efficiency"
       },
       {
         "key": "B",
-        "text": "AWS Snowcone"
+        "text": "Elimination of all compliance duties"
       },
       {
         "key": "C",
-        "text": "AWS Outposts rack"
+        "text": "Guaranteed revenue growth"
       },
       {
         "key": "D",
-        "text": "Amazon CloudFront"
+        "text": "Removal of the need for staff training"
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
-    "explanation": "AWS Snowcone adalah perangkat kecil dan tangguh untuk pengumpulan serta transfer data di lokasi terpencil atau ruang terbatas. Snowball Edge adalah perangkat yang jauh lebih besar untuk transfer data massal.",
+    "explanation": "Salah satu manfaat AWS CAF adalah peningkatan efisiensi operasional melalui cara kerja yang terstandar. CAF tidak menghapus kewajiban kepatuhan, menjamin pendapatan, atau menghilangkan kebutuhan pelatihan staf.",
     "exam": 4
   },
   {
@@ -6683,7 +6683,7 @@
     "options": [
       {
         "key": "A",
-        "text": "AWS Snowball Edge"
+        "text": "Amazon S3"
       },
       {
         "key": "B",
@@ -6691,7 +6691,7 @@
       },
       {
         "key": "C",
-        "text": "AWS DataSync"
+        "text": "AWS Application Migration Service"
       },
       {
         "key": "D",
@@ -6739,7 +6739,7 @@
     "domain": 1,
     "objective": "1.4",
     "type": "single-choice",
-    "question": "Monitoring shows a fleet of instances averaging 5% CPU utilization, far above the capacity the workload needs. Which action best reduces cost without harming performance?",
+    "question": "Monitoring shows a fleet of instances averaging 5% CPU utilization, meaning the provisioned capacity far exceeds what the workload needs. Which action best reduces cost without harming performance?",
     "options": [
       {
         "key": "A",
@@ -6924,29 +6924,29 @@
     "domain": 1,
     "objective": "1.4",
     "type": "single-choice",
-    "question": "A steady workload will run for the next three years. The company can commit to a usage level for a lower rate or stay fully flexible at a higher rate. Which trade-off is this?",
+    "question": "Which statement correctly compares fixed and variable costs in the cloud?",
     "options": [
       {
         "key": "A",
-        "text": "Durability versus availability"
+        "text": "Cloud costs are mostly fixed, like buying servers"
       },
       {
         "key": "B",
-        "text": "Latency versus throughput"
+        "text": "Cloud shifts spending from fixed upfront costs to variable costs that follow usage"
       },
       {
         "key": "C",
-        "text": "Security versus compliance"
+        "text": "Variable costs must be prepaid for three years"
       },
       {
         "key": "D",
-        "text": "Commitment discount versus flexibility"
+        "text": "Fixed costs disappear entirely in every cloud bill"
       }
     ],
     "answer": [
-      "D"
+      "B"
     ],
-    "explanation": "Komitmen pemakaian, misalnya melalui Savings Plans, memberi tarif lebih rendah tetapi mengurangi fleksibilitas dibanding On-Demand. Ini adalah trade-off harga yang umum dalam ekonomi cloud.",
+    "explanation": "Cloud mengubah biaya tetap di muka menjadi biaya variabel yang mengikuti pemakaian. Bukan berarti tidak ada komponen biaya tetap sama sekali.",
     "exam": 3
   },
   {
@@ -7014,7 +7014,7 @@
     "domain": 1,
     "objective": "1.4",
     "type": "single-choice",
-    "question": "A function runs only a few times per day, and the company pays only for the compute time consumed during each run. Which economic advantage does this serverless model provide?",
+    "question": "A function runs only a few times per day, and the company pays based on the number of requests and the compute time consumed during each run during each run. Which economic advantage does this serverless model provide?",
     "options": [
       {
         "key": "A",
@@ -7104,29 +7104,29 @@
     "domain": 1,
     "objective": "1.4",
     "type": "single-choice",
-    "question": "A team sets an alert to notify it when actual or forecasted spend exceeds 80% of its monthly budget. Which AWS service provides this?",
+    "question": "A company automates starting and stopping non-production environments on a schedule. What is the main economic benefit?",
     "options": [
       {
         "key": "A",
-        "text": "AWS Budgets"
+        "text": "It converts variable costs into capital expense"
       },
       {
         "key": "B",
-        "text": "Amazon CloudFront"
+        "text": "It reduces wasted spend and manual effort by ensuring resources run only when needed"
       },
       {
         "key": "C",
-        "text": "AWS Migration Hub"
+        "text": "It guarantees the lowest possible instance price"
       },
       {
         "key": "D",
-        "text": "Amazon Route 53"
+        "text": "It eliminates the need to monitor costs"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
-    "explanation": "AWS Budgets dapat memberi peringatan saat biaya aktual atau perkiraan melewati ambang yang ditetapkan. Layanan lain tidak berfungsi untuk pengelolaan anggaran.",
+    "explanation": "Otomasi mengurangi pemborosan dan usaha manual dengan memastikan sumber daya hanya berjalan saat dibutuhkan. Otomasi tidak mengubah biaya menjadi CapEx.",
     "exam": 1
   },
   {
@@ -7199,29 +7199,29 @@
     "domain": 1,
     "objective": "1.4",
     "type": "single-choice",
-    "question": "A batch job can be interrupted and restarted without harm, so the company runs it on spare capacity at a steep discount. Which pricing option fits best?",
+    "question": "Which on-premises cost is largely removed when a company moves to AWS and stops running its own data center?",
     "options": [
       {
         "key": "A",
-        "text": "On-Demand Instances"
+        "text": "Application development salaries"
       },
       {
         "key": "B",
-        "text": "Dedicated Hosts"
+        "text": "Purchasing and refreshing physical servers, power, and cooling"
       },
       {
         "key": "C",
-        "text": "Spot Instances"
+        "text": "Software licensing in all cases"
       },
       {
         "key": "D",
-        "text": "License-included pricing"
+        "text": "Internet connectivity for users"
       }
     ],
     "answer": [
-      "C"
+      "B"
     ],
-    "explanation": "Spot Instances memakai kapasitas cadangan AWS dengan diskon besar, tetapi dapat diinterupsi, sehingga cocok untuk pekerjaan batch yang toleran terhadap gangguan. On-Demand lebih fleksibel tetapi lebih mahal.",
+    "explanation": "Berpindah ke AWS menghilangkan sebagian besar biaya membeli dan mengganti server fisik serta daya dan pendinginan data center. Lisensi perangkat lunak bisa tetap diperlukan, misalnya pada model BYOL.",
     "exam": 4
   },
   {
@@ -7259,7 +7259,7 @@
     "domain": 1,
     "objective": "1.4",
     "type": "single-choice",
-    "question": "Which Cost Optimization design principle means paying only for what you use and measuring the business output of that spend?",
+    "question": "Which cloud economics practice means paying only for what you use and measuring the business output of that spend?",
     "options": [
       {
         "key": "A",
@@ -7349,29 +7349,29 @@
     "domain": 2,
     "objective": "2.1",
     "type": "single-choice",
-    "question": "A company runs a web server on Amazon EC2 and discovers that the Linux kernel on the instance is missing a critical security patch. Under the shared responsibility model, who must apply this patch?",
+    "question": "A company stores data in Amazon S3. Which task remains the customer's responsibility?",
     "options": [
       {
         "key": "A",
-        "text": "The customer, because the guest operating system on EC2 is the customer's responsibility"
+        "text": "Replacing failed storage hardware"
       },
       {
         "key": "B",
-        "text": "AWS, because AWS patches everything running in its data centers"
+        "text": "Classifying the data and configuring bucket access policies"
       },
       {
         "key": "C",
-        "text": "AWS Support, after the customer opens a support case"
+        "text": "Securing the data center perimeter"
       },
       {
         "key": "D",
-        "text": "No one, because EC2 instances are patched automatically by the hypervisor"
+        "text": "Patching the S3 service hypervisors"
       }
     ],
     "answer": [
-      "A"
+      "B"
     ],
-    "explanation": "Pada EC2, pelanggan bertanggung jawab atas guest OS termasuk patching-nya, sedangkan AWS mengelola hypervisor dan infrastruktur fisik. Hypervisor tidak menambal kernel di dalam instance.",
+    "explanation": "Klasifikasi data dan kebijakan akses bucket adalah keamanan di dalam cloud milik pelanggan; perangkat keras, perimeter, dan hypervisor adalah tanggung jawab AWS.",
     "exam": 6
   },
   {
@@ -7401,7 +7401,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "RDS adalah layanan terkelola: AWS menambal OS host dan mesin database, pelanggan tidak punya akses SSH ke host. Pelanggan tetap mengelola data, akun database, dan konfigurasi akses.",
+    "explanation": "RDS adalah layanan terkelola: AWS menambal OS host dan pelanggan tidak punya akses SSH ke host. Pelanggan tetap mengelola data, akun database, konfigurasi akses, dan penjadwalan upgrade versi mesin database.",
     "exam": 1
   },
   {
@@ -7796,7 +7796,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Pada Fargate AWS mengelola host, tetapi isi image kontainer (kode dan library) tetap tanggung jawab pelanggan. Serverless tidak berarti bebas dari kerentanan aplikasi.",
+    "explanation": "Pada Fargate AWS mengelola host, tetapi isi image container (kode dan library) tetap tanggung jawab pelanggan. Serverless tidak berarti bebas dari kerentanan aplikasi.",
     "exam": 4
   },
   {
@@ -7959,29 +7959,29 @@
     "domain": 2,
     "objective": "2.1",
     "type": "single-choice",
-    "question": "AWS provides multiple Availability Zones with independent power and networking. A company runs its application in only one AZ and suffers downtime during an AZ impairment. Which statement is correct?",
+    "question": "A company enables encryption on an Amazon EBS volume using AWS KMS. Under the shared responsibility model, who decides to enable encryption and controls access to the key?",
     "options": [
       {
         "key": "A",
-        "text": "AWS failed its responsibility to make every workload highly available"
+        "text": "AWS, automatically for all customers"
       },
       {
         "key": "B",
-        "text": "Availability Zones are not part of AWS infrastructure"
+        "text": "The customer"
       },
       {
         "key": "C",
-        "text": "The customer was responsible for architecting across multiple AZs for high availability"
+        "text": "The AWS Support team"
       },
       {
         "key": "D",
-        "text": "The company should have used the root user to prevent the impairment"
+        "text": "The volume manufacturer"
       }
     ],
     "answer": [
-      "C"
+      "B"
     ],
-    "explanation": "AWS menyediakan AZ yang independen, tetapi merancang aplikasi lintas AZ adalah tanggung jawab pelanggan. AWS tidak otomatis membuat workload pelanggan highly available.",
+    "explanation": "AWS menyediakan enkripsi EBS berbasis KMS, tetapi pelanggan yang memutuskan mengaktifkannya dan mengendalikan akses ke kuncinya.",
     "exam": 4
   },
   {
@@ -8019,23 +8019,23 @@
     "domain": 2,
     "objective": "2.2",
     "type": "single-choice",
-    "question": "A security team enables automatic rotation for a customer managed KMS key. What happens as a result?",
+    "question": "What is a benefit of enabling automatic rotation for a customer managed KMS key?",
     "options": [
       {
         "key": "A",
-        "text": "AWS generates new cryptographic key material for the key on a recurring schedule while keeping the same key ID"
+        "text": "Key material is refreshed periodically without changing the key ID or re-encrypting all data"
       },
       {
         "key": "B",
-        "text": "All data encrypted with the key is immediately re-encrypted and the old key is deleted"
+        "text": "All data is immediately re-encrypted and the old key deleted"
       },
       {
         "key": "C",
-        "text": "The key is moved into a dedicated CloudHSM cluster"
+        "text": "The key moves to a CloudHSM cluster"
       },
       {
         "key": "D",
-        "text": "IAM users receive new access keys automatically"
+        "text": "IAM users receive new access keys"
       }
     ],
     "answer": [
@@ -8049,7 +8049,7 @@
     "domain": 2,
     "objective": "2.2",
     "type": "single-choice",
-    "question": "A bank requires single-tenant hardware security modules that it controls exclusively, validated to FIPS 140-2 Level 3, for its cryptographic operations. Which service fits this requirement?",
+    "question": "A bank requires dedicated, single-tenant hardware security modules under its exclusive control for cryptographic operations. Which service fits?",
     "options": [
       {
         "key": "A",
@@ -8071,7 +8071,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "CloudHSM menyediakan HSM single-tenant yang dikendalikan penuh pelanggan dan tervalidasi FIPS 140-2 Level 3. KMS bersifat multi-tenant dan dikelola AWS.",
+    "explanation": "KMS bersifat multi-tenant dan dikelola AWS.",
     "exam": 5
   },
   {
@@ -8109,11 +8109,11 @@
     "domain": 2,
     "objective": "2.2",
     "type": "single-choice",
-    "question": "An application needs its Amazon RDS master password rotated automatically every 30 days without downtime or code changes to fetch the new password. Which service should the team use?",
+    "question": "An application retrieves its Amazon RDS master password from AWS Secrets Manager. The team wants that password rotated automatically every 30 days. Which feature should they enable?",
     "options": [
       {
         "key": "A",
-        "text": "AWS IAM Identity Center"
+        "text": "IAM Identity Center"
       },
       {
         "key": "B",
@@ -8125,7 +8125,7 @@
       },
       {
         "key": "D",
-        "text": "AWS Secrets Manager with automatic rotation"
+        "text": "Secrets Manager automatic rotation"
       }
     ],
     "answer": [
@@ -8292,31 +8292,31 @@
   {
     "id": "D2-N32",
     "domain": 2,
-    "objective": "2.2",
+    "objective": "2.3",
     "type": "single-choice",
-    "question": "A small company runs a website on AWS and has never enabled any DDoS protection service. What protection does it already have at no extra cost?",
+    "question": "Which AWS service lets a company add user sign-up, sign-in, and access control to its web and mobile applications?",
     "options": [
       {
         "key": "A",
-        "text": "AWS Shield Standard, automatically included, protecting against common layer 3 and 4 attacks"
+        "text": "Amazon Cognito"
       },
       {
         "key": "B",
-        "text": "AWS Shield Advanced with 24x7 DDoS response team access"
+        "text": "AWS Shield"
       },
       {
         "key": "C",
-        "text": "No protection of any kind until a paid plan is purchased"
+        "text": "Amazon Inspector"
       },
       {
         "key": "D",
-        "text": "AWS WAF with managed rule groups enabled by default"
+        "text": "AWS Artifact"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "Shield Standard otomatis aktif gratis untuk semua pelanggan AWS dan melindungi dari serangan DDoS layer 3/4 yang umum. Shield Advanced dan WAF adalah layanan berbayar yang harus diaktifkan.",
+    "explanation": "Amazon Cognito menyediakan sign-up, sign-in, dan kontrol akses untuk pengguna aplikasi web/mobile. Shield untuk DDoS, Inspector untuk kerentanan, Artifact untuk laporan kepatuhan.",
     "exam": 2
   },
   {
@@ -8351,13 +8351,13 @@
       "B",
       "E"
     ],
-    "explanation": "Shield Advanced memberi akses ke Shield Response Team dan perlindungan biaya akibat scaling saat serangan DDoS, selain deteksi yang lebih canggih. Patching OS, sertifikat, dan PII bukan fiturnya.",
+    "explanation": "Shield Advanced memberi akses ke Shield Response Team dan perlindungan biaya akibat scaling saat serangan DDoS, di luar perlindungan dasar Shield Standard.",
     "exam": 1
   },
   {
     "id": "D2-N34",
     "domain": 2,
-    "objective": "2.2",
+    "objective": "2.4",
     "type": "single-choice",
     "question": "A login page is being flooded with requests from a small set of IP addresses attempting credential stuffing. Which AWS WAF feature can automatically block IPs exceeding a request threshold?",
     "options": [
@@ -8387,7 +8387,7 @@
   {
     "id": "D2-N35",
     "domain": 2,
-    "objective": "2.2",
+    "objective": "2.4",
     "type": "single-choice",
     "question": "A company with 40 AWS accounts in an organization wants every new Application Load Balancer to automatically receive the same WAF web ACL. Which service enforces this centrally?",
     "options": [
@@ -8479,7 +8479,7 @@
     "domain": 2,
     "objective": "2.2",
     "type": "single-choice",
-    "question": "A compliance team wants to continuously collect evidence from AWS Config, CloudTrail, and Security Hub and map it to a PCI DSS assessment framework. Which service automates this evidence collection?",
+    "question": "A compliance team needs to download AWS compliance reports, such as SOC and PCI DSS reports, for its auditors. Which service provides access to these reports?",
     "options": [
       {
         "key": "A",
@@ -8487,7 +8487,7 @@
       },
       {
         "key": "B",
-        "text": "AWS Audit Manager"
+        "text": "AWS Artifact"
       },
       {
         "key": "C",
@@ -8501,7 +8501,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "AWS Audit Manager mengumpulkan bukti secara otomatis dari layanan AWS dan memetakannya ke framework seperti PCI DSS untuk persiapan audit. Detective untuk investigasi insiden, bukan bukti audit.",
+    "explanation": "AWS Artifact menyediakan akses ke laporan kepatuhan AWS seperti SOC dan PCI DSS untuk auditor. Detective untuk investigasi, bukan laporan kepatuhan.",
     "exam": 4
   },
   {
@@ -8569,7 +8569,7 @@
     "domain": 2,
     "objective": "2.2",
     "type": "multi-select",
-    "question": "A payment company runs its application on AWS, which is PCI DSS certified. Which TWO statements are correct? (Choose two.)",
+    "question": "A payment company runs its application using AWS services that are PCI DSS certified. Which TWO statements are correct? (Choose two.)",
     "options": [
       {
         "key": "A",
@@ -8604,29 +8604,29 @@
     "domain": 2,
     "objective": "2.2",
     "type": "single-choice",
-    "question": "When an EBS volume is encrypted with AWS KMS, how is the data actually encrypted?",
+    "question": "What is a benefit of using AWS KMS to encrypt data at rest?",
     "options": [
       {
         "key": "A",
-        "text": "A data key encrypts the volume, and that data key is encrypted by the KMS key (envelope encryption)"
+        "text": "It centrally manages encryption keys and integrates with many AWS services"
       },
       {
         "key": "B",
-        "text": "The KMS key itself encrypts every block of the volume directly"
+        "text": "It removes the need for IAM policies"
       },
       {
         "key": "C",
-        "text": "The IAM user's password encrypts the volume"
+        "text": "It encrypts data only while in transit"
       },
       {
         "key": "D",
-        "text": "Data is compressed, which counts as encryption"
+        "text": "It makes backups unnecessary"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "KMS memakai envelope encryption: data key mengenkripsi data, lalu KMS key mengenkripsi data key tersebut. KMS key tidak mengenkripsi setiap blok data secara langsung.",
+    "explanation": "AWS KMS mengelola kunci enkripsi secara terpusat dan terintegrasi dengan banyak layanan AWS untuk enkripsi data at rest.",
     "exam": 6
   },
   {
@@ -8819,7 +8819,7 @@
     "domain": 2,
     "objective": "2.3",
     "type": "single-choice",
-    "question": "A team needs the same custom policy attached to many roles and wants to update it in one place with version history. Which policy type should they use?",
+    "question": "A team needs the same permissions for many IAM roles and wants to manage them in one place. What should they use?",
     "options": [
       {
         "key": "A",
@@ -8841,7 +8841,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Customer managed policy dapat dipakai ulang di banyak identitas, diubah di satu tempat, dan memiliki versioning. Inline policy melekat pada satu identitas sehingga sulit dikelola massal.",
+    "explanation": "Customer managed policy dapat dipakai ulang di banyak identitas dan diubah di satu tempat. Inline policy melekat pada satu identitas.",
     "exam": 6
   },
   {
@@ -8849,29 +8849,29 @@
     "domain": 2,
     "objective": "2.3",
     "type": "single-choice",
-    "question": "A contractor's IAM role has a policy allowing s3:* but a permissions boundary that allows only s3:GetObject. What can the contractor actually do?",
+    "question": "A contractor needs read-only access to one S3 bucket for one week. What is the best approach?",
     "options": [
       {
         "key": "A",
-        "text": "All S3 actions, because the identity policy wins"
+        "text": "Share the root user credentials"
       },
       {
         "key": "B",
-        "text": "Nothing at all in any service"
+        "text": "Grant a role with least-privilege, time-limited access"
       },
       {
         "key": "C",
-        "text": "All actions in every AWS service"
+        "text": "Give AdministratorAccess permanently"
       },
       {
         "key": "D",
-        "text": "Only s3:GetObject, because the boundary caps the maximum permissions"
+        "text": "Make the bucket public"
       }
     ],
     "answer": [
-      "D"
+      "B"
     ],
-    "explanation": "Permissions boundary membatasi izin maksimum; izin efektif adalah irisan policy identitas dan boundary, jadi hanya s3:GetObject. Boundary sendiri tidak memberi izin.",
+    "explanation": "Berikan akses sementara dengan izin seminimal yang dibutuhkan; jangan berbagi root, memberi AdministratorAccess, atau membuat bucket publik.",
     "exam": 7
   },
   {
@@ -8895,7 +8895,7 @@
       },
       {
         "key": "D",
-        "text": "SCPs apply to the management account in the same way as member accounts"
+        "text": "SCPs encrypt data at rest in member accounts"
       },
       {
         "key": "E",
@@ -8906,7 +8906,7 @@
       "B",
       "C"
     ],
-    "explanation": "SCP adalah guardrail yang membatasi izin maksimum akun anggota, misalnya melarang mematikan CloudTrail, tetapi tidak memberi izin dan tidak berlaku untuk management account. IAM policy tetap diperlukan.",
+    "explanation": "SCP adalah guardrail yang membatasi izin maksimum akun anggota, misalnya melarang mematikan CloudTrail, tetapi tidak memberi izin. IAM policy tetap diperlukan.",
     "exam": 7
   },
   {
@@ -8914,29 +8914,29 @@
     "domain": 2,
     "objective": "2.3",
     "type": "single-choice",
-    "question": "A bucket owner wants to allow a specific IAM role in another account to read objects, controlled from the bucket itself. Which mechanism is this?",
+    "question": "Which policy type is attached directly to an S3 bucket to control who can access it?",
     "options": [
       {
         "key": "A",
-        "text": "A resource-based policy (S3 bucket policy) naming that role as principal"
+        "text": "Resource-based policy (S3 bucket policy)"
       },
       {
         "key": "B",
-        "text": "An IAM group in the bucket owner's account"
+        "text": "IAM group"
       },
       {
         "key": "C",
-        "text": "A security group attached to the bucket"
+        "text": "Security group"
       },
       {
         "key": "D",
-        "text": "An SCP attached to the bucket"
+        "text": "SCP attached to the bucket"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "Bucket policy adalah resource-based policy yang menyebut principal dari akun lain secara langsung. Security group tidak melekat pada bucket S3, dan grup IAM tidak bisa menjadi principal lintas akun seperti ini.",
+    "explanation": "Bucket policy adalah resource-based policy yang melekat pada bucket dan menentukan principal yang boleh mengaksesnya.",
     "exam": 1
   },
   {
@@ -8944,7 +8944,7 @@
     "domain": 2,
     "objective": "2.3",
     "type": "single-choice",
-    "question": "Despite training, teams keep accidentally making buckets public. Which account-level safeguard overrides bucket policies and ACLs that would grant public access?",
+    "question": "Despite training, teams keep accidentally making buckets public. Which account-level safeguard, with all its settings enabled, overrides bucket policies and ACLs that would grant public access?",
     "options": [
       {
         "key": "A",
@@ -8972,9 +8972,9 @@
   {
     "id": "D2-N54",
     "domain": 2,
-    "objective": "2.3",
+    "objective": "2.4",
     "type": "single-choice",
-    "question": "An EC2 instance's security group allows inbound HTTPS but has no outbound rules defined by the administrator beyond the default. A response to an inbound HTTPS request still leaves the instance. Why?",
+    "question": "An EC2 instance's security group allows inbound HTTPS, and the administrator has deleted all outbound rules. A response to an inbound HTTPS request still leaves the instance. Why?",
     "options": [
       {
         "key": "A",
@@ -9002,7 +9002,7 @@
   {
     "id": "D2-N55",
     "domain": 2,
-    "objective": "2.3",
+    "objective": "2.4",
     "type": "single-choice",
     "question": "A subnet must explicitly block traffic from one malicious IP address while allowing everything else, using numbered rules evaluated in order. Which control supports explicit deny rules at the subnet level?",
     "options": [
@@ -9064,29 +9064,29 @@
     "domain": 2,
     "objective": "2.3",
     "type": "single-choice",
-    "question": "A company wants a sensitive IAM action to succeed only when the user has authenticated with MFA. How can this be enforced in a policy?",
+    "question": "Which practice adds a second factor beyond a password when signing in to the AWS Management Console?",
     "options": [
       {
         "key": "A",
-        "text": "Rename the IAM user to include 'mfa'"
+        "text": "Multi-factor authentication (MFA)"
       },
       {
         "key": "B",
-        "text": "Add a condition using aws:MultiFactorAuthPresent"
+        "text": "Access key rotation"
       },
       {
         "key": "C",
-        "text": "Attach a security group to the IAM user"
+        "text": "S3 versioning"
       },
       {
         "key": "D",
-        "text": "Enable S3 Block Public Access"
+        "text": "A network ACL"
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
-    "explanation": "Condition key aws:MultiFactorAuthPresent dalam policy dapat mensyaratkan autentikasi MFA untuk aksi sensitif. Security group tidak melekat pada pengguna IAM.",
+    "explanation": "MFA mensyaratkan faktor kedua selain kata sandi saat masuk ke konsol AWS.",
     "exam": 1
   },
   {
@@ -9094,29 +9094,29 @@
     "domain": 2,
     "objective": "2.3",
     "type": "single-choice",
-    "question": "A security team wants to find S3 buckets and IAM roles that are accessible from outside the organization, plus unused permissions. Which service provides these findings?",
+    "question": "Which report helps an administrator review IAM users, their credentials, and when they were last used?",
     "options": [
       {
         "key": "A",
-        "text": "Amazon Inspector"
+        "text": "IAM credential report"
       },
       {
         "key": "B",
-        "text": "AWS Firewall Manager"
+        "text": "AWS Artifact report"
       },
       {
         "key": "C",
-        "text": "IAM Access Analyzer"
+        "text": "Trusted Advisor cost report"
       },
       {
         "key": "D",
-        "text": "AWS Artifact"
+        "text": "VPC Flow Logs"
       }
     ],
     "answer": [
-      "C"
+      "A"
     ],
-    "explanation": "IAM Access Analyzer menemukan resource yang dapat diakses dari luar zona kepercayaan dan izin yang tidak terpakai. Inspector memindai kerentanan perangkat lunak.",
+    "explanation": "IAM credential report menampilkan pengguna IAM, status kredensialnya, dan kapan terakhir digunakan, untuk audit akses.",
     "exam": 4
   },
   {
@@ -9154,34 +9154,34 @@
     "domain": 2,
     "objective": "2.3",
     "type": "multi-select",
-    "question": "Which TWO elements are required for cross-account access using an IAM role? (Choose two.)",
+    "question": "Which TWO statements about cross-account IAM roles are correct? (Choose two.)",
     "options": [
       {
         "key": "A",
-        "text": "The root password of both accounts"
+        "text": "Both accounts must share root passwords"
       },
       {
         "key": "B",
-        "text": "A public S3 bucket"
+        "text": "A public S3 bucket is required"
       },
       {
         "key": "C",
-        "text": "A trust policy on the role naming who may assume it"
+        "text": "The role defines who may assume it"
       },
       {
         "key": "D",
-        "text": "A permissions policy defining what the role can do"
+        "text": "The role defines what the assumed session may do"
       },
       {
         "key": "E",
-        "text": "An EC2 key pair shared between accounts"
+        "text": "An EC2 key pair must be shared"
       }
     ],
     "answer": [
       "C",
       "D"
     ],
-    "explanation": "Role lintas akun butuh trust policy (siapa boleh assume) dan permissions policy (apa yang boleh dilakukan). Password root dan key pair tidak boleh dibagikan untuk ini.",
+    "explanation": "Role lintas akun menentukan siapa yang boleh mengasumsikannya dan izin apa yang diberikan, tanpa berbagi kredensial jangka panjang.",
     "exam": 2
   },
   {
@@ -9189,29 +9189,29 @@
     "domain": 2,
     "objective": "2.3",
     "type": "single-choice",
-    "question": "When a managed AWS service needs permission to act on resources in a customer's account, such as creating network interfaces, which IAM construct is typically used?",
+    "question": "Why are IAM roles preferred over long-term access keys for applications running on AWS?",
     "options": [
       {
         "key": "A",
-        "text": "A service-linked role predefined by the AWS service"
+        "text": "Roles provide temporary credentials that rotate automatically"
       },
       {
         "key": "B",
-        "text": "The customer's root user"
+        "text": "Roles never expire"
       },
       {
         "key": "C",
-        "text": "A shared IAM user named after the service"
+        "text": "Roles bypass IAM policies"
       },
       {
         "key": "D",
-        "text": "A network ACL"
+        "text": "Roles work without any permissions"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "Service-linked role adalah role IAM yang didefinisikan layanan AWS untuk bertindak atas nama pelanggan dengan izin yang dibutuhkan layanan itu. Root user tidak dipakai untuk ini.",
+    "explanation": "IAM role memberikan kredensial sementara yang berganti otomatis, mengurangi risiko kebocoran kredensial jangka panjang.",
     "exam": 5
   },
   {
@@ -9227,7 +9227,7 @@
       },
       {
         "key": "B",
-        "text": "Groups are collections of IAM users used to manage permissions; they cannot be principals in resource-based policies"
+        "text": "Groups are collections of IAM users used to manage permissions together"
       },
       {
         "key": "C",
@@ -9241,13 +9241,13 @@
     "answer": [
       "B"
     ],
-    "explanation": "Grup IAM hanya wadah pengguna untuk pengelolaan izin: tidak bisa login, tidak bisa menjadi principal, tidak bisa bersarang, dan pengguna boleh masuk banyak grup.",
+    "explanation": "Grup IAM adalah wadah pengguna untuk pengelolaan izin: tidak bisa login sendiri, tidak bisa bersarang, dan pengguna boleh masuk banyak grup.",
     "exam": 6
   },
   {
     "id": "D2-N63",
     "domain": 2,
-    "objective": "2.3",
+    "objective": "2.4",
     "type": "single-choice",
     "question": "Database instances sit in a private subnet with no route to an internet gateway. What security benefit does this provide?",
     "options": [
@@ -9336,7 +9336,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Set pemeriksaan Trusted Advisor yang lengkap tersedia pada paket Business dan Enterprise Support; Basic/Developer hanya mendapat pemeriksaan inti terbatas. Macie tidak membuka pemeriksaan Trusted Advisor.",
+    "explanation": "Set pemeriksaan Trusted Advisor yang lengkap tersedia pada paket Business Support+, Enterprise Support, dan Unified Operations; Basic hanya mendapat pemeriksaan inti terbatas.",
     "exam": 1
   },
   {
@@ -9344,35 +9344,35 @@
     "domain": 2,
     "objective": "2.4",
     "type": "single-choice",
-    "question": "During a suspected security incident, a company with Business Support wants guidance from AWS. Which statement is correct?",
+    "question": "Which AWS service helps identify security issues such as unrestricted security group ports and public S3 buckets through best-practice checks?",
     "options": [
       {
         "key": "A",
-        "text": "AWS Support can provide guidance, but the customer remains responsible for securing its own resources and data"
+        "text": "AWS Trusted Advisor"
       },
       {
         "key": "B",
-        "text": "AWS Support will take over the account and fix all configurations automatically"
+        "text": "Amazon Macie"
       },
       {
         "key": "C",
-        "text": "Support is unavailable for security topics"
+        "text": "AWS KMS"
       },
       {
         "key": "D",
-        "text": "The company must wait until the next business day in all cases"
+        "text": "Amazon Cognito"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "AWS Support dapat memberi panduan 24x7 pada paket Business ke atas, tetapi tanggung jawab mengamankan resource dan data pelanggan tetap pada pelanggan. Support tidak mengambil alih akun.",
+    "explanation": "Trusted Advisor memeriksa praktik terbaik keamanan, termasuk port security group yang terbuka dan bucket S3 publik. Pemeriksaan lengkap memerlukan Business Support+ ke atas.",
     "exam": 5
   },
   {
     "id": "D2-N67",
     "domain": 2,
-    "objective": "2.4",
+    "objective": "2.1",
     "type": "single-choice",
     "question": "Which division of incident response duties matches the shared responsibility model?",
     "options": [
@@ -9402,61 +9402,61 @@
   {
     "id": "D2-N68",
     "domain": 2,
-    "objective": "2.4",
+    "objective": "2.2",
     "type": "single-choice",
-    "question": "An administrator wants to see who deleted an IAM user last week, using the CloudTrail console's Event history. What limitation applies?",
+    "question": "An administrator wants to see who deleted an IAM user last week. Which service records this API activity?",
     "options": [
       {
         "key": "A",
-        "text": "Event history requires a paid Enterprise plan"
+        "text": "AWS Artifact"
       },
       {
         "key": "B",
-        "text": "IAM events are never recorded by CloudTrail"
+        "text": "IAM groups"
       },
       {
         "key": "C",
-        "text": "Event history shows only the last 90 days of management events by default"
+        "text": "AWS CloudTrail"
       },
       {
         "key": "D",
-        "text": "Event history only shows billing events"
+        "text": "Amazon Macie"
       }
     ],
     "answer": [
       "C"
     ],
-    "explanation": "Event history CloudTrail menampilkan management event 90 hari terakhir; untuk retensi lebih lama perlu trail ke S3 atau CloudTrail Lake. Event IAM termasuk yang dicatat.",
+    "explanation": "CloudTrail mencatat panggilan API, termasuk siapa menghapus pengguna IAM dan kapan.",
     "exam": 7
   },
   {
     "id": "D2-N69",
     "domain": 2,
-    "objective": "2.4",
+    "objective": "2.2",
     "type": "single-choice",
-    "question": "A company wants an alert and automatic remediation whenever an EBS volume is created without encryption. Which combination achieves this?",
+    "question": "Which AWS service can check whether EBS volumes are encrypted and flag those that are not as noncompliant?",
     "options": [
       {
         "key": "A",
-        "text": "Amazon Macie with an S3 bucket policy"
+        "text": "AWS Config"
       },
       {
         "key": "B",
-        "text": "AWS Shield Advanced with WAF"
+        "text": "Amazon Macie"
       },
       {
         "key": "C",
-        "text": "A Trusted Advisor check that encrypts volumes itself"
+        "text": "AWS Shield"
       },
       {
         "key": "D",
-        "text": "An AWS Config rule checking volume encryption, with remediation via Systems Manager automation"
+        "text": "Amazon Polly"
       }
     ],
     "answer": [
-      "D"
+      "A"
     ],
-    "explanation": "AWS Config rule dapat menandai volume tidak terenkripsi sebagai noncompliant dan memicu remediasi otomatis lewat Systems Manager. Trusted Advisor hanya memberi rekomendasi, tidak memperbaiki.",
+    "explanation": "AWS Config mengevaluasi konfigurasi resource terhadap aturan, misalnya volume EBS harus terenkripsi, dan menandai yang tidak patuh.",
     "exam": 2
   },
   {
@@ -9464,29 +9464,29 @@
     "domain": 2,
     "objective": "2.4",
     "type": "single-choice",
-    "question": "A company wants to penetration-test its own EC2 instances and RDS databases. What does the AWS penetration testing policy say?",
+    "question": "Which option lets a customer add a third-party security product, such as a firewall appliance, to its AWS environment?",
     "options": [
       {
         "key": "A",
-        "text": "Testing of listed services such as EC2 and RDS is permitted without prior approval, within policy limits"
+        "text": "AWS Marketplace"
       },
       {
         "key": "B",
-        "text": "Penetration testing is prohibited on all AWS services"
+        "text": "AWS Artifact"
       },
       {
         "key": "C",
-        "text": "The company must first obtain approval from every other AWS customer"
+        "text": "Amazon Macie"
       },
       {
         "key": "D",
-        "text": "Only AWS employees may test customer workloads"
+        "text": "AWS KMS"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "Kebijakan AWS mengizinkan penetration testing pada layanan tertentu seperti EC2 dan RDS tanpa persetujuan awal, selama mengikuti batasan kebijakan. Serangan seperti DoS flooding tetap dilarang.",
+    "explanation": "AWS Marketplace menyediakan produk keamanan pihak ketiga yang dapat dijalankan di AWS. Artifact untuk laporan kepatuhan, Macie untuk data sensitif, KMS untuk kunci enkripsi.",
     "exam": 6
   },
   {
@@ -9494,35 +9494,35 @@
     "domain": 2,
     "objective": "2.4",
     "type": "single-choice",
-    "question": "Which activities remain prohibited even when a customer penetration-tests its own AWS resources?",
+    "question": "Which AWS resource provides answers and guidance for common security questions about AWS services?",
     "options": [
       {
         "key": "A",
-        "text": "Scanning its own EC2 instance ports"
+        "text": "AWS Knowledge Center"
       },
       {
         "key": "B",
-        "text": "Denial-of-service flooding and attacks against AWS infrastructure itself"
+        "text": "Amazon Polly"
       },
       {
         "key": "C",
-        "text": "Testing its own web application for SQL injection"
+        "text": "Amazon Route 53"
       },
       {
         "key": "D",
-        "text": "Reviewing its own IAM policies"
+        "text": "Amazon S3 Glacier"
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
-    "explanation": "DoS flooding dan serangan terhadap infrastruktur AWS dilarang dalam kebijakan penetration testing. Menguji aplikasi dan resource milik sendiri dalam batas kebijakan diizinkan.",
+    "explanation": "AWS Knowledge Center berisi artikel jawaban dan panduan untuk pertanyaan umum, termasuk keamanan layanan AWS.",
     "exam": 4
   },
   {
     "id": "D2-N72",
     "domain": 2,
-    "objective": "2.4",
+    "objective": "2.2",
     "type": "single-choice",
     "question": "A startup needs to explain to investors how AWS data centers meet compliance standards, without signing an NDA. Which resource is appropriate?",
     "options": [
@@ -9552,7 +9552,7 @@
   {
     "id": "D2-N73",
     "domain": 2,
-    "objective": "2.4",
+    "objective": "2.2",
     "type": "single-choice",
     "question": "An investigator asks three questions: who made an API call, how a resource's configuration changed over time, and what network traffic flowed through a VPC. Which service answers each question, in order?",
     "options": [
@@ -9614,7 +9614,7 @@
     "domain": 2,
     "objective": "2.4",
     "type": "single-choice",
-    "question": "A team wants to review its workload against AWS security best practices, covering identity, detection, infrastructure protection, and data protection. Which framework structure should it use?",
+    "question": "Which AWS framework pillar covers identity, detection, infrastructure protection, and data protection best practices?",
     "options": [
       {
         "key": "A",
@@ -9644,7 +9644,7 @@
     "domain": 2,
     "objective": "2.4",
     "type": "single-choice",
-    "question": "Where can a customer find AWS-published guidance such as the 'AWS Security Best Practices' whitepaper and service-specific security documentation?",
+    "question": "Where can a customer find AWS-published security guidance and best-practice documentation?",
     "options": [
       {
         "key": "A",
@@ -9656,7 +9656,7 @@
       },
       {
         "key": "C",
-        "text": "AWS Documentation and the AWS Architecture Center / whitepapers library"
+        "text": "AWS Documentation, the AWS Security Center, and the AWS Security Blog"
       },
       {
         "key": "D",
@@ -9666,7 +9666,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "AWS menerbitkan dokumentasi keamanan dan whitepaper secara publik untuk pelanggan. Panduan ini tidak harus lewat support case berbayar.",
+    "explanation": "Panduan keamanan AWS diterbitkan di AWS Documentation, AWS Security Center, dan AWS Security Blog.",
     "exam": 3
   },
   {
@@ -9709,119 +9709,119 @@
     "domain": 2,
     "objective": "2.4",
     "type": "single-choice",
-    "question": "A company receives a notice that one of its EC2 instances appears to be sending spam. What is the appropriate response?",
+    "question": "What does Amazon GuardDuty primarily provide?",
     "options": [
       {
         "key": "A",
-        "text": "Ignore it because AWS operates the network"
+        "text": "Threat detection findings"
       },
       {
         "key": "B",
-        "text": "Delete the entire AWS account immediately without investigation"
+        "text": "DDoS mitigation"
       },
       {
         "key": "C",
-        "text": "Increase the instance size so spam sends faster"
+        "text": "Encryption keys"
       },
       {
         "key": "D",
-        "text": "Investigate the instance for compromise, stop the abusive activity, and respond to AWS Trust & Safety if contacted"
-      }
-    ],
-    "answer": [
-      "D"
-    ],
-    "explanation": "Aktivitas abusif dari resource pelanggan adalah tanggung jawab pelanggan untuk menyelidiki dan menghentikannya, termasuk merespons pemberitahuan AWS. Mengabaikannya dapat berujung pembatasan akun.",
-    "exam": 4
-  },
-  {
-    "id": "D2-N79",
-    "domain": 2,
-    "objective": "2.4",
-    "type": "single-choice",
-    "question": "Before any incident occurs, a security team writes runbooks and runs simulated incident exercises (game days) in AWS. Which incident response phase does this represent?",
-    "options": [
-      {
-        "key": "A",
-        "text": "Preparation"
-      },
-      {
-        "key": "B",
-        "text": "Eradication only"
-      },
-      {
-        "key": "C",
-        "text": "Post-incident billing review"
-      },
-      {
-        "key": "D",
-        "text": "Decommissioning"
+        "text": "Compliance reports"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "Menyiapkan runbook dan latihan simulasi adalah fase persiapan (preparation) dalam respons insiden, dilakukan sebelum insiden terjadi. Eradikasi terjadi saat menangani insiden nyata.",
+    "explanation": "GuardDuty menghasilkan temuan deteksi ancaman dari analisis log dan aktivitas akun.",
+    "exam": 4
+  },
+  {
+    "id": "D2-N79",
+    "domain": 2,
+    "objective": "2.2",
+    "type": "single-choice",
+    "question": "Which practice helps protect data in transit between a client and an AWS application?",
+    "options": [
+      {
+        "key": "A",
+        "text": "TLS encryption"
+      },
+      {
+        "key": "B",
+        "text": "S3 versioning"
+      },
+      {
+        "key": "C",
+        "text": "IAM groups"
+      },
+      {
+        "key": "D",
+        "text": "Security group descriptions"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "TLS mengenkripsi data saat berpindah melalui jaringan; versioning, grup IAM, dan deskripsi security group tidak mengenkripsi lalu lintas.",
     "exam": 7
   },
   {
     "id": "D2-N80",
     "domain": 2,
-    "objective": "2.4",
+    "objective": "2.2",
     "type": "single-choice",
-    "question": "A central security team needs a single view of AWS Config rule compliance across all accounts and Regions in the organization. Which feature provides this?",
+    "question": "A central team wants to view resource configuration compliance across many AWS accounts. Which service records and evaluates resource configurations?",
     "options": [
       {
         "key": "A",
-        "text": "A single S3 bucket policy"
+        "text": "AWS Config"
       },
       {
         "key": "B",
-        "text": "An AWS Config aggregator"
+        "text": "Amazon Detective"
       },
       {
         "key": "C",
-        "text": "Amazon Detective behavior graphs"
+        "text": "EC2 instance metadata"
       },
       {
         "key": "D",
-        "text": "EC2 instance metadata"
+        "text": "S3 bucket policy"
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
-    "explanation": "Config aggregator mengumpulkan data kepatuhan Config dari banyak akun dan Region ke satu tampilan terpusat. Detective untuk investigasi, bukan agregasi kepatuhan.",
+    "explanation": "AWS Config merekam konfigurasi resource dan mengevaluasinya terhadap aturan kepatuhan di banyak akun.",
     "exam": 6
   },
   {
     "id": "D2-N81",
     "domain": 2,
-    "objective": "2.4",
+    "objective": "2.2",
     "type": "single-choice",
-    "question": "An organization wants tamper-resistant audit logs from every member account delivered to a central log archive account that member accounts cannot modify. What should it create?",
+    "question": "Which AWS service records API activity across accounts so it can be audited centrally?",
     "options": [
       {
         "key": "A",
-        "text": "A shared IAM user in each account"
+        "text": "AWS CloudTrail"
       },
       {
         "key": "B",
-        "text": "Public S3 buckets in each account"
+        "text": "Shared IAM users"
       },
       {
         "key": "C",
-        "text": "An organization trail in CloudTrail delivering logs to the central account's S3 bucket"
+        "text": "Public S3 buckets"
       },
       {
         "key": "D",
-        "text": "VPC Flow Logs in the management account only"
+        "text": "VPC Flow Logs only"
       }
     ],
     "answer": [
-      "C"
+      "A"
     ],
-    "explanation": "Organization trail CloudTrail mengirim log semua akun anggota ke bucket terpusat yang tidak dapat diubah akun anggota, menjaga integritas audit. Bucket publik justru membahayakan log.",
+    "explanation": "AWS CloudTrail mencatat aktivitas API di seluruh akun untuk audit terpusat.",
     "exam": 3
   },
   {
@@ -9859,29 +9859,29 @@
     "domain": 2,
     "objective": "2.4",
     "type": "single-choice",
-    "question": "An Enterprise Support customer wants proactive guidance on security posture and help planning for major events. Which AWS resource is assigned to them?",
+    "question": "Where can a customer find AWS security announcements, best-practice articles, and security documentation?",
     "options": [
       {
         "key": "A",
-        "text": "A Technical Account Manager (TAM)"
+        "text": "AWS Security Center and AWS Security Blog"
       },
       {
         "key": "B",
-        "text": "A dedicated EC2 host"
+        "text": "The EC2 instance metadata service"
       },
       {
         "key": "C",
-        "text": "An IAM group"
+        "text": "An S3 bucket policy"
       },
       {
         "key": "D",
-        "text": "A CloudHSM cluster"
+        "text": "A network ACL"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "Pelanggan Enterprise Support mendapat Technical Account Manager yang memberi panduan proaktif termasuk postur keamanan dan perencanaan acara besar. Pilihan lain adalah resource teknis, bukan pendamping akun.",
+    "explanation": "AWS Security Center dan AWS Security Blog menerbitkan pengumuman dan panduan praktik keamanan AWS untuk pelanggan.",
     "exam": 3
   },
   {
@@ -9889,29 +9889,29 @@
     "domain": 2,
     "objective": "2.4",
     "type": "single-choice",
-    "question": "A customer wants to security-test an AWS service that is NOT on the list of services permitted for penetration testing. What should the customer do?",
+    "question": "Which service filters HTTP requests to a web application based on rules for IP addresses, headers, and request patterns?",
     "options": [
       {
         "key": "A",
-        "text": "Proceed anyway without telling AWS"
+        "text": "AWS WAF"
       },
       {
         "key": "B",
-        "text": "Contact AWS Support / follow the policy process to request guidance before testing"
+        "text": "AWS KMS"
       },
       {
         "key": "C",
-        "text": "Test another customer's resources instead"
+        "text": "Amazon Macie"
       },
       {
         "key": "D",
-        "text": "Use the root user to bypass the policy"
+        "text": "AWS Artifact"
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
-    "explanation": "Untuk layanan di luar daftar yang diizinkan, pelanggan harus mengikuti proses kebijakan dan menghubungi AWS sebelum pengujian. Menguji tanpa izin atau menguji resource pelanggan lain melanggar kebijakan.",
+    "explanation": "AWS WAF menyaring request HTTP berdasarkan aturan seperti alamat IP, header, dan pola request.",
     "exam": 5
   },
   {
@@ -9970,7 +9970,7 @@
         "text": "A fixed desired capacity with no scaling policy"
       }
     ],
-    "question": "An Amazon EC2 Auto Scaling group should add or remove instances automatically to keep average CPU utilization near 50%. Which scaling policy should the team configure?",
+    "question": "Which capability automatically adds or removes EC2 instances so capacity matches changing demand?",
     "type": "single-choice",
     "exam": 7
   },
@@ -9989,7 +9989,7 @@
       },
       {
         "key": "B",
-        "text": "Gateway Load Balancer"
+        "text": "Amazon Route 53"
       },
       {
         "key": "C",
@@ -9997,7 +9997,7 @@
       },
       {
         "key": "D",
-        "text": "Classic Load Balancer with TCP listeners only"
+        "text": "Gateway Load Balancer"
       }
     ],
     "question": "A web application must route HTTP requests to different target groups based on the URL path, such as /api and /images. Which load balancer should be used?",
@@ -10039,7 +10039,7 @@
       "B"
     ],
     "domain": 3,
-    "explanation": "Fungsi Lambda dibatasi maksimal 15 menit per eksekusi, sehingga pekerjaan kontainer berdurasi 2 jam lebih cocok dijalankan dengan AWS Batch atau ECS di Fargate.",
+    "explanation": "Fungsi Lambda dibatasi maksimal 15 menit per eksekusi, sehingga pekerjaan container berdurasi 2 jam lebih cocok dijalankan dengan AWS Batch atau ECS di Fargate.",
     "id": "D3-N05",
     "objective": "3.3",
     "options": [
@@ -10070,7 +10070,7 @@
       "E"
     ],
     "domain": 3,
-    "explanation": "Fargate menjalankan kontainer ECS dan EKS tanpa pengelolaan instance EC2, sedangkan EKS menyediakan control plane Kubernetes yang terkelola oleh AWS.",
+    "explanation": "Fargate menjalankan container ECS dan EKS tanpa pengelolaan instance EC2, sedangkan EKS menyediakan control plane Kubernetes yang terkelola oleh AWS.",
     "id": "D3-N06",
     "objective": "3.3",
     "options": [
@@ -10196,11 +10196,11 @@
     "domain": 3,
     "explanation": "AWS Outposts menghadirkan infrastruktur AWS yang terkelola di fasilitas pelanggan untuk latensi lokal yang sangat rendah dan kebutuhan residensi data.",
     "id": "D3-N10",
-    "objective": "3.2",
+    "objective": "3.1",
     "options": [
       {
         "key": "A",
-        "text": "AWS Local Zones"
+        "text": "Amazon EC2 Auto Scaling in a public AWS Region"
       },
       {
         "key": "B",
@@ -10226,7 +10226,7 @@
     "domain": 3,
     "explanation": "AMI bersifat spesifik per Region, jadi AMI harus disalin terlebih dahulu ke Region tujuan sebelum instance dapat diluncurkan di sana.",
     "id": "D3-N11",
-    "objective": "3.2",
+    "objective": "3.3",
     "options": [
       {
         "key": "A",
@@ -10254,28 +10254,28 @@
       "A"
     ],
     "domain": 3,
-    "explanation": "Cluster placement group menempatkan instance berdekatan dalam satu Availability Zone untuk latensi jaringan rendah dan throughput tinggi, cocok untuk HPC.",
+    "explanation": "Auto Scaling menambah atau mengurangi instance secara otomatis mengikuti permintaan, sehingga aplikasi elastis.",
     "id": "D3-N12",
     "objective": "3.3",
     "options": [
       {
         "key": "A",
-        "text": "Cluster placement group"
+        "text": "Amazon EC2 Auto Scaling"
       },
       {
         "key": "B",
-        "text": "Spread placement group"
+        "text": "Amazon EBS snapshots"
       },
       {
         "key": "C",
-        "text": "Partition placement group across Regions"
+        "text": "Amazon Route 53"
       },
       {
         "key": "D",
-        "text": "No placement group; placement never affects network latency"
+        "text": "AWS CloudTrail"
       }
     ],
-    "question": "A high-performance computing cluster needs EC2 instances placed close together within a single Availability Zone for low-latency, high-throughput network communication. Which placement group strategy fits?",
+    "question": "A web application experiences predictable traffic peaks every morning and low traffic at night. Which capability automatically adds or removes EC2 instances to match demand?",
     "type": "single-choice",
     "exam": 5
   },
@@ -10363,14 +10363,14 @@
       },
       {
         "key": "C",
-        "text": "S3 Glacier Instant Retrieval"
+        "text": "S3 Glacier Flexible Retrieval"
       },
       {
         "key": "D",
         "text": "S3 One Zone-Infrequent Access"
       }
     ],
-    "question": "A media company keeps infrequently accessed image thumbnails in Amazon S3. The thumbnails can be recreated easily if lost, so the company wants the lowest-cost infrequent-access option. Which storage class fits?",
+    "question": "A media company keeps infrequently accessed image thumbnails in Amazon S3. The thumbnails can be recreated easily if lost, must be available immediately when requested, and the company wants the lowest-cost infrequent-access option. Which storage class fits?",
     "type": "single-choice",
     "exam": 7
   },
@@ -10594,17 +10594,17 @@
       "C"
     ],
     "domain": 3,
-    "explanation": "File Gateway dari AWS Storage Gateway menyajikan akses file NFS atau SMB di lokasi on-premises sementara data disimpan sebagai objek di Amazon S3.",
+    "explanation": "File Gateway dari AWS Storage Gateway menyajikan akses file NFS atau SMB di lingkungan on-premises sementara data disimpan sebagai objek di Amazon S3.",
     "id": "D3-N23",
     "objective": "3.6",
     "options": [
       {
         "key": "A",
-        "text": "AWS DataSync"
+        "text": "Amazon EFS"
       },
       {
         "key": "B",
-        "text": "AWS Snowball Edge"
+        "text": "Amazon S3"
       },
       {
         "key": "C",
@@ -10681,37 +10681,32 @@
   },
   {
     "answer": [
-      "A",
-      "B"
+      "A"
     ],
     "domain": 3,
-    "explanation": "Replikasi lintas Region mensyaratkan versioning aktif di bucket sumber dan tujuan, dan objek baru direplikasi secara asinkron ke Region lain untuk kepatuhan dan latensi yang lebih rendah.",
+    "explanation": "Banyak Region membantu pemulihan bencana, latensi rendah bagi pengguna jauh, dan kebutuhan kedaulatan data.",
     "id": "D3-N26",
     "objective": "3.2",
     "options": [
       {
         "key": "A",
-        "text": "Versioning must be enabled on both the source and destination buckets"
+        "text": "For disaster recovery, lower latency for distant users, or data-sovereignty requirements"
       },
       {
         "key": "B",
-        "text": "New objects are replicated asynchronously to a bucket in another AWS Region, which can help with compliance and lower-latency access"
+        "text": "To make every Availability Zone share one power source"
       },
       {
         "key": "C",
-        "text": "Replication automatically copies all objects that already existed before the rule was created, with no extra steps"
+        "text": "To avoid using Availability Zones"
       },
       {
         "key": "D",
-        "text": "The destination bucket must be in the same AWS account as the source bucket"
-      },
-      {
-        "key": "E",
-        "text": "Enabling replication makes the destination bucket publicly readable"
+        "text": "To store all data only at edge locations"
       }
     ],
-    "question": "Which TWO statements about Amazon S3 Cross-Region Replication are correct? (Choose two.)",
-    "type": "multi-select",
+    "question": "Why would a company use more than one AWS Region?",
+    "type": "single-choice",
     "exam": 3
   },
   {
@@ -10776,31 +10771,31 @@
   },
   {
     "answer": [
-      "D"
+      "A"
     ],
     "domain": 3,
-    "explanation": "Amazon Aurora menyimpan enam salinan data di tiga Availability Zone dan kapasitas penyimpanannya bertambah otomatis, serta kompatibel dengan MySQL dan PostgreSQL.",
+    "explanation": "Amazon Aurora adalah database relasional terkelola yang kompatibel dengan MySQL dan PostgreSQL, dengan penyimpanan yang tumbuh otomatis sesuai kebutuhan.",
     "id": "D3-N29",
     "objective": "3.4",
     "options": [
       {
         "key": "A",
-        "text": "Storage is fixed at the size chosen at creation and must be resized manually"
+        "text": "It is a managed relational database compatible with MySQL and PostgreSQL, with storage that grows automatically as needed"
       },
       {
         "key": "B",
-        "text": "Data is stored on a single EBS volume in one Availability Zone"
+        "text": "It is a NoSQL key-value database"
       },
       {
         "key": "C",
-        "text": "Aurora is only compatible with Microsoft SQL Server"
+        "text": "It is a data warehouse for petabyte analytics"
       },
       {
         "key": "D",
-        "text": "Data is replicated as six copies across three Availability Zones, and storage grows automatically as needed"
+        "text": "It is an in-memory cache only"
       }
     ],
-    "question": "Which statement correctly describes Amazon Aurora storage?",
+    "question": "Which statement correctly describes Amazon Aurora?",
     "type": "single-choice",
     "exam": 7
   },
@@ -10827,7 +10822,7 @@
       },
       {
         "key": "D",
-        "text": "Amazon DynamoDB Accelerator (DAX)"
+        "text": "Amazon ElastiCache"
       }
     ],
     "question": "A development database is used heavily for a few hours, then sits idle for days, with unpredictable demand. Which option automatically scales database capacity up and down with the workload?",
@@ -10887,7 +10882,7 @@
       },
       {
         "key": "D",
-        "text": "DynamoDB Accelerator (DAX)"
+        "text": "Amazon ElastiCache"
       }
     ],
     "question": "Users on three continents must read and write the same DynamoDB data with low latency in their own Region, with changes replicated between Regions. Which feature provides this?",
@@ -11019,17 +11014,17 @@
       "D"
     ],
     "domain": 3,
-    "explanation": "AWS DMS memigrasikan database dengan downtime minimal melalui replikasi berkelanjutan, termasuk migrasi heterogen seperti Oracle ke Aurora PostgreSQL dengan bantuan konversi skema.",
+    "explanation": "AWS DMS memindahkan dan mereplikasi data dengan downtime minimal hingga cutover. Untuk migrasi heterogen seperti Oracle ke Aurora PostgreSQL, AWS Schema Conversion Tool (SCT) membantu mengonversi skema.",
     "id": "D3-N37",
     "objective": "3.4",
     "options": [
       {
         "key": "A",
-        "text": "AWS DataSync"
+        "text": "Amazon S3"
       },
       {
         "key": "B",
-        "text": "AWS Snowball Edge"
+        "text": "Amazon Route 53"
       },
       {
         "key": "C",
@@ -11244,7 +11239,7 @@
       },
       {
         "key": "B",
-        "text": "CloudFront origin access control (OAC) with a bucket policy that allows only the CloudFront distribution"
+        "text": "Restrict the S3 bucket so only the CloudFront distribution can read it"
       },
       {
         "key": "C",
@@ -11326,7 +11321,7 @@
     "domain": 3,
     "explanation": "AWS Global Accelerator menyediakan alamat IP anycast statis dan mengarahkan lalu lintas melalui jaringan backbone AWS ke endpoint sehat terdekat.",
     "id": "D3-N47",
-    "objective": "3.2",
+    "objective": "3.5",
     "options": [
       {
         "key": "A",
@@ -11471,7 +11466,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "CloudFormation memprovisioning resource dari template yang dapat dipakai ulang di Region lain, dan fitur drift detection mendeteksi perubahan manual di luar template.",
+    "explanation": "CloudFormation menyediakan (provisioning) resource dari template yang dapat dipakai ulang di Region lain, dan fitur drift detection mendeteksi perubahan manual di luar template.",
     "exam": 7
   },
   {
@@ -11479,29 +11474,29 @@
     "domain": 3,
     "objective": "3.1",
     "type": "single-choice",
-    "question": "Developers who prefer TypeScript want to define AWS infrastructure using familiar programming-language constructs, loops, and conditionals instead of writing raw templates. Which tool fits BEST?",
+    "question": "A team must repeatedly create identical development, test, and production environments and review infrastructure changes before deployment. Which approach fits BEST?",
     "options": [
       {
         "key": "A",
-        "text": "AWS CLI"
+        "text": "Manual AWS Management Console steps each time"
       },
       {
         "key": "B",
-        "text": "AWS Management Console"
+        "text": "Infrastructure as code templates under version control"
       },
       {
         "key": "C",
-        "text": "AWS Cloud Development Kit (AWS CDK)"
+        "text": "One-time AWS CLI commands with no records"
       },
       {
         "key": "D",
-        "text": "AWS Systems Manager"
+        "text": "Copying screenshots of console settings"
       }
     ],
     "answer": [
-      "C"
+      "B"
     ],
-    "explanation": "AWS CDK memungkinkan infrastruktur didefinisikan dengan bahasa pemrograman umum seperti TypeScript, lalu disintesis menjadi template CloudFormation.",
+    "explanation": "Infrastructure as code membuat lingkungan dapat direproduksi secara konsisten, dan perubahannya dapat disimpan di version control serta ditinjau sebelum diterapkan.",
     "exam": 3
   },
   {
@@ -11547,7 +11542,7 @@
       },
       {
         "key": "B",
-        "text": "AWS CodePipeline"
+        "text": "AWS CodeCommit"
       },
       {
         "key": "C",
@@ -11629,29 +11624,29 @@
     "domain": 3,
     "objective": "3.1",
     "type": "single-choice",
-    "question": "An operations team manages hundreds of EC2 instances and wants to automate OS patching, run commands across the fleet, and view compliance from one place. Which service should they use?",
+    "question": "An administrator performs a one-time visual check of a single resource, while another team must recreate the same environment repeatedly in several accounts. Which pairing is BEST?",
     "options": [
       {
         "key": "A",
-        "text": "AWS Systems Manager"
+        "text": "AWS Management Console for the one-time check; infrastructure as code for the repeatable environments"
       },
       {
         "key": "B",
-        "text": "Amazon WorkSpaces"
+        "text": "AWS Management Console for both"
       },
       {
         "key": "C",
-        "text": "AWS CodePipeline"
+        "text": "Manual console steps for both"
       },
       {
         "key": "D",
-        "text": "Amazon Lightsail"
+        "text": "A spreadsheet for both"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "AWS Systems Manager menyediakan operasi terpusat untuk armada instance, termasuk patching terjadwal, menjalankan perintah, dan pelaporan kepatuhan.",
+    "explanation": "Konsol cocok untuk tugas satu kali, sedangkan infrastructure as code membuat proses berulang konsisten dan dapat direproduksi.",
     "exam": 5
   },
   {
@@ -11663,7 +11658,7 @@
     "options": [
       {
         "key": "A",
-        "text": "AWS Snowball device"
+        "text": "Amazon Route 53"
       },
       {
         "key": "B",
@@ -11686,7 +11681,7 @@
       "B",
       "D"
     ],
-    "explanation": "AWS CLI dan SDK adalah cara programatik mengakses API AWS, selain konsol web; Snowball, CloudFront, dan Direct Connect bukan antarmuka pemrograman.",
+    "explanation": "AWS CLI dan SDK adalah cara programatik mengakses API AWS, selain konsol web; Route 53, CloudFront, dan Direct Connect bukan antarmuka pemrograman.",
     "exam": 2
   },
   {
@@ -11729,29 +11724,29 @@
     "domain": 3,
     "objective": "3.1",
     "type": "single-choice",
-    "question": "An administrator wants to be notified and trigger an Auto Scaling action when average EC2 CPU utilization stays above 80% for 10 minutes. Which CloudWatch feature should be configured?",
+    "question": "A developer wants to run AWS commands from a terminal to list and manage resources. Which tool should they use?",
     "options": [
       {
         "key": "A",
-        "text": "A CloudWatch dashboard widget"
+        "text": "AWS Management Console only"
       },
       {
         "key": "B",
-        "text": "A CloudWatch Logs metric filter"
+        "text": "AWS Command Line Interface (AWS CLI)"
       },
       {
         "key": "C",
-        "text": "A CloudWatch alarm"
+        "text": "Amazon CloudFront"
       },
       {
         "key": "D",
-        "text": "A CloudWatch event archive"
+        "text": "AWS Artifact"
       }
     ],
     "answer": [
-      "C"
+      "B"
     ],
-    "explanation": "CloudWatch alarm memantau metrik terhadap ambang batas dan dapat mengirim notifikasi SNS atau memicu tindakan Auto Scaling.",
+    "explanation": "AWS CLI memungkinkan pengelolaan resource AWS dari terminal secara programatik.",
     "exam": 3
   },
   {
@@ -11759,29 +11754,29 @@
     "domain": 3,
     "objective": "3.1",
     "type": "single-choice",
-    "question": "Application logs from many EC2 instances and Lambda functions must be centralized, retained for 90 days, and searched for error patterns. Which service should the team use?",
+    "question": "An application written in Python needs to call AWS services from code. What should the developer use?",
     "options": [
       {
         "key": "A",
-        "text": "AWS CloudTrail"
+        "text": "AWS SDK for Python"
       },
       {
         "key": "B",
-        "text": "Amazon CloudWatch Logs"
+        "text": "AWS Artifact"
       },
       {
         "key": "C",
-        "text": "AWS Config"
+        "text": "Amazon Route 53"
       },
       {
         "key": "D",
-        "text": "Amazon S3 Glacier"
+        "text": "AWS Shield"
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
-    "explanation": "CloudWatch Logs mengumpulkan, menyimpan dengan retensi yang dapat diatur, dan memungkinkan pencarian log aplikasi secara terpusat.",
+    "explanation": "AWS SDK menyediakan pustaka bahasa pemrograman untuk memanggil API AWS dari aplikasi.",
     "exam": 4
   },
   {
@@ -11789,29 +11784,29 @@
     "domain": 3,
     "objective": "3.1",
     "type": "single-choice",
-    "question": "After an S3 bucket was unexpectedly deleted, a security team must identify which IAM user made the API call, from which IP address, and at what time. Which service provides this audit trail?",
+    "question": "Which statement about the AWS Management Console is correct?",
     "options": [
       {
         "key": "A",
-        "text": "AWS CloudTrail"
+        "text": "It is a web-based interface for accessing and managing AWS services"
       },
       {
         "key": "B",
-        "text": "Amazon CloudWatch"
+        "text": "It replaces all APIs permanently"
       },
       {
         "key": "C",
-        "text": "AWS Trusted Advisor"
+        "text": "It only works for billing"
       },
       {
         "key": "D",
-        "text": "Amazon GuardDuty"
+        "text": "It runs inside each EC2 instance"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "CloudTrail mencatat panggilan API AWS termasuk siapa yang melakukannya, kapan, dan dari alamat IP mana, sehingga cocok untuk audit.",
+    "explanation": "AWS Management Console adalah antarmuka web untuk mengakses dan mengelola layanan AWS.",
     "exam": 6
   },
   {
@@ -11819,29 +11814,29 @@
     "domain": 3,
     "objective": "3.1",
     "type": "single-choice",
-    "question": "A compliance team wants to continuously check whether EBS volumes are encrypted and view a history of how resource configurations changed over time. Which service should they use?",
+    "question": "A team wants infrastructure changes reviewed in version control before they are applied. Which practice fits BEST?",
     "options": [
       {
         "key": "A",
-        "text": "AWS CloudTrail"
+        "text": "Infrastructure as code templates in version control"
       },
       {
         "key": "B",
-        "text": "Amazon Inspector"
+        "text": "Manual changes with no records"
       },
       {
         "key": "C",
-        "text": "AWS Health Dashboard"
+        "text": "Sharing root credentials"
       },
       {
         "key": "D",
-        "text": "AWS Config"
+        "text": "Editing production by trial and error"
       }
     ],
     "answer": [
-      "D"
+      "A"
     ],
-    "explanation": "AWS Config merekam konfigurasi resource dan mengevaluasinya terhadap aturan kepatuhan, misalnya enkripsi volume EBS, beserta riwayat perubahannya.",
+    "explanation": "Template infrastructure as code di version control dapat ditinjau sebelum diterapkan, sehingga perubahan terkendali.",
     "exam": 4
   },
   {
@@ -11876,7 +11871,7 @@
       "B",
       "D"
     ],
-    "explanation": "Trusted Advisor memeriksa lima kategori: optimasi biaya, performa, keamanan, toleransi kesalahan, dan batas layanan.",
+    "explanation": "Trusted Advisor memeriksa enam kategori: optimasi biaya, performa, keamanan, ketahanan (resilience/fault tolerance), keunggulan operasional, dan batas layanan.",
     "exam": 7
   },
   {
@@ -11884,29 +11879,29 @@
     "domain": 3,
     "objective": "3.1",
     "type": "single-choice",
-    "question": "Where can an account owner see personalized alerts about AWS service events that specifically affect their own resources, along with planned maintenance notifications?",
+    "question": "Which AWS service helps automate operational tasks across EC2 instances, such as patching and running commands?",
     "options": [
       {
         "key": "A",
-        "text": "AWS Service Health Dashboard public page only"
+        "text": "AWS Systems Manager"
       },
       {
         "key": "B",
-        "text": "Amazon CloudWatch dashboards"
+        "text": "Amazon Polly"
       },
       {
         "key": "C",
-        "text": "AWS Health Dashboard"
+        "text": "AWS Artifact"
       },
       {
         "key": "D",
-        "text": "AWS Trusted Advisor"
+        "text": "Amazon Route 53"
       }
     ],
     "answer": [
-      "C"
+      "A"
     ],
-    "explanation": "AWS Health Dashboard menampilkan kejadian layanan yang memengaruhi resource akun tersebut secara spesifik, termasuk pemeliharaan terjadwal.",
+    "explanation": "AWS Systems Manager membantu operasi terpusat, termasuk patching dan menjalankan perintah di banyak instance.",
     "exam": 1
   },
   {
@@ -11914,29 +11909,29 @@
     "domain": 3,
     "objective": "3.1",
     "type": "single-choice",
-    "question": "A growing company creating many AWS accounts wants a landing zone with preconfigured guardrails, account provisioning automation, and centralized governance. Which service provides this?",
+    "question": "Which AWS service lets you model and provision AWS resources using templates?",
     "options": [
       {
         "key": "A",
-        "text": "AWS Service Catalog"
+        "text": "AWS CloudFormation"
       },
       {
         "key": "B",
-        "text": "AWS Control Tower"
+        "text": "Amazon Connect"
       },
       {
         "key": "C",
-        "text": "AWS License Manager"
+        "text": "AWS WAF"
       },
       {
         "key": "D",
-        "text": "Amazon Connect"
+        "text": "Amazon Lex"
       }
     ],
     "answer": [
-      "B"
+      "A"
     ],
-    "explanation": "Control Tower menyiapkan landing zone multi-akun dengan guardrail, otomatisasi pembuatan akun, dan tata kelola terpusat.",
+    "explanation": "AWS CloudFormation menyediakan resource AWS menggunakan template infrastructure as code.",
     "exam": 1
   },
   {
@@ -11944,29 +11939,29 @@
     "domain": 3,
     "objective": "3.1",
     "type": "single-choice",
-    "question": "An enterprise wants to group its AWS accounts into organizational units and apply service control policies (SCPs) that limit the maximum permissions available in member accounts. Which service should they use?",
+    "question": "Which service provides pre-approved AWS product portfolios that teams can deploy consistently?",
     "options": [
       {
         "key": "A",
-        "text": "AWS Organizations"
+        "text": "AWS Service Catalog"
       },
       {
         "key": "B",
-        "text": "AWS IAM Identity Center"
+        "text": "Amazon Cognito"
       },
       {
         "key": "C",
-        "text": "AWS Resource Access Manager"
+        "text": "AWS Shield"
       },
       {
         "key": "D",
-        "text": "Amazon Cognito"
+        "text": "Amazon Macie"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "AWS Organizations mengelompokkan akun ke dalam OU dan menerapkan SCP untuk membatasi izin maksimum di akun anggota.",
+    "explanation": "AWS Service Catalog menyediakan katalog produk AWS yang disetujui untuk deployment yang konsisten.",
     "exam": 6
   },
   {
@@ -11996,7 +11991,7 @@
     "answer": [
       "D"
     ],
-    "explanation": "Service Catalog memungkinkan IT membuat katalog produk AWS yang disetujui agar pengguna dapat men-deploy sendiri dalam batasan yang ditetapkan.",
+    "explanation": "Service Catalog memungkinkan IT membuat katalog produk AWS yang disetujui agar pengguna dapat melakukan deployment sendiri dalam batasan yang ditetapkan.",
     "exam": 6
   },
   {
@@ -12046,7 +12041,7 @@
       },
       {
         "key": "C",
-        "text": "Amazon Kinesis Video Streams"
+        "text": "Amazon Athena"
       },
       {
         "key": "D",
@@ -12111,7 +12106,7 @@
       },
       {
         "key": "C",
-        "text": "AWS AppSync"
+        "text": "AWS Step Functions"
       },
       {
         "key": "D",
@@ -12157,7 +12152,7 @@
   {
     "id": "D3-N74",
     "domain": 3,
-    "objective": "3.8",
+    "objective": "3.5",
     "type": "single-choice",
     "question": "A company is exposing REST APIs to external developers and needs throttling, API keys, and usage plans without managing servers. Which service should they use?",
     "options": [
@@ -12167,7 +12162,7 @@
       },
       {
         "key": "B",
-        "text": "AWS AppSync"
+        "text": "Amazon EventBridge"
       },
       {
         "key": "C",
@@ -12189,11 +12184,11 @@
     "domain": 3,
     "objective": "3.8",
     "type": "single-choice",
-    "question": "A mobile app team wants a managed GraphQL API that can combine data from DynamoDB and Lambda and push real-time updates to clients. Which service fits BEST?",
+    "question": "A mobile app team wants managed hosting and backend services to build and deploy a full-stack web or mobile application quickly. Which service fits BEST?",
     "options": [
       {
         "key": "A",
-        "text": "AWS AppSync"
+        "text": "AWS Amplify"
       },
       {
         "key": "B",
@@ -12205,13 +12200,13 @@
       },
       {
         "key": "D",
-        "text": "AWS Amplify Hosting"
+        "text": "Amazon Route 53"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "AppSync adalah layanan GraphQL terkelola yang menghubungkan berbagai sumber data dan mendukung pembaruan real-time ke klien.",
+    "explanation": "AWS Amplify membantu membangun, men-deploy, dan meng-host aplikasi web/mobile full-stack dengan layanan backend terkelola.",
     "exam": 4
   },
   {
@@ -12291,11 +12286,11 @@
       },
       {
         "key": "C",
-        "text": "Amazon QuickSight"
+        "text": "Amazon Quick"
       },
       {
         "key": "D",
-        "text": "AWS DataSync"
+        "text": "Amazon EMR"
       }
     ],
     "answer": [
@@ -12317,7 +12312,7 @@
       },
       {
         "key": "B",
-        "text": "AWS Glue DataBrew"
+        "text": "Amazon Redshift"
       },
       {
         "key": "C",
@@ -12373,7 +12368,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Amazon QuickSight"
+        "text": "Amazon Quick"
       },
       {
         "key": "B",
@@ -12391,7 +12386,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "QuickSight adalah layanan business intelligence serverless untuk dashboard interaktif dan visualisasi data.",
+    "explanation": "Amazon Quick adalah layanan business intelligence serverless untuk dashboard interaktif dan visualisasi data.",
     "exam": 4
   },
   {
@@ -12411,7 +12406,7 @@
       },
       {
         "key": "C",
-        "text": "Amazon QuickSight"
+        "text": "Amazon Quick"
       },
       {
         "key": "D",
@@ -12433,7 +12428,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Amazon Kinesis Data Firehose"
+        "text": "Amazon Data Firehose"
       },
       {
         "key": "B",
@@ -12445,13 +12440,13 @@
       },
       {
         "key": "D",
-        "text": "Amazon QuickSight"
+        "text": "Amazon Quick"
       }
     ],
     "answer": [
       "A"
     ],
-    "explanation": "Amazon Kinesis Data Firehose memuat data streaming secara near real-time ke tujuan seperti S3 dan Redshift tanpa server yang perlu dikelola.",
+    "explanation": "Amazon Data Firehose memuat data streaming secara near real-time ke tujuan seperti S3 dan Redshift tanpa server yang perlu dikelola.",
     "exam": 5
   },
   {
@@ -12459,7 +12454,7 @@
     "domain": 3,
     "objective": "3.7",
     "type": "multi-select",
-    "question": "Which TWO are capabilities of Amazon SageMaker? (Choose two.)",
+    "question": "Which TWO are capabilities of Amazon SageMaker AI? (Choose two.)",
     "options": [
       {
         "key": "A",
@@ -12486,7 +12481,7 @@
       "A",
       "D"
     ],
-    "explanation": "SageMaker menyediakan lingkungan terkelola untuk membangun, melatih, dan men-deploy model machine learning ke endpoint.",
+    "explanation": "SageMaker AI menyediakan lingkungan terkelola untuk membangun, melatih, dan melakukan deployment model machine learning ke endpoint.",
     "exam": 2
   },
   {
@@ -12696,7 +12691,7 @@
     "answer": [
       "C"
     ],
-    "explanation": "Amazon Q adalah asisten AI generatif AWS yang dapat menjawab pertanyaan berdasarkan data dan dokumen perusahaan.",
+    "explanation": "Amazon Q adalah asisten AI generatif AWS yang dapat menjawab pertanyaan berdasarkan data dan dokumen perusahaan. Berbeda dengan pencarian dokumen, Amazon Q menghasilkan jawaban generatif dari data perusahaan.",
     "exam": 4
   },
   {
@@ -12734,11 +12729,11 @@
     "domain": 3,
     "objective": "3.7",
     "type": "single-choice",
-    "question": "Employees waste time searching across wikis, file shares, and support tickets for internal documents. Which AWS service provides intelligent enterprise search over these sources using machine learning?",
+    "question": "Employees need a generative AI assistant that can answer questions using internal company documents and data sources. Which AWS service provides this?",
     "options": [
       {
         "key": "A",
-        "text": "Amazon Kendra"
+        "text": "Amazon Q"
       },
       {
         "key": "B",
@@ -12756,7 +12751,7 @@
     "answer": [
       "A"
     ],
-    "explanation": "Amazon Kendra adalah layanan pencarian enterprise cerdas berbasis machine learning yang dapat mengindeks dokumen dari berbagai sumber internal.",
+    "explanation": "Amazon Q adalah asisten AI generatif yang dapat menjawab pertanyaan berdasarkan dokumen dan data internal perusahaan.",
     "exam": 1
   },
   {
@@ -12772,7 +12767,7 @@
       },
       {
         "key": "B",
-        "text": "Amazon SageMaker AI"
+        "text": "Amazon SageMaker AI AI"
       },
       {
         "key": "C",
@@ -12786,7 +12781,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "Amazon SageMaker AI menyediakan platform terkelola untuk membangun, melatih, dan men-deploy model machine learning, termasuk model rekomendasi dari data sendiri.",
+    "explanation": "Amazon SageMaker AI AI menyediakan platform terkelola untuk membangun, melatih, dan melakukan deployment model machine learning, termasuk model rekomendasi dari data sendiri.",
     "exam": 3
   },
   {
@@ -12846,7 +12841,7 @@
     "answer": [
       "B"
     ],
-    "explanation": "AppStream 2.0 men-streaming aplikasi desktop dari cloud ke browser tanpa instalasi lokal dan tanpa desktop penuh.",
+    "explanation": "AppStream 2.0 mengalirkan (streaming) aplikasi desktop dari cloud ke browser tanpa instalasi lokal dan tanpa desktop penuh.",
     "exam": 7
   },
   {
@@ -12927,7 +12922,7 @@
       },
       {
         "key": "B",
-        "text": "Choosing an AWS Region located in that country so the data stays there"
+        "text": "Choosing an AWS Region located in that country, where one is available, so the data stays there"
       },
       {
         "key": "C",
@@ -13069,7 +13064,7 @@
       "D"
     ],
     "domain": 4,
-    "explanation": "Lambda ditagih berdasarkan jumlah permintaan dan durasi eksekusi yang dikalikan memori yang dialokasikan (GB-detik). Tidak ada biaya saat kode tidak berjalan.",
+    "explanation": "Lambda ditagih berdasarkan jumlah permintaan dan durasi eksekusi yang dikalikan memori yang dialokasikan (GB-detik). Tidak ada biaya saat kode tidak berjalan. Pengecualian: provisioned concurrency ditagih selama aktif.",
     "id": "D4-N04",
     "objective": "4.1",
     "options": [
@@ -13090,7 +13085,7 @@
         "text": "For the number of requests and the compute time used, measured in GB-seconds, with no charge when the code is not running"
       }
     ],
-    "question": "A startup's API runs on AWS Lambda and receives traffic only a few hours a day. Which statement best describes how they are charged?",
+    "question": "A startup's API runs on AWS Lambda with standard on-demand pricing and receives traffic only a few hours a day. Which statement best describes how they are charged?",
     "type": "single-choice",
     "exam": 6
   },
@@ -13125,7 +13120,7 @@
         "text": "CPU time used by S3 to encrypt objects at rest"
       }
     ],
-    "question": "A media company stores videos in Amazon S3 and streams them to viewers worldwide. Which TWO factors directly contribute to its S3 bill? (Choose two.)",
+    "question": "A media company stores videos in Amazon S3 and streams them directly from Amazon S3 to viewers over the internet. Which TWO factors directly contribute to its S3 bill? (Choose two.)",
     "type": "multi-select",
     "exam": 4
   },
@@ -13164,7 +13159,7 @@
       "C"
     ],
     "domain": 4,
-    "explanation": "AWS Free Tier terdiri dari penawaran Always Free, penawaran gratis 12 bulan untuk akun baru, dan uji coba jangka pendek. Setelah 12 bulan, hanya kategori Always Free dan trial yang masih berlaku sesuai batasnya.",
+    "explanation": "Always-free tetap berlaku dalam batasnya, tetapi kredit pendaftaran kedaluwarsa 12 bulan setelah sign-up dan Free plan berakhir pada 6 bulan atau saat kredit habis. Akun baru tidak lagi mendapat uji coba gratis 12 bulan.",
     "id": "D4-N07",
     "objective": "4.1",
     "options": [
@@ -13178,14 +13173,14 @@
       },
       {
         "key": "C",
-        "text": "The Free Tier mixes Always Free offers, 12-months-free offers for new accounts, and short-term trials"
+        "text": "Always-free allowances continue, but the sign-up credits have expired and there are no 12-month free trials for new accounts"
       },
       {
         "key": "D",
         "text": "Charges begin only after the account joins an AWS Organization"
       }
     ],
-    "question": "Fourteen months after creating its AWS account, a hobbyist notices some services are still free within monthly limits while others now generate charges. What explains this?",
+    "question": "Fourteen months after opening a new AWS account on the Paid plan, a hobbyist notices some services are still free within monthly limits while others generate charges. What explains this?",
     "type": "single-choice",
     "exam": 2
   },
@@ -13212,7 +13207,7 @@
       },
       {
         "key": "D",
-        "text": "Scheduled Reserved Instances"
+        "text": "On-Demand Capacity Reservations"
       }
     ],
     "question": "A company wants Reserved Instance discounts but expects its instance family and operating system needs to change during the term. Which Reserved Instance type lets them exchange the reservation for a different configuration of equal or greater value?",
@@ -13284,7 +13279,7 @@
       "C"
     ],
     "domain": 4,
-    "explanation": "Consolidated billing menggabungkan penggunaan semua akun sehingga lebih cepat mencapai tingkatan harga volume dan diskon Reserved Instance/Savings Plans dapat dibagikan. Tagihan menjadi satu untuk akun pembayar.",
+    "explanation": "Consolidated billing menggabungkan penggunaan semua akun sehingga lebih cepat mencapai tingkatan harga volume dan diskon Reserved Instance/Savings Plans dapat dibagikan. Tagihan menjadi satu untuk akun pembayar. Pembagian diskon dapat dinonaktifkan, dan tingkatan harga volume berlaku untuk layanan tertentu.",
     "id": "D4-N11",
     "objective": "4.2",
     "options": [
@@ -13314,7 +13309,7 @@
       "A"
     ],
     "domain": 4,
-    "explanation": "Tag harus diaktifkan sebagai cost allocation tag di konsol Billing agar muncul dalam laporan biaya. Setelah aktif, biaya dapat dikelompokkan per proyek di Cost Explorer atau laporan alokasi biaya.",
+    "explanation": "Tag harus diaktifkan sebagai cost allocation tag di konsol Billing and Cost Management; data biaya sebelum aktivasi tidak ikut terkelompokkan.",
     "id": "D4-N12",
     "objective": "4.2",
     "options": [
@@ -13344,7 +13339,7 @@
       "D"
     ],
     "domain": 4,
-    "explanation": "AWS Budgets dapat memberi peringatan berdasarkan biaya aktual maupun biaya yang diperkirakan (forecasted). Peringatan forecasted membantu tim bertindak sebelum anggaran benar-benar terlampaui.",
+    "explanation": "AWS Budgets dapat memberi peringatan berdasarkan biaya aktual maupun biaya yang diperkirakan (perkiraan (forecast)). Peringatan perkiraan (forecast) membantu tim bertindak sebelum anggaran benar-benar terlampaui.",
     "id": "D4-N13",
     "objective": "4.2",
     "options": [
@@ -13362,7 +13357,7 @@
       },
       {
         "key": "D",
-        "text": "A cost budget with a forecasted-cost alert threshold"
+        "text": "A cost budget with a perkiraan (forecast)-cost alert threshold"
       }
     ],
     "question": "A manager wants an email warning before the month's spending actually exceeds $1,000, based on projected usage. Which AWS Budgets feature should she configure?",
@@ -13409,7 +13404,7 @@
       "B"
     ],
     "domain": 4,
-    "explanation": "Cost and Usage Report (CUR) memberikan data biaya dan penggunaan paling rinci, dapat per jam, dan dikirim ke bucket S3. Data ini dapat dianalisis lebih lanjut dengan Athena atau QuickSight.",
+    "explanation": "CUR 2.0 melalui AWS Data Exports memberikan data biaya dan pemakaian paling rinci, dapat per jam, ke bucket S3 untuk dianalisis dengan Athena atau Amazon Quick. CUR lama tetap tersedia.",
     "id": "D4-N15",
     "objective": "4.2",
     "options": [
@@ -13419,7 +13414,7 @@
       },
       {
         "key": "B",
-        "text": "AWS Cost and Usage Report"
+        "text": "AWS Cost and Usage Report 2.0 (CUR 2.0) via AWS Data Exports"
       },
       {
         "key": "C",
@@ -13469,7 +13464,7 @@
       "A"
     ],
     "domain": 4,
-    "explanation": "Alarm penagihan CloudWatch memantau metrik EstimatedCharges dan dapat mengirim notifikasi melalui Amazon SNS saat ambang terlampaui. Ini adalah cara klasik memantau perkiraan tagihan.",
+    "explanation": "Alarm penagihan CloudWatch memantau metrik EstimatedCharges dan dapat mengirim notifikasi melalui Amazon SNS saat ambang terlampaui. Ini adalah cara klasik memantau perkiraan tagihan. Alarm dibuat di Region US East (N. Virginia) setelah mengaktifkan peringatan penagihan (billing alerts).",
     "id": "D4-N17",
     "objective": "4.2",
     "options": [
@@ -13499,9 +13494,9 @@
       "D"
     ],
     "domain": 4,
-    "explanation": "Pemeriksaan optimasi biaya Trusted Advisor menyoroti sumber daya yang kurang dimanfaatkan atau menganggur, seperti instance EC2 underutilized dan Elastic IP yang tidak terasosiasi. Menghapus atau mengecilkan sumber daya tersebut menghemat biaya.",
+    "explanation": "Pemeriksaan optimasi biaya Trusted Advisor menyoroti sumber daya yang kurang dimanfaatkan atau menganggur, seperti instance EC2 kurang dimanfaatkan dan Elastic IP yang tidak terasosiasi. Menghapus atau mengecilkan sumber daya tersebut menghemat biaya. Pemeriksaan optimasi biaya lengkap memerlukan Business Support+ ke atas.",
     "id": "D4-N18",
-    "objective": "4.2",
+    "objective": "4.3",
     "options": [
       {
         "key": "A",
@@ -13531,7 +13526,7 @@
     "domain": 4,
     "explanation": "Pembelian perangkat lunak pihak ketiga melalui AWS Marketplace umumnya ditagihkan melalui tagihan AWS yang sama dengan layanan AWS. Ini menyederhanakan pembayaran dan pelaporan biaya.",
     "id": "D4-N19",
-    "objective": "4.2",
+    "objective": "4.3",
     "options": [
       {
         "key": "A",
@@ -13594,7 +13589,7 @@
       "C"
     ],
     "domain": 4,
-    "explanation": "Paket Developer menyediakan dukungan teknis melalui email pada jam kerja dengan harga terjangkau untuk pengembangan dan pengujian. Basic tidak mencakup dukungan teknis, sedangkan Business dan Enterprise jauh lebih mahal.",
+    "explanation": "Business Support+ adalah paket berbayar terendah dengan dukungan teknis 24x7; Basic tidak mencakup kasus dukungan teknis.",
     "id": "D4-N21",
     "objective": "4.3",
     "options": [
@@ -13604,18 +13599,18 @@
       },
       {
         "key": "B",
-        "text": "Business"
+        "text": "Enterprise Support"
       },
       {
         "key": "C",
-        "text": "Developer"
+        "text": "AWS Business Support+"
       },
       {
         "key": "D",
-        "text": "Enterprise"
+        "text": "AWS Unified Operations"
       }
     ],
-    "question": "A solo developer building a test application wants email access to AWS support engineers during business hours for guidance, but does not need 24x7 phone support. Which plan is the most cost-effective fit?",
+    "question": "A solo developer wants 24x7 phone, web, and chat access to AWS support engineers at the lowest paid tier. Which plan fits?",
     "type": "single-choice",
     "exam": 5
   },
@@ -13624,25 +13619,25 @@
       "A"
     ],
     "domain": 4,
-    "explanation": "Paket Business menyediakan akses telepon, chat, dan email 24x7 dengan target respons kurang dari satu jam untuk sistem produksi yang down. Developer hanya email pada jam kerja.",
+    "explanation": "Business Support+ menyediakan telepon, chat, dan web 24x7 dengan target respons di bawah 1 jam untuk production system down. Basic tidak mencakup dukungan teknis.",
     "id": "D4-N22",
     "objective": "4.3",
     "options": [
       {
         "key": "A",
-        "text": "Business"
+        "text": "AWS Business Support+"
       },
       {
         "key": "B",
-        "text": "Developer"
-      },
-      {
-        "key": "C",
         "text": "Basic"
       },
       {
+        "key": "C",
+        "text": "Enterprise Support"
+      },
+      {
         "key": "D",
-        "text": "Enterprise On-Ramp is the only plan with phone support"
+        "text": "AWS Unified Operations is the only plan with phone support"
       }
     ],
     "question": "A production e-commerce site is down at 2 a.m. and the company needs 24x7 phone access to support engineers with a response target under one hour for a production system down. Which is the minimum support plan that meets this need?",
@@ -13651,31 +13646,31 @@
   },
   {
     "answer": [
-      "D"
+      "C"
     ],
     "domain": 4,
-    "explanation": "Paket Enterprise menyediakan TAM khusus yang ditunjuk, tim concierge, dan target respons kurang dari 15 menit untuk kasus business-critical system down. Enterprise On-Ramp memakai kumpulan TAM dengan target 30 menit.",
+    "explanation": "Enterprise menyediakan TAM khusus dan target respons di bawah 15 menit untuk business-critical system down; Business Support+ targetnya di bawah 30 menit tanpa TAM.",
     "id": "D4-N23",
     "objective": "4.3",
     "options": [
       {
         "key": "A",
-        "text": "Developer"
+        "text": "Basic"
       },
       {
         "key": "B",
-        "text": "Business"
+        "text": "AWS Business Support+"
       },
       {
         "key": "C",
-        "text": "Enterprise On-Ramp"
+        "text": "Enterprise Support"
       },
       {
         "key": "D",
-        "text": "Enterprise"
+        "text": "AWS Unified Operations"
       }
     ],
-    "question": "A bank running mission-critical systems wants a designated Technical Account Manager who knows its architecture, plus a response target under 15 minutes for business-critical system-down cases. Which plan provides this?",
+    "question": "A bank running mission-critical systems wants a designated Technical Account Manager who knows its architecture, plus a response target under 15 minutes for business-critical system-down cases. Which is the minimum plan that provides this?",
     "type": "single-choice",
     "exam": 3
   },
@@ -13684,28 +13679,28 @@
       "B"
     ],
     "domain": 4,
-    "explanation": "Enterprise On-Ramp berada di antara Business dan Enterprise, dengan akses ke kumpulan TAM dan target respons 30 menit untuk kasus business-critical. Paket ini cocok bagi perusahaan yang sedang bertumbuh.",
+    "explanation": "Business Support+ memberi target respons di bawah 30 menit untuk business-critical system down tanpa TAM khusus. Enterprise dan Unified Operations lebih tinggi.",
     "id": "D4-N24",
     "objective": "4.3",
     "options": [
       {
         "key": "A",
-        "text": "Developer"
-      },
-      {
-        "key": "B",
-        "text": "Enterprise On-Ramp"
-      },
-      {
-        "key": "C",
         "text": "Basic"
       },
       {
+        "key": "B",
+        "text": "AWS Business Support+"
+      },
+      {
+        "key": "C",
+        "text": "Enterprise Support"
+      },
+      {
         "key": "D",
-        "text": "No such intermediate plan exists"
+        "text": "AWS Unified Operations"
       }
     ],
-    "question": "A growing company has outgrown Business Support and wants proactive guidance from a pool of Technical Account Managers and a 30-minute response target for business-critical cases, without paying for the full Enterprise plan. Which plan should it choose?",
+    "question": "A growing company wants a response target under 30 minutes for business-critical system-down cases but does not need a designated TAM. Which is the minimum plan that meets this need?",
     "type": "single-choice",
     "exam": 1
   },
@@ -13732,10 +13727,10 @@
       },
       {
         "key": "D",
-        "text": "System impaired in a development environment"
+        "text": "System impaired (non-production)"
       }
     ],
-    "question": "A company's production application is still running but with noticeably degraded performance, and a workaround is in place. Which support case severity best matches this situation?",
+    "question": "A company's production application is still running but with noticeably degraded performance, and a workaround is in place. On a paid Support plan, which support case severity best matches this situation?",
     "type": "single-choice",
     "exam": 5
   },
@@ -13767,7 +13762,7 @@
       },
       {
         "key": "E",
-        "text": "Infrastructure Event Management for product launches"
+        "text": "AWS Countdown Premium event management"
       }
     ],
     "question": "A student on the free Basic Support plan wants to learn and get help. Which TWO resources are available to her at no extra cost? (Choose two.)",
@@ -13839,7 +13834,7 @@
       "B"
     ],
     "domain": 4,
-    "explanation": "Tim concierge pada paket Enterprise membantu urusan akun dan penagihan non-teknis serta praktik terbaik akun. TAM berfokus pada panduan teknis dan arsitektur yang proaktif.",
+    "explanation": "Pada Enterprise Support, concierge membantu urusan akun dan penagihan non-teknis; TAM berfokus pada panduan teknis proaktif.",
     "id": "D4-N29",
     "objective": "4.3",
     "options": [
@@ -13849,7 +13844,7 @@
       },
       {
         "key": "B",
-        "text": "The AWS Support concierge team"
+        "text": "The AWS Support billing concierge team"
       },
       {
         "key": "C",
