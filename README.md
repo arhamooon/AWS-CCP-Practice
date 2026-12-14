@@ -7,15 +7,16 @@ A free practice quiz for the **AWS Certified Cloud Practitioner
 explanations in Indonesian. No registration and no installation are
 required — it runs directly in your browser, on a phone or a computer.
 
-## [Start Practice](https://mooonnite.github.io/AWS-CCP-Practice/)
+## [Start Practicing](https://mooonnite.github.io/AWS-CCP-Practice/)
 
 ## Features
 
-- **Seven fixed practice exams** of 65 questions each (455 questions in
-  total; every question appears in exactly one exam).
-- Each exam can be taken as a **timed simulation** (90 minutes, scored
+- **Seven fixed packets (Packet A–G)** of 65 questions each (455 questions
+  in total; every question appears in exactly one packet).
+- Each packet can be taken as a **timed exam** (90 minutes, scored
   100–1,000, passing score 700) or as **untimed practice** with instant
-  feedback and explanations.
+  feedback and explanations. Practice progress is saved automatically and
+  any packet can be restarted anytime.
 - **Custom Practice** by domain, plus automatic review of missed
   questions.
 - Practice progress is saved in your browser, so you can exit and
@@ -30,12 +31,12 @@ required — it runs directly in your browser, on a phone or a computer.
 ## Getting Started
 
 1. Open the [quiz](https://mooonnite.github.io/AWS-CCP-Practice/).
-2. Select **Start Exam** on **Practice Exam 1** for a timed simulation,
-   or **Start Practice** to study the same questions in domain order
-   with instant explanations and no timer.
-3. Review the explanations, then work through the remaining exams and
-   retake any exam to improve your score. Your best score for each exam
-   is shown on its card.
+2. Select **Exam** on **Packet A** for a timed simulation, or
+   **Practice** to study the same questions in domain order with instant
+   explanations and no timer.
+3. Review the explanations, then work through the remaining packets and
+   retake any packet to improve your score. Your best score for each
+   packet is shown on its card.
 
 Prefer to review first? Open the **Cheat Sheet** tab.
 
@@ -63,8 +64,8 @@ The question bank contains **455 multiple-choice questions** aligned
 with the
 [official AWS CLF-C02 exam guide](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html).
 Every question is tagged with one of the 19 official task statements
-(1.1–4.3), each task is covered by 15–35 questions, and every practice
-exam touches all 19 tasks while following the official blueprint
+(1.1–4.3), each task is covered by 15–35 questions, and every packet
+touches all 19 tasks while following the official blueprint
 proportions.
 
 | Domain | Weight | Questions in bank | Per exam |
@@ -82,7 +83,7 @@ proportions.
   the required number of answers is selected), and saves your progress
   automatically once you start answering. The question-number map is
   hidden by default; select **Show Question Map** to reveal it.
-- Exam status, best score, and last attempt are tracked per exam;
+- Exam status, best score, and last attempt are tracked per packet;
   practice results are tracked separately and do not affect exam
   scores.
 - All progress and statistics are stored only in your browser
@@ -140,7 +141,7 @@ not change the application; import the file through the app, or copy its
 contents into `const BANK`. Each bank question carries `domain` (1–4),
 `objective` (official task statement, 1.1–4.3), `type`
 (`single-choice` or `multi-select`), `options`, `answer`,
-`explanation`, and `exam` (1–7, the practice exam it belongs to).
+`explanation`, and `exam` (1–7, the packet it belongs to: 1 = Packet A, …, 7 = Packet G).
 Imported questions have no `exam` field and are used in Custom Practice
 only.
 

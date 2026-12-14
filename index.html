@@ -55,7 +55,7 @@ html[data-theme="dark"] .chip{background:var(--surface-hover)}
 .btn.primary{background:var(--accent);color:#fff}
 .btn.primary:hover{background:var(--accent-hover)}
 .btn.ghost{background:var(--surface);box-shadow:var(--shadow-sm)}
-.setup-card,.exams-card,.info-panel,.card{background:var(--surface);border:4px solid var(--ink);box-shadow:var(--shadow);padding:30px;margin-bottom:28px}
+.setup-card,.exams-card,.card{background:var(--surface);border:4px solid var(--ink);box-shadow:var(--shadow);padding:30px;margin-bottom:28px}
 .setup-card h2,.exams-card h2{font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
 .setup-card p.sub,.exams-card p.sub{color:var(--text-muted);margin-bottom:24px;font-size:15px}
 .section-label{font-size:12px;font-weight:900;color:var(--accent-hover);text-transform:uppercase;letter-spacing:.14em;margin-bottom:12px}
@@ -70,9 +70,8 @@ html[data-theme="dark"] .chip{background:var(--surface-hover)}
 .mode-card h3{font-size:15px;font-weight:900;text-transform:uppercase;margin-bottom:6px}
 .mode-card p{font-size:13px;color:var(--text-muted);line-height:1.5}
 .start-btn{width:100%;padding:16px;font-size:15px}
-.info-panel h3{font-size:15px;text-transform:uppercase;margin-bottom:12px}
-.info-panel p{font-size:14px;color:var(--text-muted);margin-bottom:10px}
-.info-panel b{color:var(--text-main)}
+.tip-box{background:var(--support-bg);border:3px dashed var(--ink);padding:14px 16px;margin-bottom:24px;font-size:14px;line-height:1.65;color:var(--text-muted)}
+.tip-box b{color:var(--text-main)}
 .hide{display:none!important}
 .quizhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .timer{font-size:17px;font-weight:900;background:var(--surface-hover);color:var(--text-main);padding:7px 14px;border:3px solid var(--ink);box-shadow:var(--shadow-sm)}
@@ -234,7 +233,7 @@ body.modal-open{overflow:hidden}
   <section id="tab-practice">
     <div class="easy-card" aria-label="Getting started">
       <h2>New here?</h2>
-      <p>Pick <b>Start Exam</b> for a timed simulation, or <b>Start Practice</b> to study the same questions with instant explanations and saved progress. No sign-up, no install, free on phone or computer. Prefer to review first? Open the <b>Cheat Sheet</b> tab.</p>
+      <p>Pick <b>Exam</b> for a timed simulation, or <b>Practice</b> to study the same questions with instant explanations and saved progress. No sign-up, no install, free on phone or computer. Prefer to review first? Open the <b>Cheat Sheet</b> tab.</p>
       <div class="easy-actions">
         <button class="btn primary easy-btn" id="installBtn" type="button">Install App</button>
         <a class="btn easy-btn" id="downloadBtn" href="https://github.com/mooonnite/AWS-CCP-Practice/archive/refs/heads/main.zip">Download Offline Version (ZIP)</a>
@@ -244,7 +243,7 @@ body.modal-open{overflow:hidden}
     </div>
     <div class="exams-card">
       <h2>Practice Exams</h2>
-      <p class="sub">Seven practice exams, 455 questions in total. Take each package as a <b>timed exam</b> (65 questions, 90 minutes, pass mark 700) or as <b>practice</b> — same questions by domain, instant feedback, no timer, progress saved automatically.</p>
+      <div class="tip-box">💡 Tip: Use <b>Practice</b> to learn the material — instant explanations, no timer, progress saved automatically, and you can restart any packet anytime. Then test your readiness with <b>Exam</b>: 65 questions · 90 minutes · passing score 700.</div>
       <div class="exam-grid" id="examGrid"></div>
     </div>
     <div class="setup-card">
@@ -285,12 +284,6 @@ body.modal-open{overflow:hidden}
       <p class="bank-note">Import your own questions using the same format as <code>Questions.json</code>. Imported questions are stored in this browser and included in future sessions. Only import questions that you own or are permitted to use.</p>
     </div>
 
-    <div class="info-panel">
-      <h3>CLF-C02 Exam Format</h3>
-      <p><b>65 questions · 90 minutes · score 100–1,000 (pass mark 700).</b> Single-answer and occasional multiple-answer questions. No essays and no performance-based questions (PBQs).</p>
-      <p>Exam Mode with All Domains follows the CLF-C02 blueprint: Domain 1 = 16 questions, Domain 2 = 19, Domain 3 = 22, Domain 4 = 8. Single-domain exams use a scaled timer (90 minutes × number of questions ÷ 65).</p>
-      <p style="margin-top:10px;color:var(--accent)">💡 Tip: Use <b>Practice Mode</b> to learn the material, then test your readiness with <b>Exam Mode</b>.</p>
-    </div>
   </section>
 
   <!-- ================= STATS TAB ================= -->
@@ -337,12 +330,12 @@ body.modal-open{overflow:hidden}
         <h3 style="margin-bottom:8px">Scoring System</h3>
         <p style="margin-bottom:15px;color:var(--text-muted)">The simulated score is calculated as <b>100 + (9 × percentage correct)</b>, with a maximum of 1,000. The pass mark is <b>700 or above</b> (approximately 67% correct).</p>
         <p style="color:var(--text-muted)">The real AWS exam uses a scaled scoring system whose per-question weights are not disclosed.</p>
-        <h3 style="margin:20px 0 8px">Practice Exams 1–7</h3>
-        <p style="color:var(--text-muted)">The 455-question bank is divided into seven fixed practice exams of 65 questions each, so every question appears in exactly one exam and each exam follows the CLF-C02 blueprint (Domain 1 = 16, Domain 2 = 19, Domain 3 = 22, Domain 4 = 8). In <b>Start Exam</b> (timed simulation, no answer hints) question and answer order are shuffled on every attempt, as in the real exam. <b>Start Practice</b> uses the same 65 questions untimed, ordered by domain and task (Domain 1 to 4), with instant feedback as soon as you answer — for multiple-answer questions, feedback appears once you have selected the required number of answers. Practice progress is saved automatically in this browser: exit at any point and use <b>Continue Practice</b> on the card to resume exactly where you left off, or <b>Restart Practice</b> to reset that saved progress. The same instant feedback, ordering, and saving apply to Custom Practice. Your best score, last score, and attempt count for each exam are saved in this browser and shown on its card: <b>Not started</b>, <b>In progress</b> (attempted, best score below 700), or <b>Completed</b> (best score 700 or above). Exam status and best score reflect exam attempts only; practice results are tracked separately on the card.</p>
+        <h3 style="margin:20px 0 8px">Packets A–G</h3>
+        <p style="color:var(--text-muted)">The 455-question bank is divided into seven fixed packets (Packet A–G) of 65 questions each, so every question appears in exactly one packet and each packet follows the CLF-C02 blueprint (Domain 1 = 16, Domain 2 = 19, Domain 3 = 22, Domain 4 = 8). In <b>Exam</b> (timed simulation, no answer hints) question and answer order are shuffled on every attempt, as in the real exam. <b>Practice</b> uses the same 65 questions untimed, ordered by domain and task (Domain 1 to 4), with instant feedback as soon as you answer — for multiple-answer questions, feedback appears once you have selected the required number of answers. Practice progress is saved automatically in this browser: exit at any point and use <b>Continue Practice</b> on the card to resume exactly where you left off, or <b>Restart</b> to reset that saved progress. The same instant feedback, ordering, and saving apply to Custom Practice. Your best score, last score, and attempt count for each packet are saved in this browser and shown on its card: <b>Not started</b>, <b>In progress</b> (attempted, best score below 700), or <b>Completed</b> (best score 700 or above). Exam status and best score reflect exam attempts only; practice results are tracked separately on the card.</p>
         <h3 style="margin:20px 0 8px">Alignment with the Official Exam Guide</h3>
-        <p style="color:var(--text-muted)">The bank is aligned with the official AWS Certified Cloud Practitioner (CLF-C02) exam guide: Domain 1 Cloud Concepts (24%), Domain 2 Security and Compliance (30%), Domain 3 Cloud Technology and Services (34%), and Domain 4 Billing, Pricing, and Support (12%). Every question is tagged with one of the 19 official task statements (1.1–4.3), each task is covered by 15–35 questions across the bank, and every practice exam touches all 19 tasks. See the <a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html" target="_blank" rel="noopener">official CLF-C02 exam guide</a> and the <a href="https://skillbuilder.aws/category/exam-prep/cloud-practitioner-foundational-CLF-C02" target="_blank" rel="noopener">AWS Skill Builder exam-prep hub</a> (including the free Official Practice Question Set) for AWS's own preparation materials. All questions here are original study questions; they are not AWS or third-party exam content, and this site is not endorsed by AWS.</p>
+        <p style="color:var(--text-muted)">The bank is aligned with the official AWS Certified Cloud Practitioner (CLF-C02) exam guide: Domain 1 Cloud Concepts (24%), Domain 2 Security and Compliance (30%), Domain 3 Cloud Technology and Services (34%), and Domain 4 Billing, Pricing, and Support (12%). Every question is tagged with one of the 19 official task statements (1.1–4.3), each task is covered by 15–35 questions across the bank, and every packet touches all 19 tasks. See the <a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html" target="_blank" rel="noopener">official CLF-C02 exam guide</a> and the <a href="https://skillbuilder.aws/category/exam-prep/cloud-practitioner-foundational-CLF-C02" target="_blank" rel="noopener">AWS Skill Builder exam-prep hub</a> (including the free Official Practice Question Set) for AWS's own preparation materials. All questions here are original study questions; they are not AWS or third-party exam content, and this site is not endorsed by AWS.</p>
         <h3 style="margin:20px 0 8px">Cheat Sheet</h3>
-        <p style="color:var(--text-muted)">The <b>Cheat Sheet</b> tab contains two posters with short explanations in Indonesian: a visual map of the AWS services covered by CLF-C02 with comparisons of similar services and a sample web architecture, plus an Exam Essentials panel (shared responsibility, Well-Architected pillars, support plans, pricing models, migration 6R + CAF, and exam traps). Use it to review before a practice exam, tap the image to zoom, or download it as an image or PDF for offline study.</p>
+        <p style="color:var(--text-muted)">The <b>Cheat Sheet</b> tab contains two posters with short explanations in Indonesian: a visual map of the AWS services covered by CLF-C02 with comparisons of similar services and a sample web architecture, plus an Exam Essentials panel (shared responsibility, Well-Architected pillars, support plans, pricing models, migration 6R + CAF, and exam traps). Use it to review before a packet, tap the image to zoom, or download it as an image or PDF for offline study.</p>
         <h3 style="margin:20px 0 8px">Missed-Question Review</h3>
         <p style="color:var(--text-muted)">Incorrect or unanswered questions are added automatically to the <b>Review Missed Questions</b> collection on the start screen. Practice them again in Practice Mode; a question leaves the collection once you answer it correctly.</p>
         <h3 style="margin:20px 0 8px">Importing Questions</h3>
@@ -945,6 +938,7 @@ function saveStore() { try { localStorage.setItem(KEY, JSON.stringify(store)); }
 let ALL_BANK = BANK.concat(store.imported.filter(q => q && q.question && Array.isArray(q.options)));
 const state = { qs:[], idx:0, ans:{}, flags:{}, checked:{}, mode:"practice", scope:"all", pkg:null, saveKey:null, start:0, timer:null, left:0, done:false, mapVisible:false };
 const EXAM_COUNT = 7;
+function packetName(n) { return "Packet " + "ABCDEFG"[n - 1]; }
 
 // ============================================================
 // HELPERS (pure functions, testable in isolation)
@@ -1153,7 +1147,7 @@ function validSavedPractice(key) {
 function savePracticeProgress() {
   if(state.mode !== "practice" || !state.saveKey || state.done) return;
   // Persist only once at least one question has been answered, so an
-  // untouched session shows Start Practice rather than Continue/Restart.
+  // untouched session shows Practice rather than Continue Practice/Restart.
   if(!Object.keys(state.checked).some(k => state.checked[k])) {
     if(store.savedPractice[state.saveKey]) { delete store.savedPractice[state.saveKey]; saveStore(); }
     return;
@@ -1214,26 +1208,27 @@ function renderExamCards() {
     const st = packageStatus(n);
     const card = document.createElement("div");
     card.className = "exam-card";
-    let meta = "65 questions · 90 minutes (Exam)<br>Passing score: 700";
+    const metaParts = [];
     if(p && p.attempts) {
-      meta += "<br>Best score: <b>" + esc(p.best) + "</b> · Last score: <b>" + esc(p.last) + "</b>" +
-              "<br>Exam attempts: " + esc(p.attempts) + "<br>Last exam: " + esc(new Date(p.lastTs).toLocaleDateString("en-US"));
+      metaParts.push("Best score: <b>" + esc(p.best) + "</b> · Last score: <b>" + esc(p.last) + "</b>" +
+              "<br>Exam attempts: " + esc(p.attempts) + "<br>Last exam: " + esc(new Date(p.lastTs).toLocaleDateString("en-US")));
     }
     if(p && p.practice && p.practice.attempts) {
-      meta += "<br>Practice best: <b>" + esc(p.practice.best) + "</b> · Practice attempts: " + esc(p.practice.attempts);
+      metaParts.push("Practice best: <b>" + esc(p.practice.best) + "</b> · Practice attempts: " + esc(p.practice.attempts));
     }
+    const meta = metaParts.join("<br>");
     const savedForBar = validSavedPractice(practiceSaveKey(null, n));
     const frac = savedForBar ? savedAnswered(savedForBar) / savedForBar.ids.length : (p && p.best ? Math.min(p.best, 1000) / 1000 : 0);
     const segs = Array.from({length:10}, (_,i) => '<i class="' + (i < Math.round(frac*10) ? "on" : "") + '"></i>').join("");
     card.innerHTML = '<span class="exam-status ' + st.cls + '">' + st.label + "</span>" +
-      "<h3>Practice Exam " + n + '</h3><div class="exam-meta">' + meta + '</div><div class="hpbar" aria-hidden="true">' + segs + "</div>";
+      "<h3>" + packetName(n) + '</h3>' + (meta ? '<div class="exam-meta">' + meta + "</div>" : "") + '<div class="hpbar" aria-hidden="true">' + segs + "</div>";
     const actions = document.createElement("div");
     actions.className = "exam-actions";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn primary exam-btn";
-    btn.textContent = (p && p.attempts) ? "Retake Exam" : "Start Exam";
-    btn.setAttribute("aria-label", btn.textContent + " — Practice Exam " + n + " in exam mode");
+    btn.textContent = "Exam";
+    btn.setAttribute("aria-label", (p && p.attempts ? "Retake " : "Start ") + packetName(n) + " in exam mode");
     btn.onclick = () => startPackage(n, "exam");
     actions.appendChild(btn);
     const pbtn = document.createElement("button");
@@ -1242,11 +1237,11 @@ function renderExamCards() {
     const saved = validSavedPractice(practiceSaveKey(null, n));
     if(saved) {
       pbtn.textContent = "Continue Practice (" + savedAnswered(saved) + "/" + saved.ids.length + ")";
-      pbtn.setAttribute("aria-label", "Continue Practice Exam " + n + " in practice mode, " + savedAnswered(saved) + " of " + saved.ids.length + " answered");
+      pbtn.setAttribute("aria-label", "Continue " + packetName(n) + " in practice mode, " + savedAnswered(saved) + " of " + saved.ids.length + " answered");
       pbtn.onclick = () => resumePractice(practiceSaveKey(null, n));
     } else {
-      pbtn.textContent = "Start Practice";
-      pbtn.setAttribute("aria-label", "Start Practice Exam " + n + " in practice mode");
+      pbtn.textContent = "Practice";
+      pbtn.setAttribute("aria-label", "Start " + packetName(n) + " in practice mode");
       pbtn.onclick = () => startPackage(n, "practice");
     }
     actions.appendChild(pbtn);
@@ -1254,9 +1249,9 @@ function renderExamCards() {
       const rbtn = document.createElement("button");
       rbtn.type = "button";
       rbtn.className = "btn ghost exam-btn exam-restart";
-      rbtn.textContent = "Restart Practice";
-      rbtn.setAttribute("aria-label", "Reset saved Practice Exam " + n + " practice progress");
-      rbtn.onclick = () => resetSavedPractice(practiceSaveKey(null, n), "Practice Exam " + n);
+      rbtn.textContent = "Restart";
+      rbtn.setAttribute("aria-label", "Reset saved " + packetName(n) + " practice progress");
+      rbtn.onclick = () => resetSavedPractice(practiceSaveKey(null, n), packetName(n));
       actions.appendChild(rbtn);
     }
     card.appendChild(actions);
@@ -1289,7 +1284,7 @@ function progressCard() {
   const card = document.createElement("div");
   card.className = "exam-card progress-card";
   card.innerHTML = '<span class="exam-status">Your Progress</span>' +
-    "<h3>" + done + " / " + EXAM_COUNT + ' exams completed</h3>' +
+    "<h3>" + done + " / " + EXAM_COUNT + ' packets completed</h3>' +
     '<div class="exam-meta">Best score: <b>' + (best === null ? "—" : esc(best)) + "</b><br>" +
     "Questions answered: <b>" + esc(total) + "</b><br>" +
     "Overall accuracy: <b>" + (total ? Math.round(ok / total * 100) + "%" : "—") + "</b></div>" +
@@ -1336,7 +1331,7 @@ function supportCard() {
 }
 function startPackage(n, mode, restart) {
   const qs = packageQuestions(n);
-  if(!qs.length) return noticeModal("Not available yet", "Practice Exam " + n + " is not available yet.");
+  if(!qs.length) return noticeModal("Not available yet", packetName(n) + " is not available yet.");
   const m = mode === "practice" ? "practice" : "exam";
   if(m === "practice") {
     const key = practiceSaveKey(null, n);
@@ -1455,7 +1450,7 @@ function startQuiz(qs, mode, domain, pkg, opts) {
   state.done = false; state.start = Date.now() - (opts.elapsed || 0) * 1000;
   state.mapVisible = false; // practice: map hidden until requested; exam: no map at all
 
-  const domainLabel = state.pkg ? "Practice Exam " + state.pkg : domain === "all" ? "All Domains" : domain === "wrong" ? "Missed-Question Review" : "Domain " + domain;
+  const domainLabel = state.pkg ? packetName(state.pkg) : domain === "all" ? "All Domains" : domain === "wrong" ? "Missed-Question Review" : "Domain " + domain;
   document.getElementById("modeLabel").textContent = `· ${mode === "exam" ? "Exam Mode" : "Practice Mode"} (${domainLabel})`;
 
   document.getElementById("tab-practice").classList.add("hide");
@@ -1648,7 +1643,7 @@ document.getElementById("flagBtn").onclick = () => {
 document.getElementById("quitBtn").onclick = async () => {
   if(state.mode === "practice") {
     savePracticeProgress();
-    if(await confirmModal("Leave practice?", "Your progress is saved — continue any time from the Practice Exam card or Custom Practice.", "Exit", false)) backHome();
+    if(await confirmModal("Leave practice?", "Your progress is saved — continue any time from the packet card or Custom Practice.", "Exit", false)) backHome();
   } else if(await confirmModal("Leave this exam?", "Your answers in this attempt will not be saved.", "Exit")) backHome();
 };
 
@@ -1736,7 +1731,7 @@ function showResult(r) {
   document.getElementById("result").classList.remove("hide");
 
   document.getElementById("resTitle").textContent = r.pass ? "★ Pass ★" : "Try Again";
-  document.getElementById("resSub").textContent = (state.pkg ? "Practice Exam " + state.pkg + (state.mode === "practice" ? " — Practice" : "") + " · " : "") + `${r.ok} correct · ${r.bad} incorrect · ${r.skip} unanswered out of ${r.total} questions` + (r.auto ? " · time expired" : "");
+  document.getElementById("resSub").textContent = (state.pkg ? packetName(state.pkg) + (state.mode === "practice" ? " — Practice" : "") + " · " : "") + `${r.ok} correct · ${r.bad} incorrect · ${r.skip} unanswered out of ${r.total} questions` + (r.auto ? " · time expired" : "");
 
   const pill = document.getElementById("resPill");
   pill.textContent = r.pass ? "LEVEL CLEARED · PASS (≥700)" : "NOT YET · PASS MARK 700";
@@ -1851,7 +1846,7 @@ function renderStats() {
           <th style="text-align:left;padding:10px 5px;border-bottom:1px solid var(--border)">Result</th></tr>
       ${hist.slice(0,10).map(h => `<tr>
         <td style="padding:10px 5px;border-bottom:1px solid var(--border)">${esc(new Date(h.ts).toLocaleString("en-US"))}</td>
-        <td style="padding:10px 5px;border-bottom:1px solid var(--border)">${esc(typeof h.scope === "string" && h.scope.indexOf("exam-") === 0 ? "Practice Exam " + h.scope.slice(5) + (h.mode === "practice" ? " (Practice)" : "") : h.mode === "exam" ? "Exam" : "Practice")}</td>
+        <td style="padding:10px 5px;border-bottom:1px solid var(--border)">${esc(typeof h.scope === "string" && h.scope.indexOf("exam-") === 0 ? packetName(Number(h.scope.slice(5))) + (h.mode === "practice" ? " (Practice)" : "") : h.mode === "exam" ? "Exam" : "Practice")}</td>
         <td style="padding:10px 5px;border-bottom:1px solid var(--border)"><b>${esc(h.score)}</b></td>
         <td style="padding:10px 5px;border-bottom:1px solid var(--border)">${h.pass ? "✓ PASS" : "✕ FAIL"}</td></tr>`).join("")}
     </table>
