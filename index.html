@@ -154,6 +154,7 @@ html[data-theme="dark"] .flagbtn { border-color: #a1887f; color: #ffccbc; }
 html[data-theme="dark"] .flagbtn.flag-on { background: #a1887f; color: #232f3e; border-color: #a1887f; }
 
 /* --- Question map (grid) --- */
+.map-toggle-row { display: flex; justify-content: flex-end; margin-top: 24px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 8px; margin-top: 24px; }
 .dot { font-family: inherit; aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-weight: 600; font-size: 13px; cursor: pointer; display: grid; place-items: center; transition: all 0.2s; position: relative; }
 .dot:hover { border-color: var(--accent); color: var(--accent); }
@@ -409,7 +410,10 @@ html[data-theme="dark"] .exam-status.prog { color: var(--warn); border-color: va
       </div>
     </div>
     
-    <div class="grid" id="grid"></div>
+    <div class="map-toggle-row" id="mapToggleRow">
+      <button class="btn ghost" id="mapToggleBtn" type="button" aria-expanded="false" aria-controls="grid">Show Question Map</button>
+    </div>
+    <div class="grid hide" id="grid" aria-label="Question map"></div>
   </section>
 
   <!-- ================= RESULT SECTION ================= -->
@@ -950,7 +954,7 @@ function saveStore() { try { localStorage.setItem(KEY, JSON.stringify(store)); }
 
 // Active bank = embedded bank + imported questions (stored in localStorage)
 let ALL_BANK = BANK.concat(store.imported.filter(q => q && q.question && Array.isArray(q.options)));
-const state = { qs:[], idx:0, ans:{}, flags:{}, checked:{}, mode:"practice", scope:"all", pkg:null, saveKey:null, start:0, timer:null, left:0, done:false };
+const state = { qs:[], idx:0, ans:{}, flags:{}, checked:{}, mode:"practice", scope:"all", pkg:null, saveKey:null, start:0, timer:null, left:0, done:false, mapVisible:false };
 const EXAM_COUNT = 7;
 
 // ============================================================
@@ -1091,10 +1095,19 @@ function validSavedPractice(key) {
   const byId = {};
   ALL_BANK.forEach(q => { byId[q.id] = q; });
   if(v.ids.some(id => !byId[id])) { delete store.savedPractice[key]; saveStore(); return null; }
+  // An untouched session (nothing answered yet) is not progress: it must not
+  // surface Continue/Restart, e.g. right after pressing Restart Practice.
+  if(savedAnswered(v) === 0) { delete store.savedPractice[key]; saveStore(); return null; }
   return v;
 }
 function savePracticeProgress() {
   if(state.mode !== "practice" || !state.saveKey || state.done) return;
+  // Only persist once at least one question has been answered/checked, so a
+  // freshly started or restarted session shows Start Practice, not Continue/Restart.
+  if(!Object.keys(state.checked).some(k => state.checked[k])) {
+    if(store.savedPractice[state.saveKey]) { delete store.savedPractice[state.saveKey]; saveStore(); }
+    return;
+  }
   const opts = {};
   state.qs.forEach(q => { opts[q.id] = q.options.map(o => o.text); });
   store.savedPractice[state.saveKey] = {
@@ -1308,6 +1321,7 @@ function startQuiz(qs, mode, domain, pkg, opts) {
   state.qs = qs; state.idx = opts.idx || 0; state.ans = opts.ans || {}; state.flags = opts.flags || {}; state.checked = opts.checked || {};
   state.mode = mode; state.scope = domain; state.pkg = pkg || null; state.saveKey = opts.saveKey || null;
   state.done = false; state.start = Date.now() - (opts.elapsed || 0) * 1000;
+  state.mapVisible = mode !== "practice"; // practice: map hidden until requested; exam: visible
 
   const domainLabel = state.pkg ? "Practice Exam " + state.pkg : domain === "all" ? "All Domains" : domain === "wrong" ? "Missed-Question Review" : "Domain " + domain;
   document.getElementById("modeLabel").textContent = `· ${mode === "exam" ? "Exam Mode" : "Practice Mode"} (${domainLabel})`;
@@ -1331,8 +1345,26 @@ function startQuiz(qs, mode, domain, pkg, opts) {
     timerEl.classList.add("hide");
   }
   savePracticeProgress();
+  updateQuestionMapToggle();
   render();
 }
+
+function updateQuestionMapToggle() {
+  const btn = document.getElementById("mapToggleBtn");
+  const row = document.getElementById("mapToggleRow");
+  const grid = document.getElementById("grid");
+  if(!btn || !row || !grid) return;
+  const isPractice = state.mode === "practice";
+  row.classList.toggle("hide", !isPractice);
+  grid.classList.toggle("hide", !state.mapVisible);
+  btn.textContent = state.mapVisible ? "Hide Question Map" : "Show Question Map";
+  btn.setAttribute("aria-expanded", state.mapVisible ? "true" : "false");
+  btn.setAttribute("aria-controls", "grid");
+}
+document.getElementById("mapToggleBtn").onclick = () => {
+  state.mapVisible = !state.mapVisible;
+  updateQuestionMapToggle();
+};
 
 function renderTimer() {
   const t = document.getElementById("timer");

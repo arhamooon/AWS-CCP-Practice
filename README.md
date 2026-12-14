@@ -109,9 +109,11 @@ Each **Practice Exam (1–7)** can be taken in two ways:
 - **Start Practice** — the same 65 questions ordered by domain and task
   (Domain 1 to 4), with instant feedback as soon as you answer (for
   multiple-answer questions, once you have selected the required number
-  of answers) and no timer. Progress is saved automatically: exit at any
-  point and select **Continue Practice** on the card to resume where you
-  left off, or **Restart Practice** to begin again. Recommended for
+  of answers) and no timer. The question-number map is hidden by default
+  in practice; select **Show Question Map** to reveal it. Progress is
+  saved automatically once you start answering: exit at any point and
+  select **Continue Practice** on the card to resume where you left off,
+  or **Restart Practice** to begin again. Recommended for
   learning a package before attempting it as an exam.
 
 Your exam status, best score, and last attempt for each package are saved
