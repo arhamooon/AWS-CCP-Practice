@@ -140,7 +140,8 @@ html[data-theme="dark"] .chip{background:var(--surface-hover)}
 .ritem .body .o{padding:10px 14px;background:var(--surface-hover);border:2px solid var(--ink);margin:6px 0}
 .ritem .body .o.a{border-color:var(--ok);background:var(--ok-bg)}
 .ritem .body .o.mine{border-color:var(--bad);background:var(--bad-bg)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tabbar-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tab{background:var(--surface);border:3px solid var(--ink);padding:9px 14px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--text-main);cursor:pointer;box-shadow:3px 3px 0 var(--shadow-color,#8a7550)}
 .tab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow-color)}
 .tab.active{background:var(--accent);color:#fff}
@@ -151,7 +152,7 @@ html[data-theme="dark"] .chip{background:var(--surface-hover)}
 code{font-family:var(--mono);background:var(--accent-light);padding:1px 5px;border:1px solid var(--ink)}
 a{color:var(--accent-hover);font-weight:600}
 table{width:100%}
-.slim-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin:-12px 0 16px}
+.slim-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .slim-btn{padding:6px 12px;font-size:11px;border-width:2.5px;box-shadow:3px 3px 0 var(--shadow-color)}
 .slim-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow-color)}
 .easy-help{margin:-4px 0 16px;font-size:14px;background:var(--surface);color:var(--text-main);border:3px solid var(--ink);box-shadow:var(--shadow-sm);padding:14px 16px}
@@ -220,20 +221,22 @@ body.modal-open{overflow:hidden}
     </div>
   </div>
 
-  <nav class="tabs" id="tabbar">
-    <button class="tab active" data-tab="practice">Practice</button>
-    <button class="tab" data-tab="stats">Statistics</button>
-    <button class="tab" data-tab="cheatsheet">Cheat Sheet</button>
-    <button class="tab" data-tab="guide">Guide</button>
-  </nav>
-
-  <!-- ================= SETUP SCREEN ================= -->
-  <section id="tab-practice">
+  <div class="tabbar-row" id="tabbarRow">
+    <nav class="tabs" id="tabbar">
+      <button class="tab active" data-tab="practice">Practice</button>
+      <button class="tab" data-tab="stats">Statistics</button>
+      <button class="tab" data-tab="cheatsheet">Cheat Sheet</button>
+      <button class="tab" data-tab="guide">Guide</button>
+    </nav>
     <div class="slim-actions">
       <button class="btn primary slim-btn" id="installBtn" type="button" aria-label="Install app">Install</button>
       <a class="btn slim-btn" id="downloadBtn" href="https://github.com/mooonnite/AWS-CCP-Practice/archive/refs/heads/main.zip" aria-label="Download offline version (ZIP)">Offline (ZIP)</a>
       <button class="btn slim-btn" id="shareBtn" type="button" aria-label="Share or copy link">Share</button>
     </div>
+  </div>
+
+  <!-- ================= SETUP SCREEN ================= -->
+  <section id="tab-practice">
     <div class="easy-help hide" id="easyHelp" role="status"></div>
     <div class="exams-card">
       <h2>Practice Exams</h2>
@@ -284,7 +287,7 @@ body.modal-open{overflow:hidden}
   <section id="tab-stats" class="hide">
     <div class="setup-card">
       <h2>Learning Statistics</h2>
-      <p class="sub">Track your accuracy and mastery across all topics.</p>
+      <p class="sub">Track your accuracy and mastery across all topics. Practice answers count as soon as you answer them.</p>
       <div id="statsBody">No data yet. Complete a session to see your statistics.</div>
     </div>
   </section>
@@ -1159,6 +1162,48 @@ function savePracticeProgress() {
 function clearSavedPractice(key) {
   if(key && store.savedPractice[key]) { delete store.savedPractice[key]; saveStore(); }
 }
+// Checked answers in saved (unsubmitted) practice sessions count toward
+// statistics immediately. They are derived from savedPractice rather than
+// stored separately, so submitting a session moves them into domainStats /
+// history exactly once (the saved slot is cleared on submit), resuming never
+// double-counts, and Restart removes the in-progress contribution.
+function livePracticeStats() {
+  const out = { ok:0, total:0, domains:{} };
+  const byId = {};
+  ALL_BANK.forEach(q => { byId[q.id] = q; });
+  Object.keys(store.savedPractice).forEach(key => {
+    const v = validSavedPractice(key);
+    if(!v) return;
+    v.ids.forEach((id, i) => {
+      if(!v.checked || !v.checked[i]) return;
+      const q = byId[id];
+      if(!q) return;
+      const order = (v.opts && v.opts[id]) || q.options.map(o => o.text);
+      const mine = (v.ans && v.ans[i] || []).map(k => order["ABCDE".indexOf(k)]).sort();
+      const correct = q.options.filter(o => q.answer.includes(o.key)).map(o => o.text).sort();
+      const ok = JSON.stringify(mine) === JSON.stringify(correct);
+      out.total++; if(ok) out.ok++;
+      if(!out.domains[q.domain]) out.domains[q.domain] = { ok:0, total:0 };
+      out.domains[q.domain].total++; if(ok) out.domains[q.domain].ok++;
+    });
+  });
+  return out;
+}
+// Submitted domain stats plus live in-progress practice answers.
+function combinedDomainStats() {
+  const out = {};
+  Object.keys(store.domainStats || {}).forEach(d => {
+    const v = store.domainStats[d] || {};
+    out[d] = { ok: v.ok || 0, total: v.total || 0 };
+  });
+  const live = livePracticeStats();
+  Object.keys(live.domains).forEach(d => {
+    if(!out[d]) out[d] = { ok:0, total:0 };
+    out[d].ok += live.domains[d].ok;
+    out[d].total += live.domains[d].total;
+  });
+  return out;
+}
 // Restart only resets saved practice progress for that scope; it never opens
 // a session. Cancelling the confirmation keeps the progress untouched.
 async function resetSavedPractice(key, label) {
@@ -1189,9 +1234,9 @@ function resumePractice(key) {
 }
 function packageStatus(n) {
   const p = store.packages[n];
-  if(!p || !p.attempts) return { label:"Not started", cls:"" };
-  if(p.best >= 700) return { label:"Completed", cls:"done" };
-  return { label:"In progress", cls:"prog" };
+  if(p && p.best >= 700) return { label:"Completed", cls:"done" };
+  if((p && p.attempts) || validSavedPractice(practiceSaveKey(null, n))) return { label:"In progress", cls:"prog" };
+  return { label:"Not started", cls:"" };
 }
 function renderExamCards() {
   const grid = document.getElementById("examGrid");
@@ -1264,13 +1309,11 @@ function progressCard() {
     const completed = !!(p && p.best >= 700);
     if(completed) done++;
     if(p && p.attempts && typeof p.best === "number") best = best === null ? p.best : Math.max(best, p.best);
-    segs.push('<i class="' + (completed ? "on" : (p && p.attempts ? "on acc" : "")) + '"></i>');
+    segs.push('<i class="' + (completed ? "on" : ((p && p.attempts) || validSavedPractice(practiceSaveKey(null, n)) ? "on acc" : "")) + '"></i>');
   }
   let ok = 0, total = 0;
-  Object.keys(store.domainStats || {}).forEach(d => {
-    const v = store.domainStats[d] || {};
-    ok += v.ok || 0; total += v.total || 0;
-  });
+  const combined = combinedDomainStats();
+  Object.keys(combined).forEach(d => { ok += combined[d].ok; total += combined[d].total; });
   if(!total && store.hist && store.hist.length) {
     ok = store.hist.reduce((sum,h) => sum + (h.ok || 0), 0);
     total = store.hist.reduce((sum,h) => sum + (h.total || 0), 0);
@@ -1451,7 +1494,7 @@ function startQuiz(qs, mode, domain, pkg, opts) {
   document.getElementById("tab-stats").classList.add("hide");
   document.getElementById("tab-guide").classList.add("hide");
   document.getElementById("tab-cheatsheet").classList.add("hide");
-  document.querySelector(".tabs").classList.add("hide");
+  document.getElementById("tabbarRow").classList.add("hide");
   document.getElementById("result").classList.add("hide");
   document.getElementById("quiz").classList.remove("hide");
 
@@ -1804,7 +1847,7 @@ function backHome() {
   document.getElementById("result").classList.add("hide");
   document.getElementById("quiz").classList.add("hide");
   document.getElementById("tab-practice").classList.remove("hide");
-  document.querySelector(".tabs").classList.remove("hide");
+  document.getElementById("tabbarRow").classList.remove("hide");
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.dataset.tab === "practice"));
   refreshBankUI();
 }
@@ -1819,20 +1862,21 @@ function renderStats() {
   const body = document.getElementById("statsBody");
   const hist = store.hist || [];
   const wrongCount = Object.keys(store.wrong).length;
-  if(!hist.length) {
+  const live = livePracticeStats();
+  if(!hist.length && !live.total) {
     body.innerHTML = "<p>No data yet. Complete a session to see your statistics.</p>" +
       (wrongCount ? `<p style="margin-top:10px">Missed-question collection: <b>${wrongCount}</b> ${wrongCount === 1 ? "question" : "questions"}.</p>` : "");
     return;
   }
 
-  const totalOk = hist.reduce((s,h) => s + (h.ok||0), 0);
-  const totalQ = hist.reduce((s,h) => s + (h.total||0), 0);
+  const totalOk = hist.reduce((s,h) => s + (h.ok||0), 0) + live.ok;
+  const totalQ = hist.reduce((s,h) => s + (h.total||0), 0) + live.total;
   const acc = totalQ ? Math.round(totalOk / totalQ * 100) : 0;
 
   body.innerHTML = `
     <p style="margin-bottom:16px">Sessions: <b>${hist.length}</b> · Overall accuracy: <b>${acc}%</b> · Missed-question collection: <b>${wrongCount}</b> ${wrongCount === 1 ? "question" : "questions"}</p>
     <h3 style="margin-bottom:8px">Accuracy by Domain (all sessions)</h3>
-    <div style="margin-bottom:24px">${domainRows(store.domainStats) || "<p>No domain data yet.</p>"}</div>
+    <div style="margin-bottom:24px">${domainRows(combinedDomainStats()) || "<p>No domain data yet.</p>"}</div>
     <table style="width:100%;font-size:14px;border-collapse:collapse">
       <tr><th style="text-align:left;padding:10px 5px;border-bottom:1px solid var(--border)">Date</th>
           <th style="text-align:left;padding:10px 5px;border-bottom:1px solid var(--border)">Mode</th>
