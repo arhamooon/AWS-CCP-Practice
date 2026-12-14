@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AWS Cloud Practitioner (CLF-C02) Practice</title>
-<meta name="description" content="Free practice quiz for the AWS Certified Cloud Practitioner (CLF-C02) exam. Questions in English with explanations in Indonesian. No registration required; works on mobile and offline.">
+<title>AWS Cloud Practitioner (CLF-C02) Practice by moonnite</title>
+<meta name="description" content="Free practice quiz by moonnite for the AWS Certified Cloud Practitioner (CLF-C02) exam. Questions in English with explanations in Indonesian. No registration required; works on mobile and offline.">
 <meta name="theme-color" content="#f7f3ea">
+<meta name="author" content="moonnite">
+<meta property="og:title" content="CLF-C02 Quest by moonnite">
+<meta property="og:description" content="Free AWS Cloud Practitioner (CLF-C02) practice: 7 practice exams, 455 original questions, explanations in Indonesian, works offline.">
+<meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AWS Practice">
+<meta name="apple-mobile-web-app-title" content="CLF-C02 Quest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
@@ -21,6 +25,7 @@
 --bg:#f7f3ea;--surface:#ffffff;--surface-hover:#faf6ee;--text-main:#2e2a24;--text-muted:#7a7264;
 --accent:#e06a1f;--accent-hover:#c75a16;--accent-light:#fbe7d7;--border:#a68d5f;--ink:#a68d5f;
 --yellow:#f2c94c;--ok:#2f9e63;--ok-bg:#dff2e6;--bad:#d64541;--bad-bg:#f9e0de;--warn:#9c6b14;--warn-bg:#fbf0d3;
+--progress-bg:#2e2a24;--progress-text:#f7f3ea;--progress-muted:#cfc6b4;--support-bg:#fff7e8;
 --shadow-color:#8a7550;--shadow:6px 6px 0 #8a7550;--shadow-sm:4px 4px 0 #8a7550;--radius-lg:0;--radius-md:0;
 --mono:ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace;
 }
@@ -28,6 +33,7 @@ html[data-theme="dark"]{
 --bg:#141c2e;--surface:#1e2a44;--surface-hover:#182238;--text-main:#eef2fa;--text-muted:#a7b6cf;
 --accent:#f58a3c;--accent-hover:#ffa25e;--accent-light:#3d2c1c;--border:#5b719c;--ink:#5b719c;
 --yellow:#f6cf5a;--ok:#4cc98a;--ok-bg:#173528;--bad:#f07167;--bad-bg:#3a2024;--warn:#f6cf5a;--warn-bg:#36300f;
+--progress-bg:#0a1120;--progress-text:#eef2fa;--progress-muted:#a7b6cf;--support-bg:#2a2118;
 --shadow-color:#05090f;--shadow:6px 6px 0 #05090f;--shadow-sm:4px 4px 0 #05090f;
 }
 /* dark text on bright accent fills for contrast */
@@ -172,6 +178,19 @@ table{width:100%}
 .cheat-frame a{display:block}
 .cheat-img{display:block;width:100%;height:auto}
 .cheat-note{margin-top:12px;font-size:13px;color:var(--text-muted)}
+
+.progress-card{background:var(--progress-bg);color:var(--progress-text)}
+.progress-card .exam-status{color:var(--yellow);border-color:var(--ink);background:transparent}
+.progress-card .exam-meta{color:var(--progress-muted)}
+.progress-card .exam-meta b{color:var(--progress-text)}
+.progress-card .hpbar i{background:transparent}
+.support-card{background:var(--support-bg);border-style:dashed}
+.support-card .exam-status{color:var(--accent-hover);border-color:transparent;background:transparent;padding-left:0}
+.support-note{font-size:11px;color:var(--text-muted);text-align:center;margin-top:8px}
+.btn.coffee{background:var(--yellow);color:#2e2a24}
+.btn.coffee:hover{background:var(--yellow);filter:brightness(1.04)}
+.site-footer{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;border-top:3px solid var(--ink);padding-top:14px;margin-top:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--text-muted);text-transform:uppercase}
+.site-footer b{color:var(--text-main);letter-spacing:.14em}
 .footer-note{text-align:center;font-family:var(--mono);font-size:11px;font-weight:900;letter-spacing:.22em;color:var(--text-muted);text-transform:uppercase;margin-top:8px}
 .modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(46,42,36,.55);display:flex;align-items:center;justify-content:center;padding:18px}
 html[data-theme="dark"] .modal-overlay{background:rgba(5,9,15,.72)}
@@ -196,7 +215,7 @@ body.modal-open{overflow:hidden}
   <div class="topbar">
     <div class="brand">
       <div class="logo">☁️</div>
-      <div>CLF-C02 QUEST<small>AWS Cloud Practitioner Practice</small></div>
+      <div>CLF-C02 QUEST<small>by moonnite · AWS Cloud Practitioner</small></div>
     </div>
     <div style="display:flex;gap:10px;align-items:center">
       <span class="chip"><b id="bankCount">0</b> Q</span>
@@ -400,7 +419,10 @@ body.modal-open{overflow:hidden}
       </div>
     </div>
   </section>
-  <div class="footer-note">Level up your cloud skills</div>
+  <footer class="site-footer">
+    <span><b>moonnite</b> — AWS CLF-C02 Quest</span>
+    <span>Free practice · Not affiliated with AWS · <a id="supportFooterLink" href="https://trakteer.id/moonnite" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a></span>
+  </footer>
 </div>
 
 <!-- Custom confirmation / notice modal (centered, replaces native dialogs) -->
@@ -884,6 +906,8 @@ const DOMAINS = { 1:{name:"Cloud Concepts"}, 2:{name:"Security & Compliance"}, 3
 // CLF-C02 blueprint weights for 65 questions: D1 24% / D2 30% / D3 34% / D4 12%
 const BLUEPRINT = { 1:16, 2:19, 3:22, 4:8 };
 const KEY = "aws-clf-c02-quiz-v5"; // localStorage key for saved progress and statistics
+// TODO: replace with your real Trakteer or Ko-fi page once the account is created.
+const SUPPORT_URL = "https://trakteer.id/moonnite";
 
 function loadStore() {
   let s = {};
@@ -1230,6 +1254,77 @@ function renderExamCards() {
     card.appendChild(actions);
     grid.appendChild(card);
   }
+  grid.appendChild(progressCard());
+  grid.appendChild(supportCard());
+  const foot = document.getElementById("supportFooterLink");
+  if(foot) foot.href = SUPPORT_URL;
+}
+function progressCard() {
+  let done = 0, best = null;
+  const segs = [];
+  for(let n = 1; n <= EXAM_COUNT; n++) {
+    const p = store.packages[n];
+    const completed = !!(p && p.best >= 700);
+    if(completed) done++;
+    if(p && p.attempts && typeof p.best === "number") best = best === null ? p.best : Math.max(best, p.best);
+    segs.push('<i class="' + (completed ? "on" : (p && p.attempts ? "on acc" : "")) + '"></i>');
+  }
+  let ok = 0, total = 0;
+  Object.keys(store.domainStats || {}).forEach(d => {
+    const v = store.domainStats[d] || {};
+    ok += v.ok || 0; total += v.total || 0;
+  });
+  if(!total && store.hist && store.hist.length) {
+    ok = store.hist.reduce((sum,h) => sum + (h.ok || 0), 0);
+    total = store.hist.reduce((sum,h) => sum + (h.total || 0), 0);
+  }
+  const card = document.createElement("div");
+  card.className = "exam-card progress-card";
+  card.innerHTML = '<span class="exam-status">Your Progress</span>' +
+    "<h3>" + done + " / " + EXAM_COUNT + ' exams completed</h3>' +
+    '<div class="exam-meta">Best score: <b>' + (best === null ? "—" : esc(best)) + "</b><br>" +
+    "Questions answered: <b>" + esc(total) + "</b><br>" +
+    "Overall accuracy: <b>" + (total ? Math.round(ok / total * 100) + "%" : "—") + "</b></div>" +
+    '<div class="hpbar" aria-hidden="true">' + segs.join("") + "</div>";
+  const actions = document.createElement("div");
+  actions.className = "exam-actions";
+  actions.style.gridTemplateColumns = "1fr";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn coffee exam-btn";
+  btn.textContent = "View Statistics";
+  btn.onclick = () => {
+    const tab = document.querySelector('.tab[data-tab="stats"]');
+    if(tab) tab.click();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  actions.appendChild(btn);
+  card.appendChild(actions);
+  return card;
+}
+function supportCard() {
+  const card = document.createElement("div");
+  card.className = "exam-card support-card";
+  card.innerHTML = '<span class="exam-status">By moonnite</span>' +
+    "<h3>Free forever.</h3>" +
+    '<div class="exam-meta">455 original questions, no sign-up, works offline. ' +
+    "If this helped your exam prep, buy me a coffee.</div>";
+  const actions = document.createElement("div");
+  actions.className = "exam-actions";
+  actions.style.gridTemplateColumns = "1fr";
+  const a = document.createElement("a");
+  a.className = "btn primary exam-btn";
+  a.href = SUPPORT_URL;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.textContent = "☕ Buy me a coffee";
+  actions.appendChild(a);
+  card.appendChild(actions);
+  const note = document.createElement("div");
+  note.className = "support-note";
+  note.textContent = "via Trakteer / Ko-fi";
+  card.appendChild(note);
+  return card;
 }
 function startPackage(n, mode, restart) {
   const qs = packageQuestions(n);

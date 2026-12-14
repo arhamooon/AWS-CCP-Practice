@@ -1,5 +1,7 @@
 # AWS Cloud Practitioner (CLF-C02) Practice
 
+By **moonnite**.
+
 A free practice quiz for the **AWS Certified Cloud Practitioner
 (CLF-C02)** exam. Questions are in English, as in the real exam, with
 explanations in Indonesian. No registration and no installation are
@@ -149,6 +151,14 @@ wrote yourself or have permission to use — questions from third-party
 practice sites are the copyrighted content of their owners and must not
 be copied into this repository. Linking to study resources is welcome;
 copying their question banks is not.
+
+## Support
+
+This quiz is free and stays free. If it helped your exam preparation,
+you can [buy me a coffee](https://trakteer.id/moonnite) ☕
+
+<!-- TODO: replace the link above (and SUPPORT_URL in index.html) with
+     your real Trakteer or Ko-fi page once the account is created. -->
 
 ## Disclaimer
 
